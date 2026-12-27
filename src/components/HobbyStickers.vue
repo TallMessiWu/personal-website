@@ -45,9 +45,6 @@ function onKey(e: KeyboardEvent) {
     y + (e.key === 'ArrowUp' ? -12 : e.key === 'ArrowDown' ? 12 : 0),
   )
 }
-function reset() {
-  wall.value?.querySelectorAll('button').forEach((el) => move(el, 0, 0))
-}
 </script>
 
 <template>
@@ -61,10 +58,12 @@ function reset() {
       @lostpointercapture="drag = null"
       @keydown="onKey"
     >
-      <img :src="icons[`../assets/hobbies/${item.icon}.svg`]" alt="" />{{ item.name }}
+      <span class="sticker" :class="item.icon">
+        <img :src="icons[`../assets/hobbies/${item.icon}.svg`]" alt="" />
+        {{ item.name }}
+      </span>
     </button>
   </section>
-  <button class="reset" @click="reset">↺ {{ t('comic.resetStickers') }}</button>
 </template>
 
 <style scoped lang="less">
@@ -76,47 +75,82 @@ function reset() {
   gap: 15px;
   padding: 38px 0;
 }
+// 外层只负责定位和拖动，内层的翘起不会改变拖拽边界。
 button {
   font: 800 1rem sans-serif;
   color: #161122;
-  background: #fff4da;
+  padding: 0;
+  border: 0;
+  background: transparent;
   cursor: grab;
-  border: 3px solid;
-  box-shadow: 4px 4px #141224;
-  display: flex;
-  align-items: center;
-  padding: 6px 9px;
-  gap: 8px;
   touch-action: none;
   user-select: none;
   rotate: -6deg;
   &:nth-child(2n) {
-    background: #d7fc49;
+    --paper: #d7fc49;
+    --tilt: -9deg;
     rotate: 5deg;
   }
   &:nth-child(3n) {
-    background: #ff5182;
+    --paper: #ff5182;
     rotate: -3deg;
   }
-  &:active,
   &:focus-visible {
+    outline: 3px solid #386aff;
+    outline-offset: 5px;
     z-index: 2;
-    cursor: grabbing;
   }
+  &:active {
+    cursor: grabbing;
+    z-index: 3;
+  }
+}
+.sticker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 9px;
+  background: var(--paper, #fff4da);
+  border: 3px solid;
+  box-shadow: 4px 4px #141224;
+  pointer-events: none;
+  transform-origin: 45% 80%;
+  transition: transform .28s cubic-bezier(.2, 1.7, .4, 1), box-shadow .2s;
 }
 img {
   width: 26px;
   height: 26px;
-  pointer-events: none;
 }
-.reset {
-  margin: auto;
-  rotate: 0deg;
-  background: #12121f;
-  color: white;
-  cursor: pointer;
-  touch-action: auto;
-  border: 0;
-  font-size: 0.85rem;
+@media (hover: hover) and (pointer: fine) {
+  button:hover {
+    z-index: 2;
+  }
+  button:hover .sticker {
+    box-shadow: 6px 9px #141224;
+  }
+}
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  button:hover .sticker {
+    transform: translateY(-6px) rotate(var(--tilt, 9deg)) scale(1.1);
+  }
+  button:hover img {
+    animation: bounce .44s ease-out;
+  }
+  button:hover .football img {
+    animation: roll .55s ease-out;
+  }
+}
+button:active .sticker {
+  box-shadow: 1px 2px #141224;
+  transform: translateY(2px) scale(.97);
+  transition-duration: .1s;
+}
+@keyframes bounce {
+  40% { transform: translateY(-7px) rotate(-16deg); }
+  70% { transform: translateY(1px) rotate(9deg); }
+}
+@keyframes roll {
+  45% { transform: translateY(-6px) rotate(165deg); }
+  to { transform: rotate(360deg); }
 }
 </style>

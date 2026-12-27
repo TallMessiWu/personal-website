@@ -10,26 +10,16 @@
         />
       </router-link>
 
-      <!-- Navigation (Desktop) -->
-      <nav class="nav-links desktop-nav">
-        <router-link to="/home" class="nav-item" active-class="active">{{ t('nav.home') }}</router-link>
-        <a
-          href="/daily"
+      <nav class="nav-links desktop-nav" :aria-label="t('nav.menu')">
+        <router-link
+          v-for="page in pages"
+          :key="page"
+          :to="'/' + page"
           class="nav-item"
-          :class="{ active: route.path === '/daily' }"
-          @click.prevent="handleNavClick('/daily')"
-          >{{ t('nav.daily') }}</a
+          active-class="active"
+          @click="handleNavClick(page)"
+          >{{ t('nav.' + page) }}</router-link
         >
-        <a
-          href="/portfolio"
-          class="nav-item"
-          :class="{ active: route.path === '/portfolio' }"
-          @click.prevent="handleNavClick('/portfolio')"
-          >{{ t('nav.portfolio') }}</a
-        >
-        <router-link to="/about" class="nav-item" active-class="active">{{
-          t('nav.about')
-        }}</router-link>
         <button
           class="theme-toggle"
           type="button"
@@ -40,20 +30,26 @@
           <el-icon class="bulb-icon" :class="{ 'is-lit': !isDark }"><CustomBulb /></el-icon>
         </button>
 
-        <!-- Language Switcher (Toggle) -->
-        <div class="lang-toggle" @click="toggleLanguage" :title="t('language.switch')">
-          <div class="lang-stack" :class="{ 'is-en': locale === 'en' }">
+        <button
+          class="lang-toggle"
+          type="button"
+          @click="toggleLanguage"
+          :aria-label="t('language.switch')"
+        >
+          <span class="lang-stack" :class="{ 'is-en': locale === 'en' }">
             <span class="lang-label lang-zh">中</span>
             <span class="lang-label lang-en">En</span>
-          </div>
-        </div>
+          </span>
+        </button>
       </nav>
 
       <button
         class="hamburger-btn"
         :aria-label="t('nav.menu')"
-        :aria-expanded="isMobileMenuOpen"
-        @click="toggleMobileMenu"
+        type="button"
+        aria-haspopup="dialog"
+        aria-controls="mobile-menu"
+        @click="drawer?.showModal()"
       >
         <span class="bar top"></span>
         <span class="bar middle"></span>
@@ -61,67 +57,56 @@
       </button>
     </div>
 
-    <!-- Mobile Menu (Teleported to body to avoid z-index/positioning issues) -->
-    <Teleport to="body">
-      <transition name="fade">
-        <div v-if="isMobileMenuOpen" class="mobile-nav-overlay" @click="closeMobileMenu"></div>
-      </transition>
-
-      <transition name="slide-right">
-        <div v-if="isMobileMenuOpen" class="mobile-nav-drawer">
-          <div class="drawer-header">
-            <span class="drawer-title text-code">&lt;{{ t('nav.menu') }} /&gt;</span>
-            <div class="drawer-close-btn" @click="closeMobileMenu">
-              <span class="bar top"></span>
-              <span class="bar bottom"></span>
-            </div>
-          </div>
-          <div class="drawer-content">
-            <router-link to="/home" class="mobile-nav-item" active-class="active">{{
-              t('nav.home')
-            }}</router-link>
-            <a
-              href="/daily"
-              class="mobile-nav-item"
-              :class="{ active: route.path === '/daily' }"
-              @click.prevent="handleNavClick('/daily')"
-              >{{ t('nav.daily') }}</a
-            >
-            <a
-              href="/portfolio"
-              class="mobile-nav-item"
-              :class="{ active: route.path === '/portfolio' }"
-              @click.prevent="handleNavClick('/portfolio')"
-              >{{ t('nav.portfolio') }}</a
-            >
-            <router-link to="/about" class="mobile-nav-item" active-class="active">{{
-              t('nav.about')
-            }}</router-link>
-
-            <div class="divider"></div>
-
-            <div class="mobile-actions">
-              <button class="action-item theme-toggle" type="button" @click="toggleTheme">
-                <span>{{ isDark ? t('theme.light') : t('theme.dark') }}</span>
-                <el-icon class="bulb-icon" :class="{ 'is-lit': !isDark }"><CustomBulb /></el-icon>
-              </button>
-              <div class="action-item" @click="toggleLanguage">
-                <span>{{ locale === 'zh' ? 'Switch to English' : '切换到中文' }}</span>
-                <div class="lang-stack mobile" :class="{ 'is-en': locale === 'en' }">
-                  <span class="lang-label lang-zh">中</span>
-                  <span class="lang-label lang-en">En</span>
-                </div>
-              </div>
-            </div>
-          </div>
+    <dialog
+      ref="drawer"
+      id="mobile-menu"
+      class="mobile-nav-drawer"
+      aria-labelledby="menu-title"
+      @click.self="closeMobileMenu"
+    >
+      <div class="drawer-content">
+        <div class="drawer-header">
+          <h2 id="menu-title">{{ t('nav.menu') }}</h2>
+          <button
+            type="button"
+            class="drawer-close-btn"
+            autofocus
+            :aria-label="t('comic.close')"
+            @click="closeMobileMenu"
+          >
+            ×
+          </button>
         </div>
-      </transition>
-    </Teleport>
+        <nav :aria-label="t('nav.menu')">
+          <router-link
+            v-for="(page, index) in pages"
+            :key="page"
+            :to="'/' + page"
+            class="mobile-nav-item"
+            active-class="active"
+            @click="handleNavClick(page)"
+          >
+            <span aria-hidden="true">0{{ index }}</span>
+            {{ t('nav.' + page) }}
+          </router-link>
+        </nav>
+        <div class="mobile-actions">
+          <button class="theme-toggle" type="button" @click="toggleTheme">
+            {{ isDark ? t('theme.light') : t('theme.dark') }}
+            <el-icon class="bulb-icon" :class="{ 'is-lit': !isDark }"><CustomBulb /></el-icon>
+          </button>
+          <button type="button" @click="toggleLanguage">
+            {{ locale === 'zh' ? 'Switch to English' : '切换到中文' }}
+            <b aria-hidden="true">{{ locale === 'zh' ? 'En' : '中' }}</b>
+          </button>
+        </div>
+      </div>
+    </dialog>
   </div>
 </template>
 
 <script setup lang="ts">
-import { useRouter, useRoute } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { h, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -146,43 +131,27 @@ const CustomBulb = {
   },
 }
 
-const router = useRouter()
 const route = useRoute()
 const { t, locale } = useI18n()
+const pages = ['home', 'daily', 'portfolio', 'about'] as const
+const drawer = ref<HTMLDialogElement>()
+const desktop = window.matchMedia('(min-width: 768px)')
 
-// 处理日常/作品集导航点击：若已在目标页面则触发刷新事件，否则正常跳转
-const handleNavClick = (path: string) => {
-  if (route.path === path) {
-    window.dispatchEvent(new CustomEvent('refresh-page', { detail: path }))
-  } else {
-    router.push(path)
+function closeMobileMenu() {
+  drawer.value?.close()
+}
+
+function handleNavClick(page: (typeof pages)[number]) {
+  // 原地点击日常和作品集仍刷新当前数据，其余导航交给 RouterLink。
+  if ((page === 'daily' || page === 'portfolio') && route.path === '/' + page) {
+    window.dispatchEvent(new CustomEvent('refresh-page', { detail: route.path }))
   }
   closeMobileMenu()
 }
 
-const isMobileMenuOpen = ref(false)
-
-const toggleMobileMenu = () => {
-  isMobileMenuOpen.value = !isMobileMenuOpen.value
-  if (isMobileMenuOpen.value) {
-    document.body.style.overflow = 'hidden' // Prevent background scrolling
-  } else {
-    document.body.style.overflow = ''
-  }
-}
-
-const closeMobileMenu = () => {
-  isMobileMenuOpen.value = false
-  document.body.style.overflow = ''
-}
-
-// Close menu when route changes
-watch(
-  () => router.currentRoute.value.fullPath,
-  () => {
-    closeMobileMenu()
-  },
-)
+watch(() => route.fullPath, closeMobileMenu)
+onMounted(() => desktop.addEventListener('change', closeMobileMenu))
+onUnmounted(() => desktop.removeEventListener('change', closeMobileMenu))
 
 // 未手动选择时跟随系统，不把系统默认值写成用户的选择。
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
@@ -226,20 +195,42 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
 
 <style scoped lang="less">
 .header-container {
+  --ink: #171326;
+  --yellow: #ffe12b;
+  --trim: #ff4168;
+  --spring: cubic-bezier(0.2, 1.55, 0.35, 1);
   width: 100%;
-  height: 60px; /* Reduced height slightly for a sleeker look */
+  height: 60px;
+  color: var(--jv-copy);
   background: var(--jv-surface);
-  --color-text-primary: var(--jv-copy);
-  --color-text-secondary: var(--jv-copy);
-  --color-accent-primary: var(--jv-accent);
-  --color-text-muted: var(--jv-copy);
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 3px solid var(--ink);
+
+  html[data-theme='dark'] & {
+    --trim: #65efde;
+    border-bottom-color: #4a405e;
+  }
+
+  // 网点从头像一侧渐隐，不影响中英文导航的对比度。
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(var(--jv-rule) 0.8px, transparent 1px) 0 0 / 6px 6px;
+    mask-image: linear-gradient(105deg, black, transparent 46%);
+    pointer-events: none;
+  }
   display: flex;
   justify-content: center;
   position: sticky;
   top: 0;
   z-index: 1000;
-  transition: all 0.3s ease;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+  :is(a, button):focus-visible {
+    outline: 3px solid var(--jv-accent);
+    outline-offset: 3px;
+  }
 }
 
 .header-content {
@@ -252,71 +243,125 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
 }
 
 .logo-container {
+  position: relative;
   display: inline-flex;
   flex: none;
-  align-items: center;
-  filter: drop-shadow(1px 1px #fff5dc);
-
-  &:focus-visible {
-    outline: 2px solid #ffdf35;
-    outline-offset: 2px;
+  isolation: isolate;
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 2px -6px 1px;
+    background: var(--yellow);
+    clip-path: polygon(
+      0 47%,
+      23% 39%,
+      10% 5%,
+      41% 25%,
+      59% 0,
+      66% 25%,
+      95% 14%,
+      79% 42%,
+      100% 64%,
+      75% 68%,
+      77% 98%,
+      49% 78%,
+      26% 100%,
+      20% 73%
+    );
+    transform: scale(0.7);
+    transition: transform 0.24s var(--spring);
   }
-}
-.hamburger-btn {
-  font: inherit;
-  background: none;
-  border: 0;
-  color: inherit;
-  cursor: pointer;
+  img {
+    filter: drop-shadow(1px 1px #fff5dc);
+    transition: transform 0.24s var(--spring);
+  }
+  &:is(:hover, :focus-visible) {
+    &::before {
+      transform: scale(1.12) rotate(9deg);
+    }
+    img {
+      transform: translateY(-2px) rotate(-7deg);
+    }
+  }
+  &:active img {
+    transform: scale(0.92);
+  }
 }
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(10px, 2vw, 32px);
+  gap: clamp(8px, 1.1vw, 20px);
+}
 
-  .nav-item {
-    font-size: 0.95rem;
-    color: var(--color-text-secondary);
-    position: relative;
-    padding: 6px 0;
-    font-family: var(--font-family-base);
-    font-weight: 500;
-    transition: color 0.2s ease;
+.nav-item {
+  --swatch: var(--yellow);
+  --tilt: -4deg;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  min-height: 42px;
+  font-weight: 800;
+  padding: 0 16px;
+  white-space: nowrap;
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.14s;
 
-    /* Indicator line (like active tab in VSCode) */
-    &::after {
-      content: '';
-      position: absolute;
-      bottom: -18px; /* Push to bottom of header */
-      left: 0;
-      width: 100%;
-      height: 2px;
-      background-color: var(--color-accent-primary);
-      transform: scaleX(0);
-      opacity: 0;
-      transition:
-        transform 0.2s ease,
-        opacity 0.2s ease;
+  &[href='/daily'] {
+    --swatch: #87e8ed;
+    --tilt: 4deg;
+  }
+  &[href='/portfolio'] {
+    --swatch: #ff89ac;
+  }
+  &[href='/about'] {
+    --swatch: #cbf958;
+    --tilt: 4deg;
+  }
+
+  &::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    inset: 4px 0;
+    border: 2px solid var(--ink);
+    background: var(--swatch);
+    box-shadow: 3px 3px var(--ink);
+    opacity: 0;
+    transform: scale(0.8, 0.45) skew(-8deg);
+    transition:
+      transform 0.22s var(--spring),
+      opacity 0.14s;
+  }
+  &:is(.active, :focus-visible) {
+    color: var(--ink);
+    &::before {
+      opacity: 1;
+      transform: rotate(var(--tilt)) skew(-6deg);
     }
-
+  }
+  &.active::before {
+    background: var(--yellow);
+    box-shadow: 3px 3px var(--trim);
+  }
+  @media (hover: hover) and (pointer: fine) {
     &:hover {
-      color: var(--color-text-primary);
-      text-decoration: none;
-
-      &::after {
-        transform: scaleX(1);
-        opacity: 0.4;
+      color: var(--ink);
+      &::before {
+        opacity: 1;
+        transform: translateY(-2px) rotate(var(--tilt)) skew(-6deg) scale(1.05);
       }
     }
-
-    &.active {
-      color: var(--color-text-primary);
-
-      &::after {
-        transform: scaleX(1);
-        opacity: 1;
-      }
+  }
+  &:active {
+    color: var(--ink);
+    &::before {
+      opacity: 1;
+      transform: translate(2px, 2px) skew(-6deg);
+      box-shadow: none;
     }
   }
 }
@@ -334,11 +379,12 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   padding: 8px;
   border-radius: 50%;
   transition: all 0.3s ease;
-  color: var(--color-text-secondary);
-
+  color: var(--jv-copy);
   &:hover {
     background-color: var(--color-surface-hover);
-    color: var(--color-text-primary);
+  }
+  &:active {
+    transform: scale(0.92);
   }
 
   .bulb-icon {
@@ -369,17 +415,26 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   }
 }
 .lang-toggle {
-  margin-left: 10px;
+  background: var(--jv-card);
+  color: var(--jv-copy);
+  border: 2px solid var(--jv-copy);
+  box-shadow: 2px 2px var(--jv-copy);
   cursor: pointer;
   display: flex;
   align-items: center;
-  justify-content: center;
-  padding: 4px 6px;
-  border-radius: 6px;
-  transition: background-color 0.2s ease;
+  padding: 6px 9px;
+  transform: rotate(2deg);
+  transition:
+    transform 0.2s var(--spring),
+    box-shadow 0.2s;
 
-  &:hover {
-    background-color: var(--color-surface-hover);
+  &:is(:hover, :focus-visible) {
+    transform: translateY(-2px) rotate(-4deg);
+    box-shadow: 3px 3px var(--trim);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
   }
 }
 
@@ -401,242 +456,195 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
     line-height: 1;
   }
 
-  /* Default: zh active (left, blue), en inactive (right, gray) */
-  .lang-zh {
-    left: 1px;
-    color: var(--color-accent-primary);
-    font-size: 0.85rem;
+  .lang-zh,
+  &.is-en .lang-en {
+    left: 0;
+    color: var(--jv-accent);
+    font-size: 0.9rem;
+    opacity: 1;
   }
 
-  .lang-en {
-    left: 20px;
-    color: var(--color-text-muted, #888);
-    font-size: 0.72rem;
-    opacity: 0.45;
-  }
-
-  /* English active: en left blue, zh right gray */
-  &.is-en {
-    .lang-zh {
-      left: 22px;
-      color: var(--color-text-muted, #888);
-      font-size: 0.72rem;
-      opacity: 0.45;
-    }
-
-    .lang-en {
-      left: 1px;
-      color: var(--color-accent-primary);
-      font-size: 0.85rem;
-      opacity: 1;
-    }
+  .lang-en,
+  &.is-en .lang-zh {
+    left: 21px;
+    color: var(--jv-copy);
+    font-size: 0.75rem;
+    opacity: 0.75;
   }
 }
 
 .hamburger-btn {
   display: none;
   cursor: pointer;
-  width: 40px;
-  height: 40px;
-  border-radius: 4px;
+  width: 44px;
+  height: 38px;
+  border: 2px solid var(--ink);
+  box-shadow: 3px 3px var(--trim);
+  background: var(--yellow);
+  rotate: -4deg;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  gap: 5px;
-  transition: all 0.2s ease;
+  gap: 4px;
+  transition:
+    transform 0.2s var(--spring),
+    box-shadow 0.2s;
 
   .bar {
-    display: block;
     width: 22px;
-    height: 2px;
-    background-color: var(--color-accent-primary); /* Theme Blue */
-    border-radius: 3px;
-    transition: all 0.3s ease;
+    height: 3px;
+    transform: skew(-18deg);
+    background: var(--ink);
   }
-
-  &:hover {
-    background-color: var(--color-surface-hover);
-
-    .bar {
-      background-color: var(--color-text-primary); /* Darker on hover */
-    }
+  .middle {
+    translate: 2px 0;
   }
-
   &:active {
-    transform: scale(0.95);
+    transform: translate(2px, 2px);
+    box-shadow: none;
   }
 }
 
-/* Close Button in Drawer */
-.drawer-close-btn {
-  cursor: pointer;
-  width: 28px; /* Slightly smaller container */
-  height: 28px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  position: relative;
-  border-radius: 4px;
-  transition: all 0.3s ease;
-  color: var(--color-text-secondary); /* Base color */
-
-  .bar {
-    position: absolute;
-    display: block;
-    width: 18px; /* Smaller X */
-    height: 2px; /* Thinner */
-    background-color: currentColor;
-    border-radius: 3px;
-    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
-  }
-
-  .bar.top {
-    transform: rotate(45deg);
-  }
-
-  .bar.bottom {
-    transform: rotate(-45deg);
-  }
-
-  &:hover {
-    background-color: var(--color-surface-hover);
-    color: var(--color-text-primary); /* Darker on hover */
-    transform: rotate(90deg); /* Rotate effect on hover */
-  }
-
-  &:active {
-    transform: rotate(90deg) scale(0.75); /* Distinct click squeeze */
-    transition-duration: 0.1s;
-  }
-}
-
-/* Mobile Menu Overlay */
-.mobile-nav-overlay {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100vw;
-  height: 100vh;
-  background-color: rgba(0, 0, 0, 0.5);
-  backdrop-filter: blur(4px);
-  z-index: 2000;
-}
-
-/* Mobile Menu Drawer */
 .mobile-nav-drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  width: 280px;
-  height: 100vh;
-  background-color: var(--color-surface);
-  border-left: 1px solid var(--color-border);
-  z-index: 2001;
+  inset: 0 0 0 auto;
+  width: min(87vw, 370px);
+  height: 100%;
+  max-height: 100dvh;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 4px solid #161325;
+  background: var(--jv-surface);
+  color: var(--jv-copy);
+  overscroll-behavior: contain;
+
+  &::backdrop {
+    background: #100c20a8;
+  }
+  &[open] {
+    animation: slide-in 0.26s ease-out;
+  }
+}
+@keyframes slide-in {
+  from {
+    transform: translateX(100%);
+  }
+}
+.drawer-content {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
-  box-shadow: -5px 0 30px rgba(0, 0, 0, 0.3);
-
-  .drawer-header {
-    height: 60px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 0 20px;
-    border-bottom: 1px solid var(--color-border);
-
-    .drawer-title {
-      font-size: 1.1rem;
-      color: var(--color-accent-primary);
-      font-weight: 600;
-    }
-
-    .close-btn {
-      cursor: pointer;
-      color: var(--color-text-secondary);
-      padding: 4px;
-      transition: color 0.2s;
-
-      &:hover {
-        color: var(--color-text-primary);
-      }
-    }
-  }
-
-  .drawer-content {
-    flex: 1;
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
+  gap: 30px;
+  padding: max(24px, env(safe-area-inset-top)) 22px max(24px, env(safe-area-inset-bottom));
+  background: radial-gradient(var(--jv-rule) 0.45px, transparent 1px) 0 0 / 10px 10px;
+  nav {
+    display: grid;
     gap: 15px;
-
-    .mobile-nav-item {
-      font-size: 1.1rem;
-      color: var(--color-text-primary);
-      padding: 12px 16px;
-      border-radius: 6px;
-      transition: background-color 0.2s;
-      font-weight: 500;
-
-      &:hover,
-      &.active {
-        background-color: var(--color-surface-hover);
-        color: var(--color-accent-primary);
-      }
-    }
-
-    .divider {
-      height: 1px;
-      background-color: var(--color-border);
-      margin: 10px 0;
-    }
-
-    .mobile-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-
-      .action-item {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        padding: 12px 16px;
-        border-radius: 6px;
-        cursor: pointer;
-        color: var(--color-text-secondary);
-        transition: all 0.2s;
-
-        &:hover {
-          background-color: var(--color-surface-hover);
-          color: var(--color-text-primary);
-        }
-
-        .el-icon {
-          font-size: 1.2rem;
-        }
-      }
-    }
+  }
+  &::after {
+    content: '';
+    flex: 1;
+    margin: 0 -22px calc(-1 * max(24px, env(safe-area-inset-bottom)));
+    background: url('@/assets/comic/comic.webp') center bottom / cover;
+    clip-path: polygon(0 18%, 100% 0, 100% 100%, 0 100%);
+  }
+  button {
+    cursor: pointer;
+    color: inherit;
+    background: none;
+    font: inherit;
+    border: 0;
   }
 }
-
-/* Transitions */
-.fade-enter-active,
-.fade-leave-active {
-  transition: opacity 0.3s ease;
+.drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  h2 {
+    background: #151325;
+    color: #ffdf32;
+    font-weight: 900;
+    font-size: 1.5rem;
+    rotate: -4deg;
+    padding: 3px 15px;
+    box-shadow: 4px 4px #ff4764;
+  }
+  .drawer-close-btn {
+    font: 2rem/1 sans-serif;
+    width: 44px;
+    height: 44px;
+  }
 }
-
-.fade-enter-from,
-.fade-leave-to {
-  opacity: 0;
+.mobile-nav-item {
+  transition:
+    transform 0.2s var(--spring),
+    box-shadow 0.2s;
+  &:is(:hover, :focus-visible) {
+    transform: translateX(-4px);
+  }
+  &:active {
+    transform: translate(2px, 2px);
+    box-shadow: none;
+  }
+  --scene: url('@/assets/comic/burst.webp');
+  background: #191522;
+  border: 3px solid #171422;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  isolation: isolate;
+  position: relative;
+  padding: 16px 12px;
+  min-height: clamp(62px, 10svh, 96px);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #fff3dc;
+  text-decoration: none;
+  box-shadow: 4px 4px #171422;
+  &[href='/daily'] {
+    --scene: url('@/assets/comic/wc.webp');
+  }
+  &[href='/portfolio'] {
+    --scene: url('@/assets/comic/mandala.webp');
+  }
+  &[href='/about'] {
+    --scene: url('@/assets/comic/news.webp');
+  }
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 0 53%;
+    background: var(--scene) center / cover;
+    z-index: -1;
+    clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
+  }
+  span {
+    font: italic 1rem monospace;
+  }
+  &.active {
+    background: #ffe02d;
+    color: #171422;
+    rotate: -2deg;
+    box-shadow: 4px 5px #ff4466;
+  }
+  &:focus-visible {
+    outline: 3px solid var(--jv-accent);
+    outline-offset: 4px;
+  }
 }
-
-.slide-right-enter-active,
-.slide-right-leave-active {
-  transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.5, 1);
-}
-
-.slide-right-enter-from,
-.slide-right-leave-to {
-  transform: translateX(100%);
+.mobile-actions {
+  button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    border-radius: 0;
+    border-top: 1px solid var(--jv-rule);
+    padding: 13px 8px;
+    font-weight: 700;
+  }
 }
 
 @media (max-width: 767px) {

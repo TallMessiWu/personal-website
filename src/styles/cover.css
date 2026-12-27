@@ -1,4 +1,7 @@
 #spread {
+  --hot: #ffe526;
+  --wash: url('../assets/comic/wash.png');
+  color: #fff3d4;
   height: calc(100svh - 60px);
   min-height: 640px;
   display: grid;
@@ -126,16 +129,19 @@ html[data-theme='dark'] .identity h1 {
 }
 #cat {
   background: transparent;
-  bottom: -3%;
-  width: 12%;
+  /* 保留倾斜后的包围盒和贴纸描边。 */
+  bottom: clamp(18px, 2vw, 26px);
+  width: min(12%, 185px);
   right: 5%;
   filter: drop-shadow(4px 3px #fff1db);
   rotate: 10deg;
-  transition: 0.25s;
+  transition:
+    translate 0.25s ease-out,
+    rotate 0.25s ease-out;
 }
 #cat:hover {
   rotate: -8deg;
-  bottom: 0;
+  translate: 0 -10px;
 }
 #cat span:not(:empty) {
   background: white;
@@ -177,17 +183,14 @@ html[data-theme='dark'] .identity h1 {
   rotate: -3deg;
 }
 .lp {
+  background: #250f27;
   color: #fff5df;
 }
 .lp span {
   background: #250f27;
   padding: 0 6px;
 }
-.strip small {
-  display: block;
-  font-weight: 700;
-  font-size: 12px;
-}
+
 .strip img {
   position: absolute;
   height: 100%;
@@ -209,9 +212,7 @@ html[data-theme='dark'] .identity h1 {
   mask: var(--wash) center/100% 120% no-repeat;
   right: -7%;
 }
-.lp {
-  background: #250f27;
-}
+
 .lp img {
   width: 48%;
   rotate: -12deg;
@@ -252,11 +253,6 @@ html[data-theme='dark'] .identity h1 {
   }
 }
 
-#spread {
-  --hot: #ffe526;
-  --wash: url('../assets/comic/wash.png');
-  color: #fff3d4;
-}
 #spread button {
   border: 0;
   cursor: pointer;
@@ -281,21 +277,23 @@ html[data-theme='dark'] .identity h1 {
 }
 @media (max-width: 780px), (max-aspect-ratio: 1/1) {
   #spread {
-    height: calc(100svh - 60px);
-    min-height: 665px;
-    max-height: 980px;
+    /* 标题和人像共用同一构图基准，长屏不再拉伸二者间的空白。 */
+    --art-size: min(100vw, max(360px, 59svh), 600px);
+    --strip-height: clamp(80px, 23vw, 124px);
+    height: auto;
+    min-height: 0;
     grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 14% 14%;
+    grid-template-rows: calc(var(--art-size) * 1.36) repeat(2, var(--strip-height));
     gap: 4px;
   }
   .logo {
-    width: min(68vw, 45svh);
-    top: 2%;
+    width: calc(var(--art-size) * 0.68);
+    top: 3%;
     left: 3%;
   }
   .figure {
-    width: min(105vw, 63svh);
-    bottom: -6%;
+    width: calc(var(--art-size) * 1.04);
+    bottom: -5%;
     left: 60%;
   }
   .identity {
@@ -310,11 +308,12 @@ html[data-theme='dark'] .identity h1 {
     padding: 3px 6px;
   }
   #cat {
-    width: 22%;
-    right: 2%;
+    width: min(22%, 120px);
+    bottom: 16px;
+    right: 4%;
   }
   .snap {
-    font-size: 7vw;
+    font-size: min(7vw, 42px);
     right: 4%;
     top: 21%;
   }
@@ -322,7 +321,7 @@ html[data-theme='dark'] .identity h1 {
     grid-column: 1/-1;
   }
   .strip {
-    font-size: 15px;
+    font-size: clamp(14px, 3.7vw, 20px);
   }
   .punk span {
     align-self: end;
@@ -332,7 +331,7 @@ html[data-theme='dark'] .identity h1 {
     object-position: center 38%;
   }
   .identity {
-    max-width: 74%;
+    max-width: 69%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

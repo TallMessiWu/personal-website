@@ -1,5 +1,13 @@
 # JUNLINVERSE 改版
 
+## 视觉语言
+
+- 用不同的美术手法区分页面，而不是给同一套卡片换背景色。首页从漫画封面延续到技术分镜与气泡，日常让真实媒体成为主体，作品集沿用各卷独立封面，关于页用贴纸、时间轴和档案呈现经历。页脚以「未完待续」收尾。
+- `TheHeader.vue`：当前页用黄色墨边贴纸，悬停与键盘聚焦时突出章节色，按下回压。手机用四格漫画目录，保留同页刷新、语言和主题开关。灯泡亮起时保留 `#ffb142` 光晕。浅色使用蓝紫墨线头像，深色使用霓虹头像，浏览器图标同步。
+- `ComicCover.vue` 与 `cover.css`：手机标题和人物按同一宽度基准构图，不用屏幕高度撑开两者。检查首页和页脚猫咪静止、悬停时均不裁切。
+
+- 关于页各节保持不同构图：教育经历是校园明信片，工作经历是斜切分镜，项目展示是像素街机，技能树保留三列分组。新增教育或项目时同步检查中英文顺序与 `About.vue` 中的插画映射；手机端不依赖悬停读取信息。
+
 ## 数据与展示
 
 - 保留 `/home`、`/daily`、`/portfolio`、`/about` 四个路由。`ComicCover.vue` 使用 `src/assets/comic/` 内的原创图层。日常和作品集仍通过 `src/data/` 读 CloudBase，不读取本地 Demo 数据。
@@ -9,6 +17,11 @@
 - `JourneyTimeline.vue` 按月分配轨道，时间轴短标题使用中英文 `about.timeline[].short`，点击事件展示完整记录。装饰动效跟随系统的「减少动态效果」偏好。
 - 日夜色板见 `src/styles/editions.less`。默认跟随系统，手动切换后保存在 `user-theme`，不改变随机画风分配或媒体颜色。
 - 慢加载超过 200ms 时，日常和合集内页使用 `ComicFeed.vue` 布局混合图文骨架，书架使用 7:10 的漫画骨架。加载期间不显示虚构文字和置顶状态。
+
+## 发布来源
+
+- `gitee`：`https://gitee.com/tallmessiwu/personal-website.git`，腾讯云开发 CI/CD 触发源。
+- `github`：`https://github.com/TallMessiWu/personal-website.git`，GitHub Actions 部署源。推送规则见根目录 `AGENTS.md`。
 
 ## 本地验证
 

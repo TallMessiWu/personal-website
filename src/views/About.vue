@@ -42,20 +42,22 @@
       <section class="section-container info-highlights">
         <!-- Highlights Grid -->
         <div class="highlights-grid">
-          <!-- Education Card -->
-          <div class="highlight-card education-card">
-            <div class="card-header">
-              <el-icon><School /></el-icon>
-              <h3>{{ t('about.sections.education') }}</h3>
+          <section class="highlight-card education-card" aria-labelledby="education-heading">
+            <h3 id="education-heading">{{ t('about.sections.education') }}</h3>
+            <div class="postcards">
+              <article v-for="(edu, index) in educationList" :key="edu.school" class="postcard">
+                <div class="campus" aria-hidden="true">
+                  <img v-if="campuses[index]" :src="campuses[index].art" alt="" loading="lazy" />
+                  <span v-if="campuses[index]" class="postmark">{{ campuses[index].city }}</span>
+                </div>
+                <div class="letter">
+                  <span class="item-meta">{{ edu.year }}</span>
+                  <h4 class="item-main">{{ edu.school }}</h4>
+                  <p>{{ edu.degree }}</p>
+                </div>
+              </article>
             </div>
-            <div class="card-content">
-              <div v-for="(edu, index) in educationList" :key="index" class="list-item">
-                <div class="item-main">{{ edu.school }}</div>
-                <div class="item-sub">{{ edu.degree }}</div>
-                <div class="item-meta">{{ edu.year }}</div>
-              </div>
-            </div>
-          </div>
+          </section>
 
           <!-- Work Experience Card -->
           <div class="highlight-card work-card">
@@ -65,9 +67,14 @@
             </div>
             <div class="card-content">
               <div v-for="(job, index) in workList" :key="index" class="list-item">
-                <div class="item-main">{{ job.company }}</div>
-                <div class="item-sub">{{ t(`about.highlights.work[${index}].role`) }}</div>
-                <div class="item-meta">{{ job.year }}</div>
+                <div class="work-art" aria-hidden="true"></div>
+                <div class="job-heading">
+                  <div class="job-meta">
+                    <span class="item-sub">{{ t(`about.highlights.work[${index}].role`) }}</span>
+                    <span class="item-meta">{{ job.year }}</span>
+                  </div>
+                  <h4 class="item-main">{{ job.company }}</h4>
+                </div>
                 <div class="item-desc">
                   <template v-if="Array.isArray(job.desc)">
                     <div v-for="(line, i) in job.desc" :key="i" class="desc-line">{{ line }}</div>
@@ -80,35 +87,39 @@
             </div>
           </div>
 
-          <!-- Projects Card -->
-          <div class="highlight-card projects-card">
-            <div class="card-header">
-              <el-icon><Folder /></el-icon>
-              <h3>{{ t('about.sections.projects') }}</h3>
-            </div>
-            <div class="card-content">
-              <a
-                v-for="(proj, index) in projectList"
-                :key="index"
-                :href="proj.link"
-                target="_blank"
-                class="list-item project-link"
-              >
-                <div class="item-main">
-                  {{ proj.name }}
-                  <el-icon class="link-icon"><TopRight /></el-icon>
+          <section class="highlight-card projects-card" aria-labelledby="projects-heading">
+            <h3 id="projects-heading">{{ t('about.sections.projects') }}</h3>
+            <div class="arcade">
+              <div class="console" aria-hidden="true">
+                <div class="screen">
+                  <div :key="activeProject" class="sprite" :style="spriteStyle(activeProject)"></div>
                 </div>
-                <div class="item-desc">
-                  <template v-if="Array.isArray(proj.desc)">
-                    <div v-for="(line, i) in proj.desc" :key="i" class="desc-line">{{ line }}</div>
-                  </template>
-                  <template v-else>
-                    {{ proj.desc }}
-                  </template>
-                </div>
-              </a>
+                <div class="controls"><i></i><b></b><b></b></div>
+              </div>
+              <div class="project-list">
+                <a
+                  v-for="(proj, index) in projectList"
+                  :key="proj.link"
+                  :href="proj.link"
+                  rel="noopener noreferrer"
+                  target="_blank"
+                  class="project-link"
+                  :class="{ selected: activeProject === index }"
+                  @pointerenter="activeProject = index"
+                  @focus="activeProject = index"
+                >
+                  <span class="sprite" :style="spriteStyle(index)" aria-hidden="true"></span>
+                  <h4 class="item-main">
+                    {{ proj.name }}
+                    <el-icon class="link-icon"><TopRight /></el-icon>
+                  </h4>
+                  <p class="item-desc">
+                    {{ Array.isArray(proj.desc) ? proj.desc.join('\n') : proj.desc }}
+                  </p>
+                </a>
+              </div>
             </div>
-          </div>
+          </section>
 
           <!-- Skills Card (内含 3 个独立 panel) -->
           <div class="highlight-card skills-card">
@@ -141,12 +152,14 @@
 </template>
 
 <script setup lang="ts">
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
+import columbia from '@/assets/comic/columbia.svg'
+import ucsd from '@/assets/comic/ucsd.svg'
 import JourneyTimeline from '@/components/JourneyTimeline.vue'
 import HobbyStickers from '@/components/HobbyStickers.vue'
 import { useI18n } from 'vue-i18n'
 import { useHead } from '@vueuse/head'
-import { Message, School, Briefcase, Folder, Cpu, TopRight, Document } from '@element-plus/icons-vue'
+import { Message, Briefcase, Cpu, TopRight, Document } from '@element-plus/icons-vue'
 
 const { t, tm, locale } = useI18n()
 
@@ -166,10 +179,19 @@ useHead({
   ],
 })
 
-// Data Helpers
-const educationList = computed(() => tm('about.highlights.education') || [])
+const campuses = [
+  { city: 'NEW YORK', art: columbia },
+  { city: 'SAN DIEGO', art: ucsd },
+]
+type Education = { school: string; degree: string; year: string }
+type Project = { name: string; link: string; desc: string | string[] }
+const educationList = computed(() => tm('about.highlights.education') as Education[])
 const workList = computed(() => tm('about.highlights.work') || [])
-const projectList = computed(() => tm('about.highlights.projects') || [])
+const projectList = computed(() => tm('about.highlights.projects') as Project[])
+const activeProject = ref(0)
+// 横向图集的三个画面与项目展示顺序一致。
+const spriteStyle = (index: number) => ({ backgroundPosition: `${(index % 3) * 50}% 0` })
+
 // 分档技能（精通 / 熟练 / 了解）
 const SKILL_TIERS = ['expert', 'proficient', 'familiar'] as const
 type SkillTier = (typeof SKILL_TIERS)[number]

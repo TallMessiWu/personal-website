@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 225">
+  <defs>
+    <linearGradient id="sunset" x2="0" y2="1">
+      <stop stop-color="#ed8284"/><stop offset=".8" stop-color="#ffcd85"/>
+    </linearGradient>
+    <pattern id="glass" width="15" height="19" patternUnits="userSpaceOnUse">
+      <path fill="#23536a" d="M0 0h15v19H0z"/><path fill="#71a5a6" d="M0 19 15 5v14z"/><path stroke="#142e45" stroke-width="3" d="M1 0v19"/>
+    </pattern>
+    <g id="floor" stroke="#26223c" stroke-width="2.8" stroke-linejoin="round">
+      <path fill="url(#glass)" d="M-148 0h296v19h-296z"/>
+      <path fill="#ffe3b0" d="M-156-5h312v7h-312z"/>
+      <path fill="#b87662" d="M-156 2h312l-8 5h-296z"/>
+    </g>
+    <g id="palm" fill="#262038">
+      <path d="M-4 226Q7 115-4 0h5q17 122 10 226z"/>
+      <path id="leaf" d="M-2 1Q16-50 72-18L51-17l-10-7 6 8-14 3-6-9 2 10L16-7z"/>
+      <use href="#leaf" transform="rotate(44) scale(.86)"/><use href="#leaf" transform="rotate(84) scale(.75)"/>
+      <use href="#leaf" transform="scale(-1 1) rotate(8) scale(.92)"/><use href="#leaf" transform="scale(-1 1) rotate(52)"/>
+      <use href="#leaf" transform="rotate(-27) scale(.69)"/><use href="#leaf" transform="scale(-1 1) rotate(-32) scale(.62)"/>
+    </g>
+  </defs>
+  <path fill="url(#sunset)" d="M0 0h600v225H0z"/>
+  <circle cx="155" cy="88" r="69" fill="#fff4ae"/>
+  <path fill="#ffe2b0" d="M0 81h55l33-10h75l23 10zm337-47h55l30-10h92l21 10zm-23 28h155l55 11H330z"/>
+  <path fill="#ae6372" d="M0 141l104-23 74 28 190 12 162-46 70 19v94H0z"/>
+  <path fill="#71466a" d="M0 167l87-26 150 36 181-3 123-39 59 9v81H0z"/>
+  <path fill="none" stroke="#37233d" stroke-width="2" d="M185 40q7-2 11 3 4-5 11-5m198 10q8-2 14 3 2-5 12-6M390 17q7-1 10 3 2-4 10-6"/>
+  <g transform="translate(302 0)">
+    <path fill="#333052" stroke="#26223c" stroke-width="3" d="M-100 210v-100h200v100z"/>
+    <use href="#floor" transform="translate(0 43) scale(.53 1)"/><use href="#floor" transform="translate(0 62) scale(.74 1)"/>
+    <use href="#floor" transform="translate(0 81) scale(.89 1)"/><use href="#floor" transform="translate(0 100)"/>
+    <use href="#floor" transform="translate(0 119) scale(.86 1)"/><use href="#floor" transform="translate(0 138) scale(.67 1)"/>
+    <path id="ribs" fill="#ffcc9b" stroke="#29223d" stroke-width="3" d="M-152 100h15l74 81 15 24h-22zm63-40h14l52 125-5 22h-12zm43-20h13l28 128-9 26z"/>
+    <use href="#ribs" transform="scale(-1 1)"/>
+    <path fill="#ffe5ac" stroke="#29223d" stroke-width="3" d="M-150 186h300v8h-300zm-29 23h358v22h-358z"/>
+  </g>
+  <use href="#palm" transform="translate(76 58) rotate(-5)"/><use href="#palm" transform="translate(527 72) scale(-1 1) rotate(-9)"/>
+  <use href="#palm" transform="translate(595 120) scale(.56)"/>
+  <path fill="#22213a" d="M0 173q20-16 42 0 32-9 61 15l62 19 70 18H0zm600-5q-36-24-68 5-44-4-59 25l-116 27h243z"/>
+</svg>

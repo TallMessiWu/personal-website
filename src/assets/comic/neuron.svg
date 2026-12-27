@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 190" fill="none" stroke-linejoin="round" stroke-linecap="round">
+  <path id="branches" stroke="#181326" stroke-width="12" d="M86 87 50 56l-2-27M50 56 22 61M90 91 108 48l-12-24M108 48l23-13M82 95l-51 15-9 26M31 110l-16-10M86 101l-12 35 12 28M74 136l-24 13M97 98l41 18 19 31 24 11M157 147l-7 25M99 92l55-22 18 11M154 70l13-23"/>
+  <path stroke="#fff1cc" stroke-width="5" d="M86 87 50 56l-2-27M50 56 22 61M90 91 108 48l-12-24M108 48l23-13M82 95l-51 15-9 26M31 110l-16-10M86 101l-12 35 12 28M74 136l-24 13M97 98l41 18 19 31 24 11M157 147l-7 25M99 92l55-22 18 11M154 70l13-23"/>
+  <g stroke="#181326" stroke-width="5" fill="#ffcb54">
+    <path fill="#ff81ac" d="m51 59 34 10 21-23 6 25 38-1-27 22 14 25-34-1-28 21 1-23-41-4 30-23Z"/>
+    <circle cx="94" cy="92" r="16" fill="#fff4dc"/><circle cx="98" cy="89" r="5" fill="#181326"/>
+    <circle cx="48" cy="28" r="7"/><circle cx="171" cy="82" r="7"/><circle cx="50" cy="149" r="7"/><circle cx="150" cy="172" r="7"/>
+  </g>
+</svg>

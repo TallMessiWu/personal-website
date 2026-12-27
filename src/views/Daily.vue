@@ -35,7 +35,7 @@
             <el-icon><Close /></el-icon>
           </button>
           <div class="modal-content">
-             <daily-card :post="activePost" :expanded="true" :data-world="prints.get(activePost._id)?.world" />
+             <daily-card :post="activePost" :data-world="prints.get(activePost._id)?.world" />
           </div>
         </div>
       </div>

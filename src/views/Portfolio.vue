@@ -134,7 +134,6 @@
           <div class="modal-content">
             <daily-card
               :post="activePost"
-              :expanded="true"
               :data-world="prints.get(activePost._id)?.world"
             />
           </div>

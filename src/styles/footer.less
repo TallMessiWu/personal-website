@@ -31,6 +31,7 @@
   display: flex;
   align-self: stretch;
   align-items: center;
+  padding-block: 22px 14px;
   gap: 1.8vw;
   b {
     display: block;
@@ -47,16 +48,15 @@
   }
 }
 .footer-cat {
-  width: clamp(90px, 10vw, 145px);
-  align-self: end;
+  width: clamp(90px, 9vw, 120px);
+  flex: none;
   rotate: 9deg;
-  translate: 0 16%;
   filter: drop-shadow(3px 2px var(--paper));
   transition:
     translate 0.28s ease-out,
     rotate 0.28s;
   &:hover {
-    translate: 0 4%;
+    translate: 0 -10px;
     rotate: -6deg;
   }
 }
@@ -132,11 +132,10 @@
   .ending {
     justify-content: center;
     gap: 15px;
-    padding-top: 16px;
+    padding-inline: 16px;
   }
   .footer-cat {
     width: 82px;
-    translate: 0 6%;
   }
   .social-links {
     width: 100%;

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 225">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#549ac4"/><stop offset="1" stop-color="#c6e5df"/>
+    </linearGradient>
+    <pattern id="windows" width="15" height="17" patternUnits="userSpaceOnUse">
+      <rect width="15" height="17" fill="#527591"/><rect x="4" y="4" width="5" height="9" fill="#b4c8cc"/>
+    </pattern>
+    <g id="column">
+      <path fill="#f9e8bb" d="M0 0h15v66H0z"/><path fill="#be9274" d="M10 0h5v66h-5z"/>
+      <path stroke="#634c49" stroke-width="1.5" d="M-2 3h19M-2 62h19M6 7v51"/>
+    </g>
+    <g id="elm">
+      <path fill="#174354" d="M-48 2q-29-44 4-58-4-36 28-33 24-26 48 0 37 7 27 39Q97-12 55 9Z"/>
+      <path fill="#42837c" d="M-56-41q-5-10 12-15-4-36 28-33 23-23 45-3L6-75l5 9-32 9-1 15-18 6Z"/>
+      <path stroke="#182e45" stroke-width="5" fill="none" d="M2 38l-3-90M0 1l-31-33M-1-15l25-29"/>
+    </g>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h600v225H0z"/>
+  <circle fill="#ffdc85" cx="408" cy="75" r="57"/>
+  <path fill="#fff4d5" d="M0 39h54q16-26 39-16 27-25 52 8h43l25 8H0zm329 18h92q23-17 40-10 26-24 51 0h77l11 10zm-181 8h47l16 6H95z"/>
+  <path stroke="#234156" stroke-width="2.4" fill="none" d="M178 30q9-1 13 5 3-6 13-8m6 19q6-1 10 4 3-6 9-6M438 22q6-1 11 4 3-6 10-7"/>
+  <path fill="url(#windows)" d="M0 196V69h77v31h64V83h45v43h243V82h57V63h56v49h58v84z"/>
+  <g stroke="#233349" stroke-width="3" stroke-linejoin="round">
+    <path fill="#bf8365" d="M115 199v-69h74V99h222v31h74v69z"/>
+    <path fill="#e0aa77" d="M211 104V84h178v20z"/>
+    <path fill="#3a657d" d="M220 84q4-46 80-56 76 10 80 56z"/>
+    <path fill="#649595" stroke="none" d="M223 80q10-42 77-50l24 8q-27-3-52 32z"/>
+    <path fill="none" stroke-width="1.5" d="M247 83q3-38 53-55-21 18-23 55m76 0q-3-38-53-55 21 18 23 55m-23-55v55"/>
+    <path fill="#e9be94" d="M290 28V18h20v10zm-5-10 15-8 15 8zm-75 62h180v8H210zm-48 37 138-31 138 31v10H162z"/>
+    <path fill="#f8e4b2" d="M179 117l121-26 121 26zM108 136v-8h384v8z"/>
+    <path fill="#293447" d="M162 136h276v52H162z"/>
+  </g>
+  <g transform="translate(176 128)">
+    <use href="#column"/><use href="#column" x="26"/><use href="#column" x="52"/><use href="#column" x="78"/><use href="#column" x="104"/>
+    <use href="#column" x="130"/><use href="#column" x="156"/><use href="#column" x="182"/><use href="#column" x="208"/><use href="#column" x="234"/>
+  </g>
+  <path fill="#e9b986" stroke="#26344c" stroke-width="3" d="M68 230l89-40h286l89 40z"/>
+  <path stroke="#966a55" stroke-width="3" d="M148 197h304m-319 7h334m-350 7h366m-384 8h402"/>
+  <use href="#elm" x="88" y="181"/><use href="#elm" x="518" y="178"/>
+  <use href="#elm" x="8" y="155"/><use href="#elm" x="596" y="166"/>
+  <path fill="#132d43" d="M0 175l61 12 20-7 83 18-46 27H0zm600-2-50 17-17-9-101 16 51 28h117z"/>
+</svg>

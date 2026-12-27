@@ -1,8 +1,6 @@
 <template>
-  <div class="daily-card" :class="{ 'is-expanded': expanded, 'no-media': !hasMedia }" ref="cardRef">
-    <!-- Move Live Icon to root for absolute top-left positioning relative to card -->
-    <!-- Only show when expanded as requested -->
-    <div v-if="(isCurrentLivePhoto || isSingleLivePhoto) && expanded && !isPlayingLive"
+  <div class="daily-card is-expanded" :class="{ 'no-media': !hasMedia }">
+    <div v-if="isCurrentLivePhoto && !isPlayingLive"
          class="live-icon-wrapper">
       <div class="live-icon-badge"
            :class="{ 'is-expanded': liveIconExpanded }"
@@ -109,8 +107,8 @@
 
     <div class="media-container" v-if="(post.images && post.images.length > 0) || post.video">
       <!-- 1. Video Expanded Mode: Bilibili Iframe or Auto-play simulation -->
-      <div v-if="post.video && expanded" class="video-player-container">
-        <iframe v-if="isBilibili && bilibiliSrc"
+      <div v-if="post.video" class="video-player-container">
+        <iframe v-if="bilibiliSrc"
                 :src="bilibiliSrc"
                 :title="post.title || $t('comic.video')"
                 scrolling="no"
@@ -131,7 +129,7 @@
       </div>
 
       <!-- 2. Multi-Image Expanded Mode: Slider -->
-      <div v-else-if="post.images && post.images.length > 1 && expanded" class="image-slider">
+      <div v-else-if="post.images && post.images.length > 1" class="image-slider">
         <!-- Image Slider Track -->
         <div class="slider-track"
              :class="{ 'is-swiping': isSwiping }"
@@ -195,7 +193,7 @@
         </div>
       </div>
 
-      <!-- 3. Default / Collapsed Mode OR Single Image Expanded -->
+      <!-- 单图与单张实况 -->
       <div v-else class="media-preview" @click="handleMediaClick">
         <!-- Case 1: Single Live Photo -->
         <template v-if="isSingleLivePhoto">
@@ -221,45 +219,21 @@
            </div>
         </template>
 
-        <!-- Case 2: Standard Image or Video Indicator -->
-        <template v-else>
-          <!-- Show first image if available -->
-          <img v-if="post.images && post.images.length > 0"
-               :src="coverImageSrc"
-               alt="post cover"
-               loading="lazy"
-               referrerpolicy="no-referrer" />
-
-          <!-- Fallback for video without custom cover -->
-          <div v-else-if="post.video" class="video-placeholder">
-            <span>Preview Video</span>
-          </div>
-
-          <!-- Video Indicator (Bilibili/Main Video) -->
-          <div v-if="post.video" class="video-indicator">
-            <el-icon><CaretRight /></el-icon>
-          </div>
-        </template>
-
-        <!-- Pinned Indicator -->
-        <div v-if="post.pinned" class="pinned-indicator">
-           {{ $t('daily.pinned') }}
-        </div>
+        <img v-else :src="coverImageSrc" alt="post cover" loading="lazy" referrerpolicy="no-referrer" />
       </div>
     </div>
 
     <div class="content-container">
       <h3 class="title">{{ post.title }}</h3>
 
-      <div v-if="expanded && post.content" class="full-content">
+      <div v-if="post.content" class="full-content">
         <p class="text-content">{{ post.content }}</p>
       </div>
-      <!-- Show content ONLY if it's a text-only post (no image/video) and collapsed -->
-      <p v-if="(!post.images?.length && !post.video) && post.content && !expanded" class="excerpt">{{ post.content }}</p>
+
 
       <div class="meta">
-        <span class="date">{{ formattedDate }}</span>
-        <a v-if="expanded && bilibiliId" :href="'https://www.bilibili.com/video/' + bilibiliId"
+        <span class="date">{{ post.date }}</span>
+        <a v-if="bilibiliId" :href="'https://www.bilibili.com/video/' + bilibiliId"
            target="_blank" rel="noopener noreferrer">{{ $t('comic.bilibili') }} ↗</a>
       </div>
     </div>
@@ -267,18 +241,15 @@
 </template>
 
 <script setup lang="ts">
-import { Star, CaretRight, ArrowLeft, ArrowRight, Close, ArrowDown, RefreshRight } from '@element-plus/icons-vue'
+import { ArrowLeft, ArrowRight, Close, ArrowDown, RefreshRight } from '@element-plus/icons-vue'
 import { ref, computed, watch, nextTick, onMounted, onUnmounted } from 'vue';
 import { useBackClose } from '@/composables/useBackClose';
 
-import { dailyData, type Post } from '@/data/dailyData';
+import type { Post } from '@/data/dailyData';
 import muteIcon from '@/assets/buttons/mute.svg';
 import unmuteIcon from '@/assets/buttons/unmute.svg';
 
-const props = defineProps<{
-  post: Post,
-  expanded?: boolean
-}>()
+const props = defineProps<{ post: Post }>()
 
 // Viewer State
 const viewerShow = ref(false);
@@ -304,11 +275,6 @@ const hasMedia = computed(() => {
   return (props.post.images && props.post.images.length > 0) || !!props.post.video;
 });
 
-// Preview List for el-image
-const previewList = computed(() => {
-  if (!props.post.images) return [];
-  return props.post.images.map(img => img.thumbnail || img.image);
-});
 
 // Slider Logic
 const currentImageIndex = ref(0);
@@ -325,12 +291,6 @@ const shouldRenderViewerMedia = (index: number) => {
   return Math.abs(index - viewerIndex.value) <= 1;
 };
 
-// Helper to get current image source (for single preview fallback)
-const currentImageSrc = computed(() => {
-  if (!props.post.images || !props.post.images.length) return '';
-  const item = props.post.images[currentImageIndex.value];
-  return item?.thumbnail || item?.image || '';
-});
 
 // Helper to check if current item is Live Photo
 const isCurrentLivePhoto = computed(() => {
@@ -363,7 +323,7 @@ const coverImageSrc = computed(() => {
 });
 
 const playLivePhoto = () => {
-  if (!(isCurrentLivePhoto.value || isSingleLivePhoto.value)) return;
+  if (!isCurrentLivePhoto.value) return;
 
   if (livePhotoTimer) clearTimeout(livePhotoTimer);
 
@@ -421,20 +381,12 @@ const replayLivePhoto = () => {
 };
 
 const handleMediaClick = (e: MouseEvent) => {
-  if (props.expanded) {
-    e.stopPropagation();
-
-    // 1. If playing on card, stop it
-    stopLivePhoto();
-
-    // 2. Open viewer at current index
-    viewerIndex.value = currentImageIndex.value;
-    viewerShow.value = true;
-    viewerBack.activate();
-
-    // 3. Start viewer playback logic
-    playViewerLive();
-  }
+  e.stopPropagation();
+  stopLivePhoto();
+  viewerIndex.value = currentImageIndex.value;
+  viewerShow.value = true;
+  viewerBack.activate();
+  playViewerLive();
 };
 
 const closeViewer = () => {
@@ -529,26 +481,16 @@ const handleKeydown = (e: KeyboardEvent) => {
 
 onMounted(() => {
   window.addEventListener('keydown', handleKeydown);
-
-  // If mounted in expanded state (e.g. in Modal), set body class and autoplay
-  if (props.expanded) {
-    document.body.classList.add('modal-open');
-    if (isCurrentLivePhoto.value || isSingleLivePhoto.value) {
-      playLivePhoto();
-    }
-  }
+  document.body.classList.add('modal-open');
+  if (isCurrentLivePhoto.value) playLivePhoto();
 });
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
   if (livePhotoTimer) clearTimeout(livePhotoTimer);
   if (viewerLiveTimer) clearTimeout(viewerLiveTimer);
-  if (props.expanded) {
-    document.body.classList.remove('modal-open');
-  }
+  document.body.classList.remove('modal-open');
 });
-
-
 
 const onLiveVideoEnded = () => {
   isPlayingLive.value = false;
@@ -559,27 +501,9 @@ const onLiveVideoEnded = () => {
   }
 };
 
-// Watch for slide changes to reset and maybe auto-play logic
 watch(currentImageIndex, () => {
-  stopLivePhoto(); // Stop previous
-  if (isCurrentLivePhoto.value && props.expanded) {
-    playLivePhoto(); // Start new if Live
-  }
-});
-
-// Watch for expanded state to start auto-play if first slide is Live
-watch(() => props.expanded, (newVal) => {
-  if (newVal) {
-    document.body.classList.add('modal-open');
-    isLiveMuted.value = true; // 重置为默认静音
-    if (isCurrentLivePhoto.value || isSingleLivePhoto.value) {
-      playLivePhoto();
-    }
-  } else {
-    document.body.classList.remove('modal-open');
-    stopLivePhoto();
-    isLiveMuted.value = true; // 关闭卡片时重置静音状态
-  }
+  stopLivePhoto();
+  if (isCurrentLivePhoto.value) playLivePhoto();
 });
 
 const nextImage = () => {
@@ -695,56 +619,17 @@ const bilibiliSrc = computed(() => bilibiliId.value
   ? `https://player.bilibili.com/player.html?bvid=${bilibiliId.value}&page=1&high_quality=1&danmaku=0`
   : '');
 
-const isBilibili = computed(() => {
-  return props.post.video && (props.post.video.includes('bilibili.com') || props.post.video.includes('BV'));
-});
-
-// Date Formatting Logic
-const formattedDate = computed(() => {
-  if (props.expanded) {
-    return props.post.date; // Returns full "2025-07-03 17:30" (24h)
-  }
-  // Returns only "2025-07-03" (YYYY-MM-DD)
-  // Assuming date format in data is "YYYY-MM-DD HH:mm"
-  return props.post.date.split(' ')[0];
-});
 </script>
 
 <style scoped lang="less">
 .daily-card {
   background-color: var(--color-surface);
   color: var(--color-text-primary);
-  border: 1px solid var(--color-border);
-  border-radius: 12px; /* Increased border radius for Little Red Book style */
   overflow: hidden;
-  break-inside: avoid;
-  /* margin-bottom: 20px;  <-- Removed for flex gap */
-  box-shadow: var(--shadow-sm);
-  transition: all 0.2s ease-out;
-  cursor: pointer;
-
-  /* Layout adjusted for JS masonry */
   width: 100%;
   position: relative;
 
-
-
-  &:not(.is-expanded):hover {
-    transform: translateY(-4px);
-    box-shadow: var(--shadow-md);
-    border-color: var(--color-accent-primary);
-
-    .title {
-      color: var(--color-accent-primary);
-    }
-  }
-
   &.is-expanded {
-    margin-bottom: 0;
-    box-shadow: none;
-    border: none;
-    border-radius: 0; /* Let the modal container handle the rounding */
-    cursor: default;
     height: 100%;
     display: flex;
     flex-direction: column;
@@ -813,13 +698,6 @@ const formattedDate = computed(() => {
       overflow-y: auto;
     }
 
-    .pinned-indicator {
-      display: none; /* Hide when expanded or adjust position if needed */
-    }
-
-    .pinned-indicator {
-      display: none; /* Hide when expanded or adjust position if needed */
-    }
   }
 }
 
@@ -887,10 +765,7 @@ const formattedDate = computed(() => {
         background-color: transparent;
       }
 
-      /* Ensure cursor is zoom-in when expanded to indicate preview */
-      .is-expanded & {
-        cursor: zoom-in;
-      }
+      cursor: zoom-in;
     }
 
     .slider-image {
@@ -1014,41 +889,7 @@ const formattedDate = computed(() => {
       display: block;
     }
 
-    /* Target the container in preview mode */
-    & {
-       .is-expanded & {
-          cursor: zoom-in;
-       }
-    }
-
-    .video-placeholder {
-      width: 100%;
-      aspect-ratio: 16/9;
-      background-color: #1a1a1a;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: var(--color-text-secondary);
-    }
-
-    .video-indicator {
-      position: absolute;
-      top: 10px;
-      right: 10px;
-      width: 24px;
-      height: 24px;
-      background-color: rgba(0, 0, 0, 0.6);
-      border-radius: 50%; /* Circle or rounded square? Triangle implies shape... keep it simple wrapper */
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      color: #fff;
-
-      .el-icon {
-        font-size: 14px;
-        margin-left: 2px; /* Visual balance for triangle */
-      }
-    }
+    cursor: zoom-in;
   }
 }
 
@@ -1070,17 +911,6 @@ const formattedDate = computed(() => {
   font-family: var(--font-family-base);
 }
 
-.excerpt {
-  font-size: 0.9rem;
-  color: var(--color-text-secondary);
-  line-height: 1.6;
-  margin-bottom: 12px;
-  display: -webkit-box;
-  -webkit-line-clamp: 2; /* Limit to 2 lines as requested */
-  line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
 
 .full-content {
   .text-content {
@@ -1103,34 +933,6 @@ const formattedDate = computed(() => {
   padding-top: 12px;
 }
 
-@keyframes pulse {
-  0% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.7; transform: scale(1.1); }
-  100% { opacity: 1; transform: scale(1); }
-}
-
-.pinned-indicator {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  height: 24px;
-  background-color: var(--color-accent-primary); /* Use primary color */
-  border-radius: 12px;
-  padding: 0 10px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  color: #fff;
-  z-index: 5;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
-  font-size: 0.8rem;
-  font-weight: bold;
-
-
-  .pinned-indicator {
-    display: none; /* Hide when expanded or adjust position if needed */
-  }
-}
 
 .live-photo-container {
   position: relative;
