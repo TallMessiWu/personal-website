@@ -1,0 +1,976 @@
+.post {
+  container-type: inline-size;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  text-align: left;
+  isolation: isolate;
+}
+.piece {
+  isolation: isolate;
+  position: relative;
+  display: block;
+  background: var(--stock);
+  color: var(--ink);
+  line-height: 1.38;
+  overflow: hidden;
+  box-shadow:
+    0 5px 10px #19132125,
+    0 16px 28px -17px #23183457;
+  font:
+    800 clamp(14px, 5.6cqw, 28px) / 1.4 'PingFang SC',
+    sans-serif;
+  overflow-wrap: anywhere;
+}
+.skyprint,
+.piece .fx {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.skyprint {
+  background: var(--art) center/100% 100%;
+  z-index: -1;
+}
+.piece time {
+  display: block;
+  font:
+    700 clamp(10px, 3.2cqw, 15px) / 1.35 'Courier New',
+    monospace;
+  letter-spacing: 0.035em;
+}
+.piece .frame {
+  position: relative;
+  display: block;
+}
+.piece .frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 39%;
+  filter: none;
+}
+.piece .legend {
+  position: relative;
+  display: block;
+  padding: 5cqw;
+  background: var(--stock);
+}
+.piece strong {
+  display: block;
+  font-weight: 900;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+.piece time {
+  color: var(--sign);
+  margin-bottom: 2.1cqw;
+}
+.extract {
+  font-size: 0.78em;
+  font-weight: 500;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  line-height: 1.65;
+  white-space: pre-line;
+  margin-top: 2cqw;
+}
+.piece .mark {
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+  line-height: 1;
+  right: 6%;
+  top: 6%;
+  font:
+    italic 9cqw/1 Impact,
+    sans-serif;
+}
+.mark svg {
+  width: 100%;
+  height: auto;
+}
+.piece .fx {
+  z-index: 3;
+  opacity: 0;
+}
+.piece.words {
+  padding-block: 24cqw 11cqw;
+  min-height: 74cqw;
+}
+.piece.words .legend {
+  margin-block: 0;
+}
+.piece.words .mark {
+  top: 9cqw;
+  font-size: 6cqw;
+}
+.words strong {
+  font-size: 1.2em;
+}
+.words .extract {
+  font-size: 0.95em;
+}
+.words .legend {
+  z-index: 1;
+}
+/* 水彩与美漫 */
+.wc,
+.sumi,
+.rena,
+.mandala {
+  font-family: 'Songti SC', Georgia, serif;
+}
+.piece.wc {
+  padding: 8% 0 5%;
+}
+.wc .frame {
+  aspect-ratio: 1.13;
+  mask: var(--wash) center/106% 103% no-repeat;
+  mask-mode: luminance;
+}
+.wc .legend {
+  background: transparent;
+}
+.wc .legend {
+  padding: 0 10% 5%;
+  margin-top: -1%;
+  font-size: 1.04em;
+}
+.wc .legend:after {
+  content: '✧　﹏　✧';
+  font: 1em Georgia;
+  display: block;
+  margin-top: 4%;
+  color: #7d3554;
+}
+.wc .mark {
+  color: #fff5c9;
+  top: 49%;
+  right: 7%;
+  font: 13cqw Georgia;
+  text-shadow: 0 0 18px #fff5ac;
+}
+.wc .mark i {
+  font-size: 0.4em;
+}
+.wc .words .legend {
+  background: #ffe8da;
+}
+.wc .fx {
+  background:
+    radial-gradient(ellipse at 25% 35%, #fc89cb, transparent 64%),
+    radial-gradient(ellipse at 88% 65%, #7ea6ff, transparent 65%);
+  mask: var(--wash) center/cover;
+  mask-mode: luminance;
+}
+.piece.comic {
+  padding: 14% 6% 14%;
+  border: 3px solid;
+  box-shadow: 5px 6px #101127;
+}
+.comic .frame {
+  rotate: -5deg;
+  border: 1.25cqw solid;
+  box-shadow:
+    -1.3cqw 0 #14deec,
+    1.8cqw 1.7cqw #ff154f;
+  aspect-ratio: 1.24;
+}
+.comic .legend {
+  rotate: 3deg;
+  box-shadow: 1.3cqw 1.3cqw #131126;
+  background: #ffe233;
+  border: 1cqw solid;
+  margin-top: -2%;
+  font-style: italic;
+}
+.comic .mark {
+  background: #ffe622;
+  clip-path: polygon(
+    0 31%,
+    23% 29%,
+    13% 0,
+    45% 18%,
+    67% 0,
+    71% 23%,
+    100% 17%,
+    88% 48%,
+    100% 83%,
+    66% 71%,
+    58% 100%,
+    39% 78%,
+    12% 100%,
+    17% 60%
+  );
+  width: 35%;
+  height: 24cqw;
+  top: 55%;
+  right: 1%;
+  rotate: -13deg;
+  color: #101129;
+  text-shadow: 0.6cqw 0.4cqw #ff4975;
+  font-size: 7.2cqw;
+}
+.comic strong {
+  font-weight: 1000;
+  text-shadow: 1px 1px #fff;
+}
+.comic .fx {
+  background: repeating-conic-gradient(
+    from 12deg,
+    transparent 0 7deg,
+    #ffe94a 7.4deg 8deg,
+    transparent 8.5deg 14deg
+  );
+  mask: radial-gradient(transparent 38%, #000);
+}
+/* 手稿与波普 */
+.piece.rena {
+  padding: 16% 9% 23%;
+  box-shadow:
+    inset 0 0 1.2em #74391566,
+    1px 6px 14px #5c412429;
+  outline: 1px solid #643a1c88;
+  outline-offset: -2.5cqw;
+}
+.rena .frame {
+  aspect-ratio: 1.36;
+  outline: 1px solid;
+  outline-offset: 1.8cqw;
+  padding: 1px;
+  border: 1px solid;
+}
+.rena .legend {
+  background: #efcf99e8;
+  padding: 5% 4% 4%;
+  margin-top: 5%;
+  outline: 1px solid #78442670;
+}
+.piece.rena.illustrated {
+  padding-bottom: 25%;
+}
+.rena .legend time {
+  font: italic 4.2cqw Georgia;
+  border-bottom: 1px solid;
+  padding-bottom: 2cqw;
+}
+.rena .mark {
+  width: 46%;
+  top: auto;
+  right: 6%;
+  bottom: 3%;
+  color: #733918;
+  transform-origin: 0 100%;
+}
+.rena .fx {
+  background: repeating-linear-gradient(115deg, #51240077 0 1px, transparent 1px 6px);
+  mix-blend-mode: multiply;
+}
+.piece.pop {
+  padding: 12% 4% 10%;
+  border: 3px solid #101122;
+}
+.pop .frame {
+  aspect-ratio: 1.16;
+  clip-path: polygon(0 7%, 100% 0, 90% 93%, 0 100%);
+  background: #131220;
+}
+.pop .frame img {
+  clip-path: polygon(2% 9%, 98% 2%, 88% 91%, 2% 98%);
+}
+.pop .legend {
+  margin: 3% 6% 0;
+  rotate: -4deg;
+  background: #fffdf0;
+  border-radius: 45% 30% 36% 32%/27% 45% 28% 44%;
+  text-align: center;
+  padding: 8% 7%;
+  box-shadow:
+    0 0 0 1cqw,
+    1.9cqw 2.1cqw #111322;
+  font-size: 0.94em;
+}
+.pop .mark {
+  top: 46%;
+  right: 1%;
+  background: #ffe621;
+  clip-path: polygon(
+    50% 15%,
+    68% 0,
+    70% 22%,
+    98% 14%,
+    84% 38%,
+    100% 58%,
+    78% 62%,
+    98% 86%,
+    66% 80%,
+    54% 100%,
+    41% 80%,
+    8% 96%,
+    22% 67%,
+    0 57%,
+    18% 41%,
+    0 18%,
+    34% 24%,
+    32% 0
+  );
+  height: 34cqw;
+  width: 43%;
+  rotate: 10deg;
+  color: #ef223a;
+  text-shadow: 0.7cqw 0.7cqw #111322;
+  -webkit-text-stroke: 0.3cqw #111322;
+}
+.pop .fx {
+  background: radial-gradient(#ffdc22 28%, transparent 32%) 0 0/4cqw 4cqw;
+}
+/* 拼贴与纹样 */
+.piece.zine {
+  padding: 15% 5% 13%;
+}
+.zine .frame {
+  aspect-ratio: 1.15;
+  rotate: -6deg;
+  background: white;
+  padding: 1.5cqw;
+  mask: var(--rip) center/105% 105% no-repeat;
+  mask-mode: luminance;
+}
+.zine .legend {
+  background: transparent;
+  margin-top: -3%;
+  padding: 0 4%;
+}
+.zine .legend time {
+  width: max-content;
+  rotate: -3deg;
+  padding: 1.4cqw;
+  color: white;
+  background: #141219;
+}
+.zine strong,
+.zine .extract {
+  background: #cfff17;
+  padding: 3cqw;
+  rotate: 3deg;
+  box-shadow: 1cqw 1cqw #131313;
+}
+.zine .mark {
+  display: flex;
+  right: 1%;
+  top: 52%;
+  rotate: -13deg;
+}
+.zine .mark i {
+  font: 900 8cqw Georgia;
+  background: #ff498f;
+  color: #131016;
+  padding: 0.5cqw 1.2cqw;
+  rotate: 9deg;
+}
+.zine .mark i:nth-child(2) {
+  color: white;
+  background: black;
+  rotate: -6deg;
+}
+.zine .fx {
+  background: url('../assets/comic/news.webp') center/cover;
+  mask: var(--rip) center/100% 100%;
+  mask-mode: luminance;
+}
+.piece.mandala {
+  padding: 18% 12% 16%;
+  outline: 2px solid #ffce69;
+  outline-offset: -2cqw;
+}
+.mandala .frame {
+  aspect-ratio: 1.05;
+  border-radius: 50% 50% 2% 2%;
+  outline: 1px solid #ffc761;
+  outline-offset: 1.6cqw;
+  border: 1cqw solid #ffc751;
+  overflow: hidden;
+}
+.mandala .legend {
+  margin-top: 4%;
+  outline: 1px solid #ffc761;
+  outline-offset: -1.5cqw;
+  padding: 8% 6%;
+  text-align: center;
+}
+.mandala .mark {
+  background: url('../assets/comic/lotus.webp') center/contain no-repeat;
+  width: 28%;
+  aspect-ratio: 1;
+  top: 45%;
+  right: -4%;
+}
+.mandala .fx {
+  background: url('../assets/comic/lotus.webp') center/contain no-repeat;
+}
+/* 行动画与水墨 */
+.piece.drip {
+  padding: 16% 5% 14%;
+}
+.drip .frame {
+  aspect-ratio: 1.26;
+  rotate: 3deg;
+  mask: var(--rip) center/110% 100%;
+  mask-mode: luminance;
+}
+.drip .legend {
+  background: #fff6dc;
+  margin: -2% 2% 0;
+  rotate: -4deg;
+  padding: 4%;
+  box-shadow: 1.5cqw 1.6cqw #143fce;
+}
+.drip .mark {
+  width: 38%;
+  aspect-ratio: 1;
+  background: url('../assets/comic/drip.webp') center/150%;
+  mask: var(--wash) center/100% 100%;
+  top: 49%;
+  right: -6%;
+  mix-blend-mode: multiply;
+  z-index: 0;
+  top: 38%;
+}
+.drip .fx {
+  background: url('../assets/comic/drip.webp') center/cover;
+  mask: var(--rip) center/100% 100%;
+  mask-mode: luminance;
+}
+.piece.sumi {
+  padding: 14% 3% 19%;
+}
+.sumi .frame {
+  aspect-ratio: 1.18;
+  mask: var(--wash) center/102% 108% no-repeat;
+  mask-mode: luminance;
+}
+
+.sumi .legend {
+  background: #fffaedeb;
+  margin: -5% 4% 0 7%;
+  padding: 5% 6%;
+  font-size: 1.03em;
+}
+.sumi .legend strong {
+  font-weight: 600;
+  line-height: 1.55;
+}
+
+.sumi .fx {
+  background: #0e2323;
+  mask: var(--wash) center/100% 100%;
+  transform-origin: 30% 90%;
+}
+/* 黑色电影与未来建筑 */
+.piece.noir {
+  padding: 30% 9% 32%;
+  outline: 2px solid white;
+  outline-offset: -2.7cqw;
+  background: black;
+}
+.noir .legend {
+  border: 1px solid #fff;
+  rotate: -2deg;
+  padding: 7%;
+  background: #080808;
+}
+.noir strong {
+  font-weight: 1000;
+  line-height: 1.16;
+  font-style: italic;
+}
+.noir .legend time {
+  color: #fff;
+  border-top: 1px solid;
+  padding-top: 2cqw;
+}
+.piece.noir .mark {
+  top: auto;
+  bottom: 8%;
+  right: 4%;
+  display: block;
+  font: 900 5cqw monospace;
+  letter-spacing: 0.06em;
+  rotate: -12deg;
+  white-space: pre;
+  border: 3px double;
+  background: #fff;
+  color: #111;
+  padding: 1cqw 3cqw;
+}
+.noir .fx {
+  background: repeating-linear-gradient(-18deg, #111 0 6%, #fff6 6.5% 11%);
+}
+.piece.future {
+  padding: 19% 7% 17%;
+}
+.future .frame {
+  aspect-ratio: 1.3;
+  background: #a1fafe;
+  clip-path: polygon(0 14%, 14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%);
+  padding: 0.8cqw;
+}
+.future .frame img {
+  clip-path: inherit;
+}
+.future .legend {
+  margin: 6% 1% 0;
+  border-left: 1cqw solid #fa7533;
+  padding: 5%;
+  background: #061933;
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 91% 100%, 0 100%);
+}
+.future .mark {
+  background: #ff7e38;
+  color: #19172b;
+  top: 53%;
+  font: 700 4cqw monospace;
+  padding: 2cqw;
+  right: 4%;
+}
+.future .fx {
+  background: repeating-radial-gradient(
+    ellipse at 45% 32%,
+    transparent 0 9%,
+    #5de6ea99 9.2% 9.6%,
+    transparent 10% 11%
+  );
+}
+/* 夸张透视、重墨排线与金色拟声字只绘制在媒体外层。 */
+.piece.jojo {
+  padding: 21% 7% 13%;
+}
+.jojo .frame {
+  aspect-ratio: 1.12;
+  border: 1.3cqw solid #180922;
+  rotate: -5deg;
+  box-shadow: 1.3cqw 1.3cqw #b6ff98, 2.6cqw 2.6cqw #1c0a28;
+}
+.jojo .legend {
+  margin: -2% -1% 0 3%;
+  rotate: 3deg;
+  color: #220e2c;
+  font-weight: 950;
+  border: 0.9cqw solid #190a22;
+  box-shadow: 1.6cqw 1.6cqw #1c0b28;
+}
+.jojo .legend strong {
+  transform: skew(-7deg);
+}
+.piece.jojo .mark {
+  top: 8%;
+  left: 6%;
+  right: auto;
+  rotate: -14deg;
+  transform: skew(-16deg);
+  font: 1000 12cqw/1 'Hiragino Kaku Gothic ProN', 'PingFang SC', sans-serif;
+  letter-spacing: -0.1em;
+  color: #ffed49;
+  -webkit-text-stroke: 0.45cqw #1b0a28;
+  text-shadow: 0.8cqw 1.1cqw #160623, 1.35cqw 1.8cqw #d94ba9;
+}
+.jojo .fx {
+  background: repeating-linear-gradient(120deg, transparent 0 6px, #e6ff91 6px 7px);
+  mask: radial-gradient(transparent 43%, black);
+}
+.piece.glitch {
+  padding: 14% 4% 12%;
+  box-shadow:
+    4px 3px #f02e91,
+    -3px -2px #1de6ed;
+}
+.glitch .frame {
+  aspect-ratio: 1.16;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    99% 36%,
+    96% 36%,
+    96% 46%,
+    100% 46%,
+    100% 100%,
+    0 100%,
+    0 78%,
+    3% 78%,
+    3% 73%,
+    0 73%
+  );
+}
+.glitch .legend {
+  margin-top: -6%;
+  border-top: 0.6cqw solid #76fbff;
+  background: #0e0925;
+}
+.glitch .legend strong {
+  text-shadow:
+    0.42cqw 0 #fe478c,
+    -0.42cqw 0 #1adfea;
+}
+.glitch .mark {
+  top: 52%;
+  right: 0;
+  font: 700 5cqw monospace;
+  background: #f42890;
+  padding: 0.4cqw 2cqw;
+  color: #000;
+}
+.glitch .fx {
+  background: repeating-linear-gradient(
+    transparent 0 5%,
+    #ec2e96 5.2% 6.1%,
+    transparent 6.3% 11%,
+    #3dfeff 11.1% 11.5%
+  );
+}
+.piece.words {
+  padding-top: 25cqw;
+  padding-bottom: 14cqw;
+}
+.words .mark {
+  top: 10%;
+  right: 4%;
+  width: auto;
+  height: auto;
+  bottom: auto;
+  max-width: 30%;
+  font-size: 5cqw;
+}
+.words .legend {
+  margin: 0 3%;
+  background: var(--stock);
+  padding: 6%;
+}
+.words .extract {
+  font-size: 0.88em;
+}
+.words.noir {
+  padding-bottom: 28%;
+}
+.words.noir .mark {
+  top: auto;
+  bottom: 3%;
+}
+
+.piece.words:not(.noir) .mark {
+  right: 14%;
+  top: 13cqw;
+}
+.piece.illustrated .legend {
+  z-index: 2;
+}
+.piece.illustrated:is(.comic, .pop, .mandala, .future, .glitch, .zine) .mark {
+  z-index: 3;
+}
+.piece.illustrated.glitch .mark {
+  top: 48%;
+}
+.piece.illustrated.future .mark {
+  top: 45%;
+}
+.piece.illustrated.zine .mark {
+  top: 47%;
+}
+.piece.illustrated.mandala .mark {
+  top: 38%;
+}
+.words.pop .mark,
+.words.comic .mark {
+  display: none;
+}
+.words.mandala .mark {
+  height: 14cqw;
+  width: 14cqw;
+}
+.words.zine .legend {
+  background: #17151e;
+}
+.words.rena .legend {
+  margin-inline: 0;
+}
+.post:focus-visible {
+  outline: 3px solid #1189ff;
+  outline-offset: 6px;
+}
+.piece .legend {
+  z-index: 1;
+}
+.feed .piece {
+  font-size: clamp(14px, 5.25cqw, 24px);
+}
+@container (max-width:235px) {
+  .piece .legend {
+    font-size: 14px;
+    line-height: 1.3;
+  }
+  .piece time {
+    font-size: 10px;
+  }
+  .piece .extract {
+    font-size: 13px;
+  }
+  .piece .legend strong {
+    font-size: 14px;
+  }
+  .piece.pop .legend {
+    border-radius: 14px;
+    padding: 9% 5%;
+    margin-inline: 4%;
+  }
+  .piece.rena {
+    padding-inline: 6%;
+  }
+  .piece.rena .legend {
+    padding-inline: 3%;
+  }
+  .piece.comic .mark,
+  .piece.pop .mark {
+    top: 43%;
+  }
+  .piece.glitch .mark {
+    top: 40%;
+  }
+
+  .piece.mandala {
+    padding-inline: 7%;
+  }
+  .piece.words {
+    padding-top: 28%;
+  }
+  .piece.words .mark {
+    display: none;
+  }
+}
+
+.feed .post:has(.pinflag) {
+  overflow: visible;
+}
+.pinflag {
+  position: absolute;
+  z-index: 6;
+  top: 0;
+  left: 8%;
+  transform: translateY(-18%) rotate(-4deg);
+  font: 900 14px/1.5 sans-serif;
+  padding: 3px 11px;
+  background: #ffe334;
+  color: #161323;
+  border: 2px solid;
+  box-shadow: 2px 2px #151324;
+}
+@media (max-width: 620px) {
+  .pinflag {
+    font-size: 12px;
+    padding: 2px 6px;
+    left: 3%;
+  }
+}
+/* 裁切只针对分镜，媒体查看器始终显示完整原片 */
+.post[data-shape] .piece {
+  box-shadow: none;
+  outline: 0;
+}
+.post[data-shape] {
+  filter: drop-shadow(1px 4px 3px #30152926);
+}
+.post[data-shape]:focus-visible {
+  outline: 3px dashed #2c57cc;
+  outline-offset: 4px;
+}
+.post[data-shape='slope'] .piece {
+  clip-path: polygon(0 6%, 100% 0, 97% 95%, 4% 100%);
+  padding-top: 18%;
+  padding-bottom: 13%;
+}
+.post[data-shape='slice'] .piece {
+  clip-path: polygon(4% 0, 100% 6%, 96% 100%, 0 94%);
+  padding-top: 18%;
+  padding-bottom: 14%;
+}
+.post[data-shape='notch'] .piece {
+  clip-path: polygon(0 12%, 16% 0, 88% 0, 100% 9%, 100% 86%, 82% 100%, 9% 100%, 0 93%);
+}
+.post[data-shape='bolt'] .piece {
+  clip-path: polygon(
+    0 1%,
+    92% 0,
+    92% 3%,
+    99% 3%,
+    99% 25%,
+    95% 25%,
+    95% 32%,
+    100% 32%,
+    100% 83%,
+    95% 83%,
+    95% 94%,
+    82% 94%,
+    82% 99%,
+    1% 99%,
+    1% 49%,
+    6% 49%,
+    6% 42%,
+    0 42%
+  );
+  padding-bottom: 14%;
+}
+.post[data-shape='rag'] .piece {
+  clip-path: polygon(
+    3% 3%,
+    11% 5%,
+    18% 1%,
+    28% 3%,
+    45% 0,
+    62% 3%,
+    78% 1%,
+    89% 2%,
+    100% 0,
+    98% 22%,
+    100% 27%,
+    96% 32%,
+    99% 46%,
+    97% 61%,
+    99% 82%,
+    96% 89%,
+    100% 96%,
+    88% 94%,
+    72% 98%,
+    55% 95%,
+    30% 98%,
+    23% 96%,
+    8% 100%,
+    2% 97%,
+    3% 80%,
+    0 69%,
+    3% 55%,
+    1% 28%,
+    4% 21%
+  );
+  padding-block: 20% 16%;
+}
+.post[data-shape='arch'] .piece {
+  border-radius: 52% 52% 9% 9% / 33% 33% 6% 6%;
+  padding-top: 24%;
+  padding-bottom: 14%;
+}
+.post[data-shape='arch'] .frame {
+  border-radius: 50% 50% 0 0 / 57% 57% 0 0;
+  overflow: hidden;
+}
+.post[data-shape='wash'] {
+  filter: none;
+}
+.post[data-shape='wash'] .piece {
+  background: none;
+  overflow: visible;
+}
+.post[data-shape='wash'] .skyprint {
+  mask: var(--wash) center/106% 108% no-repeat;
+  mask-mode: luminance;
+}
+.post[data-shape='wash'] .legend {
+  background: #fff3da90;
+  border-radius: 38% 5% 34% 8%;
+  padding-left: 7%;
+  margin-inline: 6%;
+}
+.post[data-shape='wash'] .mark {
+  top: 34%;
+}
+.post[data-shape='bubble'] .piece {
+  border: 3px solid #191628;
+  border-radius: 51% 49% 48% 50%/39% 49% 47% 56%;
+  padding: 18% 10% 13%;
+  overflow: hidden;
+}
+.post[data-shape='bubble'] .legend {
+  padding: 5% 6%;
+  border-radius: 16%;
+  margin: auto;
+  rotate: 0;
+  text-align: center;
+}
+
+.post[data-shape='bubble']:after {
+  position: relative;
+  display: block;
+  content: '';
+  margin: -6cqw 0 0 22%;
+  width: 24%;
+  height: 15cqw;
+  clip-path: polygon(34% 0, 100% 12%, 0 100%);
+  background: #1c1821;
+}
+.post[data-shape='bubble'] .more {
+  font-size: 0.8em;
+  display: inline-block;
+  border-bottom: 2px solid;
+  margin-top: 10px;
+}
+.post[data-shape='bubble'] .extract {
+  -webkit-line-clamp: 3;
+}
+.post[data-shape='bubble'] .piece.noir .legend {
+  background: black;
+  color: white;
+}
+.post[data-shape='bubble'] .piece time {
+  width: fit-content;
+  margin: 10px auto 0;
+  font-size: clamp(10px, 3.2cqw, 14px);
+}
+.post[data-shape='bubble'] .piece strong {
+  font-size: 1em;
+}
+@container (max-width:230px) {
+  .post[data-shape='bubble'] .piece {
+    border-radius: 40% / 19%;
+    padding: 24% 5% 13%;
+  }
+
+  .post[data-shape='bubble'] .extract {
+    font-size: 12px;
+  }
+  .post[data-shape='arch'] .piece {
+    padding-top: 34%;
+  }
+}
+
+.post:is(:hover, :focus-visible) .frame,
+.post:is(:hover, :focus-visible) .words .legend {
+  animation: var(--move) var(--dur) var(--rate, ease-out) both;
+}
+.post:is(:hover, :focus-visible) .mark {
+  animation: var(--stamp) var(--dur) var(--rate, ease-out) both;
+}
+.post:is(:hover, :focus-visible) .fx {
+  animation: jv-passing var(--dur) var(--rate, ease-out);
+}
+.post:is(:hover, :focus-visible) .illustrated .legend {
+  animation: jv-land calc(var(--dur) * 0.6) var(--rate, ease-out) calc(var(--dur) * 0.16) backwards;
+}
+.post:is(:hover, :focus-visible) .mandala .fx {
+  animation: jv-unfurl 1.6s ease-out;
+}
+.post:is(:hover, :focus-visible) .future .fx {
+  animation: jv-through 1.2s ease-out;
+}
+.post:is(:hover, :focus-visible) .glitch .fx {
+  animation: jv-scan 0.81s steps(8);
+}
+.post:is(:hover, :focus-visible) .wc .skyprint {
+  animation: jv-dream 1.55s ease-out;
+}
+.post:is(:hover, :focus-visible) .rena .mark svg path {
+  stroke-dasharray: 1050;
+  animation: jv-draw 1.45s ease both;
+}

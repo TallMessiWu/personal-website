@@ -26,7 +26,7 @@
         <div v-if="viewerShow" class="custom-viewer-overlay" @click.self="closeViewer">
           <div class="viewer-content">
             <!-- Close Button -->
-            <button class="viewer-close-btn" @click="closeViewer">
+            <button class="viewer-close-btn" :aria-label="$t('comic.close')" @click="closeViewer">
               <el-icon><Close /></el-icon>
             </button>
 
@@ -112,6 +112,7 @@
       <div v-if="post.video && expanded" class="video-player-container">
         <iframe v-if="isBilibili && bilibiliSrc"
                 :src="bilibiliSrc"
+                :title="post.title || $t('comic.video')"
                 scrolling="no"
                 border="0"
                 frameborder="no"
@@ -258,6 +259,8 @@
 
       <div class="meta">
         <span class="date">{{ formattedDate }}</span>
+        <a v-if="expanded && bilibiliId" :href="'https://www.bilibili.com/video/' + bilibiliId"
+           target="_blank" rel="noopener noreferrer">{{ $t('comic.bilibili') }} ↗</a>
       </div>
     </div>
   </div>
@@ -380,7 +383,10 @@ const playLivePhoto = () => {
           targetVideo = liveVideoRef.value; // 对于单张图片情况可能还不是数组
        }
        if (targetVideo) {
-         targetVideo.play().catch(e => console.log('Autoplay blocked', e));
+         const index = currentImageIndex.value;
+         targetVideo.play().catch(() => {
+           if (index === currentImageIndex.value) isPlayingLive.value = false;
+         });
        }
     });
   }, 500);
@@ -419,9 +425,7 @@ const handleMediaClick = (e: MouseEvent) => {
     e.stopPropagation();
 
     // 1. If playing on card, stop it
-    if (isPlayingLive.value) {
-      stopLivePhoto();
-    }
+    stopLivePhoto();
 
     // 2. Open viewer at current index
     viewerIndex.value = currentImageIndex.value;
@@ -457,7 +461,10 @@ const playViewerLive = () => {
          targetVideo = viewerVideoRef.value;
       }
       if (targetVideo) {
-        targetVideo.play().catch(e => console.log('Viewer autoplay blocked', e));
+        const index = viewerIndex.value;
+        targetVideo.play().catch(() => {
+          if (index === viewerIndex.value) viewerIsPlaying.value = false;
+        });
       }
     });
   }, 500);
@@ -515,7 +522,7 @@ const isViewerLivePhoto = computed(() => {
 // Keyboard Support
 const handleKeydown = (e: KeyboardEvent) => {
   if (!viewerShow.value) return;
-  if (e.key === 'Escape') closeViewer();
+
   if (e.key === 'ArrowRight') nextViewerImage();
   if (e.key === 'ArrowLeft') prevViewerImage();
 };
@@ -534,6 +541,8 @@ onMounted(() => {
 
 onUnmounted(() => {
   window.removeEventListener('keydown', handleKeydown);
+  if (livePhotoTimer) clearTimeout(livePhotoTimer);
+  if (viewerLiveTimer) clearTimeout(viewerLiveTimer);
   if (props.expanded) {
     document.body.classList.remove('modal-open');
   }
@@ -592,6 +601,11 @@ const swipeDeltaX = ref(0);
 const isSwiping = ref(false);
 
 const onSwipeStart = (e: TouchEvent) => {
+  if (e.touches.length > 1) {
+    isSwiping.value = false;
+    swipeDeltaX.value = 0;
+    return;
+  }
   swipeStartX.value = e.touches[0].clientX;
   swipeDeltaX.value = 0;
   isSwiping.value = true;
@@ -636,6 +650,11 @@ const viewerSwipeDeltaX = ref(0);
 const viewerIsSwiping = ref(false);
 
 const onViewerSwipeStart = (e: TouchEvent) => {
+  if (e.touches.length > 1) {
+    viewerIsSwiping.value = false;
+    viewerSwipeDeltaX.value = 0;
+    return;
+  }
   viewerSwipeStartX.value = e.touches[0].clientX;
   viewerSwipeDeltaX.value = 0;
   viewerIsSwiping.value = true;
@@ -671,17 +690,10 @@ const onViewerSwipeEnd = () => {
 };
 
 // Bilibili Logic
-const bilibiliSrc = computed(() => {
-  if (!props.post.video) return '';
-
-  // Extract BVID from URL (e.g., https://www.bilibili.com/video/BV1v63xz3EwX/...)
-  const match = props.post.video.match(/BV[a-zA-Z0-9]+/);
-  if (match) {
-    const bvid = match[0];
-    return `//player.bilibili.com/player.html?bvid=${bvid}&page=1&high_quality=1&danmaku=0`;
-  }
-  return '';
-});
+const bilibiliId = computed(() => props.post.video?.match(/BV[a-zA-Z0-9]+/)?.[0]);
+const bilibiliSrc = computed(() => bilibiliId.value
+  ? `https://player.bilibili.com/player.html?bvid=${bilibiliId.value}&page=1&high_quality=1&danmaku=0`
+  : '');
 
 const isBilibili = computed(() => {
   return props.post.video && (props.post.video.includes('bilibili.com') || props.post.video.includes('BV'));
@@ -736,6 +748,49 @@ const formattedDate = computed(() => {
     height: 100%;
     display: flex;
     flex-direction: column;
+
+    &[data-world] {
+      background: var(--stock);
+      --color-text-primary: var(--ink);
+      --color-text-secondary: var(--sign);
+
+      .content-container {
+        min-width: 0;
+        min-height: 0;
+        overflow-wrap: anywhere;
+        padding: clamp(18px, 3vw, 36px);
+        &::before {
+          content: '';
+          display: block;
+          height: clamp(54px, 11vh, 110px);
+          margin-bottom: 22px;
+          background: var(--art) center 12% / cover;
+          animation: var(--move) var(--dur) var(--rate, ease-out) both;
+        }
+      }
+      .title { font-size: clamp(1.3rem, 2.2vw, 2rem); }
+      .meta {
+        flex-wrap: wrap;
+        gap: 12px;
+        color: var(--sign);
+        border-color: currentColor;
+        a { color: var(--ink); text-decoration: underline; }
+      }
+      .media-container {
+        .video-player-container, .bilibili-iframe { min-height: 0; }
+        .video-player-container { aspect-ratio: 16/9; max-height: 100%; }
+      }
+      @media (min-width: 850px) {
+        &:not(.no-media) { flex-direction: row; }
+        .media-container {
+          width: 60%;
+          height: 100%;
+          max-height: none;
+          img, .native-video { max-height: 100%; }
+          .media-preview { width: 100%; }
+        }
+      }
+    }
 
     .media-container {
       flex-shrink: 0;
@@ -810,7 +865,7 @@ const formattedDate = computed(() => {
       height: 100%;
       transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
       will-change: transform;
-      touch-action: pan-y;
+      touch-action: pan-y pinch-zoom;
 
       &.is-swiping {
         transition: none;
@@ -854,7 +909,6 @@ const formattedDate = computed(() => {
       padding: 4px 10px;
       border-radius: 20px; /* Capsule shape */
       font-size: 0.8rem;
-      backdrop-filter: blur(4px);
       z-index: 10;
     }
 
@@ -872,7 +926,6 @@ const formattedDate = computed(() => {
       cursor: pointer;
       z-index: 10;
       transition: all 0.2s;
-      backdrop-filter: blur(4px);
 
       &:hover {
         background-color: rgba(255, 255, 255, 0.2);
@@ -937,7 +990,6 @@ const formattedDate = computed(() => {
       cursor: pointer;
       z-index: 10;
       transition: all 0.2s;
-      backdrop-filter: blur(4px);
 
       &:hover {
         background-color: rgba(255, 255, 255, 0.2);
@@ -986,7 +1038,6 @@ const formattedDate = computed(() => {
       width: 24px;
       height: 24px;
       background-color: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(2px);
       border-radius: 50%; /* Circle or rounded square? Triangle implies shape... keep it simple wrapper */
       display: flex;
       justify-content: center;
@@ -1142,7 +1193,6 @@ const formattedDate = computed(() => {
   display: flex;
   align-items: center;
   gap: 4px;
-  backdrop-filter: blur(4px);
   cursor: pointer;
   transition: all 0.3s ease;
   box-shadow: 0 2px 8px rgba(0,0,0,0.1);
@@ -1183,7 +1233,6 @@ const formattedDate = computed(() => {
   background-color: rgba(255, 255, 255, 0.9);
   padding: 6px 12px;
   border-radius: 20px; /* Capsule shape */
-  backdrop-filter: blur(8px);
   box-shadow: 0 4px 12px rgba(0,0,0,0.15);
   display: flex;
   align-items: center;
@@ -1230,7 +1279,7 @@ const formattedDate = computed(() => {
   width: 100vw;
   height: 100vh;
   background-color: rgba(0, 0, 0, 0.9);
-  z-index: 3000;
+  z-index: 4000;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -1258,7 +1307,7 @@ const formattedDate = computed(() => {
   height: 100%;
   transition: transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
   will-change: transform;
-  touch-action: pan-y;
+  touch-action: pan-y pinch-zoom;
   user-select: none;
 
   &.is-swiping {
@@ -1379,7 +1428,6 @@ const formattedDate = computed(() => {
   background: rgba(255,255,255,0.1);
   padding: 2px 10px; /* Smaller padding */
   border-radius: 20px;
-  backdrop-filter: blur(4px);
   z-index: 3100;
 }
 
@@ -1398,7 +1446,6 @@ const formattedDate = computed(() => {
   cursor: pointer;
   z-index: 3100;
   transition: all 0.3s;
-  backdrop-filter: blur(4px);
 
   &:hover {
     background: rgba(255, 255, 255, 0.2);

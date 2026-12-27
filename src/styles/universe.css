@@ -1,0 +1,389 @@
+[data-world='wc'] {
+  --art: url('../assets/comic/wc.webp');
+  --ink: #50243e;
+  --stock: #fee9d8;
+  --sign: #ac3041;
+  --move: jv-bloomIn;
+  --stamp: jv-floatUp;
+  --dur: 1.45s;
+}
+[data-world='comic'] {
+  --art: url('../assets/comic/comic.webp');
+  --ink: #121229;
+  --stock: #ffe22f;
+  --sign: #cf1743;
+  --move: jv-offsetInk;
+  --stamp: jv-smack;
+  --dur: 0.7s;
+}
+[data-world='rena'] {
+  --art: url('../assets/comic/rena.webp');
+  --ink: #45230f;
+  --stock: #f0d7a9;
+  --sign: #844126;
+  --move: jv-plot;
+  --stamp: jv-wing;
+  --dur: 1.3s;
+}
+[data-world='pop'] {
+  --art: url('../assets/comic/pop.webp');
+  --ink: #161327;
+  --stock: #ffec66;
+  --sign: #c52b27;
+  --move: jv-burstIn;
+  --stamp: jv-smack;
+  --dur: 0.72s;
+}
+[data-world='zine'] {
+  --art: url('../assets/comic/zine.webp');
+  --ink: #14111e;
+  --stock: #ddff37;
+  --sign: #8d093f;
+  --move: jv-ripIn;
+  --stamp: jv-cutUp;
+  --dur: 0.92s;
+  --rate: steps(7);
+}
+[data-world='mandala'] {
+  --art: url('../assets/comic/mandala.webp');
+  --ink: #ffedbc;
+  --stock: #71103c;
+  --sign: #ffd76b;
+  --move: jv-arches;
+  --stamp: jv-wheel;
+  --dur: 1.65s;
+}
+[data-world='drip'] {
+  --art: url('../assets/comic/drip.webp');
+  --ink: #15151a;
+  --stock: #fffae6;
+  --sign: #1844a4;
+  --move: jv-brushIn;
+  --stamp: jv-spray;
+  --dur: 1s;
+}
+[data-world='sumi'] {
+  --art: url('../assets/comic/sumi.webp');
+  --ink: #151b19;
+  --stock: #f8f3e7;
+  --sign: #ae321f;
+  --move: jv-inkpool;
+  --stamp: jv-seal;
+  --dur: 1.38s;
+}
+[data-world='noir'] {
+  --art: url('../assets/comic/noir.webp');
+  --ink: #fff;
+  --stock: #161616;
+  --sign: #fff;
+  --move: jv-shutter;
+  --stamp: jv-seal;
+  --dur: 1.2s;
+}
+[data-world='future'] {
+  --art: url('../assets/comic/future.webp');
+  --ink: #ecfffe;
+  --stock: #122430;
+  --sign: #7cecf8;
+  --move: jv-fly;
+  --stamp: jv-consoleIn;
+  --dur: 1.14s;
+}
+[data-world='jojo'] {
+  --art: url('../assets/comic/jojo.webp');
+  --ink: #230e31;
+  --stock: #ffed84;
+  --sign: #69206f;
+  --move: jv-impact;
+  --stamp: jv-rumble;
+  --dur: 0.85s;
+  --rate: steps(8);
+}
+[data-world='glitch'] {
+  --art: url('../assets/comic/glitch.webp');
+  --ink: #eef9ff;
+  --stock: #0c1225;
+  --sign: #61fff5;
+  --move: jv-desync;
+  --stamp: jv-signal;
+  --dur: 0.82s;
+  --rate: steps(8);
+}
+@keyframes jv-land {
+  from {
+    transform: translateY(8px);
+    opacity: 0.58;
+  }
+}
+@keyframes jv-bloomIn {
+  0% {
+    clip-path: circle(14% at 60% 37%);
+    opacity: 0.25;
+  }
+  75%,
+  100% {
+    clip-path: circle(98% at 60% 37%);
+    opacity: 1;
+  }
+}
+@keyframes jv-floatUp {
+  from {
+    transform: translate(-12%, 38%) scale(0.5);
+    opacity: 0.05;
+  }
+  70% {
+    transform: scale(1.16);
+  }
+}
+@keyframes jv-offsetInk {
+  0% {
+    transform: translate(-12%, 7%) rotate(4deg);
+    box-shadow:
+      18px 8px #ff1744,
+      -18px -5px #00efff;
+  }
+  45% {
+    transform: translate(4%, -2%);
+  }
+  70% {
+    transform: translate(-1%, 1%);
+  }
+}
+@keyframes jv-smack {
+  0%,
+  22% {
+    transform: scale(0.3) rotate(-24deg);
+  }
+  48% {
+    transform: scale(1.24) rotate(7deg);
+  }
+  77% {
+    transform: scale(0.92);
+  }
+}
+@keyframes jv-plot {
+  0% {
+    clip-path: inset(0 95% 0 0);
+  }
+  100% {
+    clip-path: inset(0);
+  }
+}
+@keyframes jv-draw {
+  from {
+    stroke-dashoffset: 1050;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes jv-wing {
+  0% {
+    transform: rotate(14deg) scaleY(0.4);
+  }
+  60% {
+    transform: rotate(-8deg) scaleY(1.12);
+  }
+}
+@keyframes jv-burstIn {
+  from {
+    transform: scale(0.78) rotate(5deg);
+  }
+  48% {
+    transform: scale(1.09);
+  }
+  78% {
+    transform: scale(0.96);
+  }
+}
+@keyframes jv-ripIn {
+  from {
+    clip-path: polygon(0 0, 100% 0, 100% 8%, 75% 1%, 56% 9%, 25% 4%, 0 14%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 120%, 75% 113%, 56% 130%, 25% 125%, 0 117%);
+  }
+}
+@keyframes jv-cutUp {
+  0% {
+    transform: translateY(-42%) rotate(24deg);
+  }
+  48% {
+    transform: translateY(17%) rotate(-6deg);
+  }
+  78% {
+    transform: translateY(-4%) rotate(8deg);
+  }
+}
+@keyframes jv-arches {
+  from {
+    clip-path: ellipse(9% 46% at 50% 100%);
+  }
+  to {
+    clip-path: ellipse(94% 130% at 50% 100%);
+  }
+}
+@keyframes jv-wheel {
+  from {
+    transform: rotate(-115deg) scale(0.52);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+@keyframes jv-unfurl {
+  from {
+    opacity: 0.5;
+    transform: rotate(0deg) scale(0.25);
+  }
+  to {
+    opacity: 0;
+    transform: rotate(78deg) scale(1.6);
+  }
+}
+@keyframes jv-brushIn {
+  0% {
+    clip-path: polygon(0 0, 0 0, 0 35%, 0 70%, 0 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 114% 0, 122% 35%, 135% 70%, 106% 100%, 0 100%);
+  }
+}
+@keyframes jv-spray {
+  from {
+    transform: translate(-120%, 28%) scale(0.1);
+  }
+  50% {
+    transform: rotate(-20deg) scale(1.15);
+  }
+}
+@keyframes jv-inkpool {
+  from {
+    clip-path: circle(10% at 27% 87%);
+  }
+  to {
+    clip-path: circle(116% at 27% 87%);
+  }
+}
+@keyframes jv-seal {
+  0%,
+  40% {
+    transform: scale(1.45);
+    opacity: 0;
+  }
+  58% {
+    transform: scale(0.88);
+    opacity: 1;
+  }
+  75% {
+    transform: scale(1);
+  }
+}
+@keyframes jv-shutter {
+  from {
+    clip-path: inset(40% 0 50%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes jv-fly {
+  from {
+    transform: perspective(440px) translateZ(-300px) rotateY(-42deg);
+  }
+  to {
+    transform: perspective(440px) translateZ(0);
+  }
+}
+@keyframes jv-consoleIn {
+  from {
+    clip-path: inset(0 100% 0 0);
+    transform: translateX(-40%);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes jv-through {
+  from {
+    transform: scale(0.2);
+    opacity: 0.85;
+  }
+  to {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+@keyframes jv-impact {
+  from { transform: perspective(520px) rotateY(-16deg) scale(.88); }
+  50% { transform: perspective(520px) rotateY(5deg) scale(1.04); }
+  to { transform: none; }
+}
+@keyframes jv-rumble {
+  0%, 44%, 72% { translate: -4% 1%; }
+  20%, 58%, 84% { translate: 3% -2%; }
+  100% { translate: 0 0; }
+}
+@keyframes jv-desync {
+  0%,
+  38% {
+    transform: translate(4%, -1%);
+  }
+  18%,
+  51% {
+    transform: translate(-3%, 1%);
+  }
+  70% {
+    transform: translate(1%);
+  }
+}
+@keyframes jv-signal {
+  0% {
+    transform: translateX(-230%);
+  }
+  35% {
+    transform: translateX(15%);
+  }
+  64% {
+    transform: translateX(-20%);
+  }
+}
+@keyframes jv-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(-73%);
+  }
+  28% {
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(90%);
+    opacity: 0;
+  }
+}
+@keyframes jv-dream {
+  from {
+    transform: scale(1.2) translateX(6%);
+  }
+}
+@keyframes jv-passing {
+  0% {
+    opacity: 0.05;
+    transform: translate(-65%, 0) scale(0.4);
+  }
+  38% {
+    opacity: 0.48;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(80%, 0) scale(1.36);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::after, *::before {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

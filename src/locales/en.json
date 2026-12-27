@@ -1,4 +1,24 @@
 {
+    "comic": {
+        "all": "All",
+        "bilibili": "Watch on Bilibili",
+        "close": "Close",
+        "image": "Photo",
+        "live": "Live",
+
+
+        "read": "Read more",
+
+        "resetStickers": "Reset stickers",
+        "shuffle": "Shuffle",
+
+        "text": "Text",
+        "video": "Video",
+        "work": "Engineering",
+        "zoomIn": "Zoom in",
+        "zoomOut": "Zoom out",
+        "zoomReset": "Fit"
+    },
     "common": {
         "loading": "Loading..."
     },
@@ -39,7 +59,7 @@
             ]
         },
         "focus": {
-            "title": "// Focus Areas",
+            "title": "Focus Areas",
             "subtitle": "Code × AI × Engineering",
             "items": [
                 {
@@ -60,7 +80,7 @@
             ]
         },
         "stats": {
-            "title": "// Highlights",
+            "title": "Highlights",
             "items": [
                 {
                     "value": "2×",
@@ -85,7 +105,7 @@
             ]
         },
         "projects": {
-            "title": "// Featured Projects",
+            "title": "Featured Projects",
             "more": "View All",
             "items": [
                 {
@@ -103,7 +123,7 @@
                 {
                     "name": "Personal Website",
                     "stack": "Vue 3 · TypeScript · CloudBase",
-                    "desc": "Modern responsive portfolio in a VSCode design language, deployed on Tencent CloudBase.",
+                    "desc": "A bilingual comic-style site for projects, music and daily notes, deployed on Tencent CloudBase.",
                     "link": "https://github.com/TallMessiWu"
                 }
             ]
@@ -124,6 +144,7 @@
         ]
     },
     "footer": {
+        "ending": "To be continued…",
         "rights": "© 2026 TallMessiwu. All Rights Reserved."
     },
     "theme": {
@@ -278,6 +299,7 @@
                 "start": "Aug 2025",
                 "end": "Present",
                 "duration": "",
+                "short": "Huawei",
                 "title": "Huawei Technologies Co., Ltd.",
                 "description": "AI Engineer working on quantization and performance optimization of multimodal diffusion models and LLMs on Ascend chips."
             },
@@ -285,6 +307,7 @@
                 "start": "Apr 2026",
                 "end": "May 2026",
                 "duration": "",
+                "short": "ReAct",
                 "title": "Handcrafted ReAct Agent",
                 "description": "Production-grade ReAct agent with zero framework deps, DeepSeek-driven GitHub repo analyzer."
             },
@@ -292,6 +315,7 @@
                 "start": "Sep 2024",
                 "end": "Dec 2024",
                 "duration": "",
+                "short": "TD Bank",
                 "title": "TD Bank AI Agent Project",
                 "description": "Columbia × TD Bank capstone: RAG + LangChain + Pinecone advisor for executive decision-making."
             },
@@ -299,6 +323,7 @@
                 "start": "Nov 2023",
                 "end": "Dec 2024",
                 "duration": "1 Year",
+                "short": "CUIMC",
                 "title": "Columbia University Medical Center",
                 "description": "Data Analyst — neural-activity pipeline supporting a Cell paper (under review)."
             },
@@ -306,6 +331,7 @@
                 "start": "Sep 2023",
                 "end": "Dec 2024",
                 "duration": "1.5 Years",
+                "short": "Columbia",
                 "title": "Columbia University",
                 "description": "M.S. in Data Science, focusing on generative AI and LLM applications."
             },
@@ -313,6 +339,7 @@
                 "start": "Sep 2019",
                 "end": "Mar 2023",
                 "duration": "3.5 Years",
+                "short": "UCSD",
                 "title": "University of California San Diego",
                 "description": "B.S. in Data Science, Minor in Economics. GPA 3.9/4.0, Cum Laude, multi-year Provost Honors."
             },
@@ -320,6 +347,7 @@
                 "start": "Sep 2017",
                 "end": "Jun 2019",
                 "duration": "2 Years",
+                "short": "Derryfield",
                 "title": "The Derryfield School",
                 "description": "Attended high school at The Derryfield School."
             },
@@ -327,6 +355,7 @@
                 "start": "Aug 2015",
                 "end": "Jun 2017",
                 "duration": "2 Years",
+                "short": "Linfield",
                 "title": "Linfield Christian School",
                 "description": "Attended high school at Linfield Christian School."
             }

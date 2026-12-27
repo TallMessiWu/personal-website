@@ -1,4 +1,24 @@
 {
+    "comic": {
+        "all": "全部",
+        "bilibili": "在 B 站观看",
+        "close": "关闭",
+        "image": "图片",
+        "live": "实况",
+
+
+        "read": "阅读全文",
+
+        "resetStickers": "贴纸复位",
+        "shuffle": "切换宇宙",
+
+        "text": "文字",
+        "video": "视频",
+        "work": "技术与项目",
+        "zoomIn": "放大时间轴",
+        "zoomOut": "缩小时间轴",
+        "zoomReset": "适应屏幕"
+    },
     "common": {
         "loading": "加载中..."
     },
@@ -39,7 +59,7 @@
             ]
         },
         "focus": {
-            "title": "// 专注方向",
+            "title": "专注方向",
             "subtitle": "代码 × AI × 工程",
             "items": [
                 {
@@ -60,7 +80,7 @@
             ]
         },
         "stats": {
-            "title": "// 数据亮点",
+            "title": "数据亮点",
             "items": [
                 {
                     "value": "2×",
@@ -85,7 +105,7 @@
             ]
         },
         "projects": {
-            "title": "// 精选项目",
+            "title": "精选项目",
             "more": "查看全部",
             "items": [
                 {
@@ -103,7 +123,7 @@
                 {
                     "name": "个人网站",
                     "stack": "Vue 3 · TypeScript · CloudBase",
-                    "desc": "现代响应式作品集，VSCode 设计语言，部署于腾讯云开发。",
+                    "desc": "用动态漫画串起技术项目、音乐现场与日常记录，部署于腾讯云开发。",
                     "link": "https://github.com/TallMessiWu"
                 }
             ]
@@ -124,6 +144,7 @@
         ]
     },
     "footer": {
+        "ending": "未完待续…",
         "rights": "© 2026 TallMessiwu. 保留所有权利。"
     },
     "theme": {
@@ -278,6 +299,7 @@
                 "start": "2025年8月",
                 "end": "至今",
                 "duration": "",
+                "short": "华为",
                 "title": "华为技术有限公司",
                 "description": "AI 工程师，负责多模态扩散模型与 LLM 在昇腾芯片上的量化适配与性能优化。"
             },
@@ -285,6 +307,7 @@
                 "start": "2026年4月",
                 "end": "2026年5月",
                 "duration": "",
+                "short": "ReAct",
                 "title": "手写 ReAct Agent",
                 "description": "零框架依赖的生产级 ReAct Agent，DeepSeek 驱动 GitHub 仓库智能分析。"
             },
@@ -292,6 +315,7 @@
                 "start": "2024年9月",
                 "end": "2024年12月",
                 "duration": "",
+                "short": "TD 银行",
                 "title": "TD 银行 AI Agent 项目",
                 "description": "哥大 × TD 银行合作毕设，RAG + LangChain + Pinecone 的高管决策顾问系统。"
             },
@@ -299,6 +323,7 @@
                 "start": "2023年11月",
                 "end": "2024年12月",
                 "duration": "1年",
+                "short": "哥大医学院",
                 "title": "哥伦比亚大学医学院",
                 "description": "数据分析员，神经元活动 pipeline，成果支撑 Cell 论文（审稿中）。"
             },
@@ -306,6 +331,7 @@
                 "start": "2023年9月",
                 "end": "2024年12月",
                 "duration": "1.5年",
+                "short": "哥伦比亚大学",
                 "title": "哥伦比亚大学 (Columbia University)",
                 "description": "数据科学硕士，研究方向：生成式 AI 与大模型应用。"
             },
@@ -313,6 +339,7 @@
                 "start": "2019年9月",
                 "end": "2023年3月",
                 "duration": "3.5年",
+                "short": "UCSD",
                 "title": "加州大学圣地亚哥分校 (UCSD)",
                 "description": "数据科学本科，辅修经济学；GPA 3.9/4.0，Cum Laude 毕业荣誉，连年获 Provost Honors。"
             },
@@ -320,6 +347,7 @@
                 "start": "2017年9月",
                 "end": "2019年6月",
                 "duration": "2年",
+                "short": "Derryfield",
                 "title": "德里菲尔德学校 (The Derryfield School)",
                 "description": "在德里菲尔德学校就读高中。"
             },
@@ -327,6 +355,7 @@
                 "start": "2015年8月",
                 "end": "2017年6月",
                 "duration": "2年",
+                "short": "Linfield",
                 "title": "林菲尔德学校 (Linfield Christian School)",
                 "description": "在林菲尔德学校就读高中。"
             }

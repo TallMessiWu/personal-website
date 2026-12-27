@@ -1,0 +1,412 @@
+.about-page {
+  color: var(--jv-copy);
+  overflow-wrap: anywhere;
+  overflow: clip;
+}
+.profile-hero-wrapper {
+  background:
+    linear-gradient(var(--wall-tint), var(--wall-tint)),
+    url('../assets/comic/news.webp') center / cover;
+  --wall-tint: #240e48a3;
+  html[data-theme='light'] & {
+    --wall-tint: transparent;
+  }
+  padding: 4vw 7% 3rem;
+}
+.profile-hero-content {
+  max-width: 1280px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: 43% 54%;
+  gap: 3%;
+  align-items: center;
+}
+.avatar-wrapper {
+  position: relative;
+  rotate: -7deg;
+  filter: drop-shadow(7px 2px #fff2d3) drop-shadow(-9px 6px #161225);
+  img {
+    display: block;
+    width: 100%;
+    max-height: 57svh;
+    object-fit: contain;
+  }
+  &::after {
+    content: 'HELLO!';
+    position: absolute;
+    left: 0;
+    top: 10%;
+    font:
+      italic clamp(2.6rem, 6vw, 5.5rem) Impact,
+      sans-serif;
+    rotate: -14deg;
+    color: #daff27;
+    -webkit-text-stroke: 2px #161423;
+  }
+}
+.profile-info {
+  isolation: isolate;
+  position: relative;
+  rotate: 2deg;
+  padding: 13% 9%;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--jv-archival) url('../assets/comic/grain.webp');
+    background-blend-mode: soft-light;
+    mask: url('../assets/comic/rip.png') center/100% 100% no-repeat;
+  }
+  &::after {
+    content: '';
+    position: absolute;
+    top: 5%;
+    right: 10%;
+    width: 24%;
+    height: 7%;
+    rotate: 16deg;
+    background: #c7a36599;
+  }
+  small {
+    letter-spacing: 0.13em;
+    font-family: monospace;
+  }
+  .name {
+    margin: 16px 0 22px;
+    font-size: clamp(2.4rem, 5vw, 5rem);
+    line-height: 1.2;
+  }
+  .name span {
+    display: inline-block;
+    white-space: pre;
+    rotate: -5deg;
+    background: #121022;
+    color: #fff4dc;
+    padding: 0 0.14em;
+    &:nth-child(3n + 2) {
+      rotate: 5deg;
+      background: #ff497a;
+      color: #141221;
+      font-family: 'Songti SC', serif;
+    }
+    &:nth-child(3n) {
+      background: #d9fa23;
+      color: #16121e;
+    }
+  }
+  .title {
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+  .bio {
+    margin: 12px 0 20px;
+    line-height: 1.7;
+  }
+  .resume-wrapper,
+  .social-links {
+    display: inline-flex;
+    vertical-align: middle;
+    gap: 12px;
+    padding: 6px 10px 6px 0;
+  }
+  .resume-btn {
+    background: #171422;
+    color: #fff4e2;
+    border: 0;
+    border-radius: 0;
+    font-weight: 700;
+  }
+  .social-btn {
+    display: grid;
+    place-items: center;
+    color: #171422;
+    width: 36px;
+    height: 36px;
+    border: 1px solid;
+    border-radius: 50%;
+    background: #fff;
+    img {
+      width: 23px;
+      height: 23px;
+    }
+  }
+  a:hover,
+  .resume-btn:hover {
+    background: #d7ff32;
+    color: black;
+  }
+}
+.highlight-card {
+  padding: 4rem max(7%, calc((100% - 1250px) / 2));
+}
+.card-header {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  background: #141120;
+  color: #dafe30;
+  font-size: clamp(1.25rem, 2vw, 1.8rem);
+  width: fit-content;
+  padding: 5px 16px;
+  rotate: -3deg;
+  margin-bottom: 2.5rem;
+}
+.card-content,
+.skills-panels {
+  display: grid;
+  gap: 28px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.item-main {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.35;
+  margin-bottom: 9px;
+}
+.item-desc {
+  margin-top: 10px;
+  line-height: 1.7;
+}
+.item-meta {
+  font: 0.95rem monospace;
+  margin-top: 10px;
+}
+.education-card {
+  html[data-theme='dark'] & {
+    .list-item {
+      background: #1b3554;
+      color: #d8eaff;
+    }
+    .list-item:nth-child(even) {
+      background: #492944;
+      color: #ffdfa5;
+    }
+  }
+  background:
+    linear-gradient(#17112a95, #17112aa6),
+    url('../assets/comic/news.webp') center/cover;
+  .card-content {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .list-item {
+    position: relative;
+    background: #c4deed;
+    color: #173458;
+    outline: 3px double;
+    outline-offset: -13px;
+    rotate: -2deg;
+    box-shadow: 4px 8px 14px #0007;
+    padding: 38px;
+    font-family: 'Songti SC', serif;
+    &:nth-child(even) {
+      background: #ffe6a4;
+      color: #69352c;
+      rotate: 2deg;
+    }
+  }
+}
+.education-card .list-item,
+.project-link {
+  &::before {
+    content: '';
+    position: absolute;
+    top: -12px;
+    left: 35%;
+    width: 30%;
+    height: 26px;
+    rotate: 5deg;
+    background: #d8be82bb;
+  }
+}
+.work-card {
+  html[data-theme='light'] & {
+    background:
+      linear-gradient(#20497816 1px, transparent 1px) 0 0/28px 28px,
+      linear-gradient(90deg, #20497816 1px, transparent 1px) 0 0/28px 28px,
+      #d5e8f3;
+    color: #162847;
+    .item-main,
+    .desc-line:before {
+      color: #135874;
+    }
+    .item-meta {
+      color: #953111;
+    }
+    .list-item {
+      border-color: #33788e;
+    }
+  }
+  background:
+    linear-gradient(#6efff21a 1px, transparent 1px) 0 0/28px 28px,
+    linear-gradient(90deg, #6efff21a 1px, transparent 1px) 0 0/28px 28px,
+    #0c3150;
+  color: #e9fdff;
+  .card-content {
+    grid-template-columns: 1fr;
+  }
+  .list-item {
+    border-left: 3px solid #72f8e2;
+    border-top: 1px dashed #81e3f5;
+    padding: 20px;
+  }
+  .item-main {
+    color: #95ffed;
+  }
+  .item-meta {
+    color: #ffd85a;
+  }
+  .desc-line {
+    margin: 8px 0;
+    &:before {
+      content: '+ ';
+      color: #88ffe4;
+    }
+  }
+}
+.projects-card {
+  background: var(--jv-grain) url('../assets/comic/grain.webp');
+  html[data-theme='dark'] & .project-link {
+    background: #382f49;
+    color: #fff4de;
+    border-top: 4px solid #ffd37a;
+    &:nth-child(3n + 2) {
+      background: #512446;
+      border-color: #ff7bb4;
+    }
+    &:nth-child(3n) {
+      background: #183c3c;
+      border-color: #baff79;
+    }
+  }
+  background-blend-mode: soft-light;
+}
+.project-link {
+  position: relative;
+  background: #fff0cc;
+  color: #171326;
+  padding: 26px;
+  rotate: -2deg;
+  box-shadow: 5px 6px #191425;
+  &:nth-child(3n + 2) {
+    background: #ff9ebe;
+    rotate: 3deg;
+  }
+  &:nth-child(3n) {
+    background: #d6fc38;
+  }
+  &:hover {
+    rotate: 0deg;
+    translate: 0 -6px;
+    text-decoration: none;
+    color: #141120;
+  }
+}
+.skills-card {
+  html[data-theme='light'] & {
+    background: #f8eed8;
+    color: #20152c;
+    .skill-pill {
+      border-color: #4a305e;
+    }
+    .skill-panel:before,
+    .skills-panels:before {
+      background: #491e55;
+    }
+  }
+  background: #191521;
+  color: #fff;
+}
+.skills-panels {
+  position: relative;
+  margin-top: 4rem;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: -20px 16% auto;
+    height: 2px;
+    background: #d4ff33;
+  }
+}
+.skill-panel {
+  text-align: center;
+  position: relative;
+  &:before {
+    content: '';
+    position: absolute;
+    left: 50%;
+    top: -20px;
+    height: 30px;
+    width: 2px;
+    background: #d4ff33;
+  }
+}
+.panel-header {
+  display: inline-flex;
+  gap: 10px;
+  background: #d4ff33;
+  color: #111321;
+  padding: 4px 13px;
+  rotate: -3deg;
+  font-weight: bold;
+}
+.panel-items {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 20px;
+}
+.skill-pill {
+  padding: 3px 11px;
+  border: 1px solid #fff8;
+  border-radius: 25px;
+  font-size: 0.95rem;
+  &:hover {
+    background: #ff77a7;
+    color: #171421;
+  }
+}
+@media (max-width: 800px) {
+  .profile-hero-content,
+  .card-content,
+  .education-card .card-content,
+  .skills-panels {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+  }
+  .profile-hero-wrapper {
+    padding: 32px 5%;
+  }
+  .avatar-wrapper {
+    width: min(72%, 310px);
+  }
+  .profile-info {
+    margin-top: -47px;
+    padding: 56px 8%;
+  }
+  .profile-info .name {
+    font-size: 2rem;
+  }
+  .highlight-card {
+    padding: 38px 5%;
+  }
+  .skills-panels {
+    margin-top: 10px;
+    &::before {
+      display: none;
+    }
+  }
+  .skill-panel {
+    padding: 4px 13px;
+    border-left: 2px solid #d4ff33;
+    text-align: left;
+    &::before {
+      display: none;
+    }
+  }
+  .panel-items {
+    justify-content: start;
+  }
+}

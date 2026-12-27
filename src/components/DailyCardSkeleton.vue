@@ -1,106 +1,167 @@
+<script setup lang="ts">
+import { computed } from 'vue'
+import type { World } from '@/composables/useUniverse'
+
+// 每轮占位里既有媒体，也有短标题和长文字；不生成假帖子或置顶标记。
+const variants = [
+  ['comic', 'slant', 2],
+  ['wc', 'bubble', 4],
+  ['mandala', 'arch', 2],
+  ['rena', 'note', 1],
+  ['glitch', 'film', 2],
+  ['zine', 'torn', 2],
+  ['pop', 'bubble', 1],
+  ['sumi', 'wash', 2],
+  ['future', 'film', 1],
+  ['drip', 'note', 4],
+  ['jojo', 'slant', 2],
+  ['noir', 'bubble', 3],
+] as const satisfies readonly (readonly [World, string, number])[]
+const props = defineProps<{ seed: number }>()
+const layout = computed(() => variants[props.seed % variants.length])
+</script>
+
 <template>
-  <div class="daily-card-skeleton" :class="{ 'no-media': cardType !== 'image' }">
-    <el-skeleton animated>
-      <template #template>
-        <!-- 图片卡片 (cardType === 'image') -->
-        <div v-if="cardType === 'image'" class="media-container-skeleton" :style="{ minHeight: estimatedMediaHeight + 'px' }">
-          <el-skeleton-item variant="image" class="image-skeleton" />
-        </div>
-
-        <div class="content-container">
-          <!-- 标题 (所有类型都有标题) -->
-          <el-skeleton-item variant="h3" style="width: 80%; margin-bottom: 8px;" />
-
-          <!-- 文字内容 (在 text 和 image 类型才展示长文字) -->
-          <template v-if="cardType === 'text' || cardType === 'image'">
-            <el-skeleton-item variant="text" style="width: 100%; margin-bottom: 4px;" />
-            <el-skeleton-item variant="text" style="width: 90%; margin-bottom: 4px;" />
-            <el-skeleton-item variant="text" style="width: 60%; margin-bottom: 12px;" />
-          </template>
-
-          <!-- 短文字/纯标题类型 (标题下面可能只跟很短的一句摘要) -->
-          <template v-if="cardType === 'title-only'">
-            <el-skeleton-item variant="text" style="width: 40%; margin-bottom: 12px;" />
-          </template>
-
-          <!-- 日期 Meta -->
-          <div class="meta-skeleton">
-            <el-skeleton-item variant="text" style="width: 30%; height: 12px;" />
-          </div>
-        </div>
-      </template>
-    </el-skeleton>
+  <div class="placeholder" :data-world="layout[0]" aria-hidden="true" inert>
+    <div
+      class="printing"
+      :class="layout[1]"
+      aria-busy="true"
+      :style="{ '--delay': `${(seed % 4) * 130}ms` }"
+    >
+      <div v-if="!['bubble', 'note'].includes(layout[1])" class="still">
+        <i v-if="layout[1] === 'film'"></i>
+      </div>
+      <div class="lines">
+        <b v-for="n in layout[2]" :key="n"></b>
+        <small></small>
+      </div>
+    </div>
   </div>
 </template>
 
-<script setup lang="ts">
-import { computed } from 'vue'
-
-const props = defineProps<{
-  // 仅在瀑布流计算中作为占位高度模拟，可以随机一个合理的高度避免排版太空
-  seed?: number
-}>()
-
-// 决定卡片的类型：image (带图), text (纯文本), title-only (短标题)
-const cardType = computed(() => {
-  const s = props.seed !== undefined ? props.seed : Math.floor(Math.random() * 10);
-  const typeMod = s % 5;
-  // 大约 60% 概率是带图卡片，20% 纯文本，20% 仅标题
-  if (typeMod < 3) return 'image';
-  if (typeMod === 3) return 'text';
-  return 'title-only';
-})
-
-const estimatedMediaHeight = computed(() => {
-  if (cardType.value !== 'image') return 0;
-  // 随机高度模拟不同尺寸的图片 200px - 400px
-  const base = props.seed !== undefined ? (props.seed % 3) : Math.floor(Math.random() * 3);
-  const heights = [200, 300, 400];
-  return heights[base];
-})
-</script>
-
 <style scoped lang="less">
-.daily-card-skeleton {
-  background-color: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: 12px;
-  overflow: hidden;
-  break-inside: avoid;
-  box-shadow: var(--shadow-sm);
-  width: 100%;
-  box-sizing: border-box;
+.placeholder {
+  container-type: inline-size;
+  pointer-events: none;
 }
-
-.media-container-skeleton {
-  width: 100%;
-  background-color: var(--color-surface);
-
-  .image-skeleton {
-    width: 100%;
-    height: 100%;
-    min-height: inherit; /* 跟随父级的随机高度 */
+.printing[aria-busy='true'] {
+  position: relative;
+  color: var(--ink);
+  background: var(--stock);
+  padding: 12% 7% 9%;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--art) center/cover;
+    opacity: 0.38;
   }
-}
-
-.content-container {
-  padding: 16px;
-
-  .no-media & {
-    padding-top: 18px;
+  &::after {
+    animation-delay: var(--delay);
   }
-}
-
-.meta-skeleton {
-  display: flex;
-  margin-top: 12px;
-  padding-top: 12px;
-  border-top: 1px solid var(--color-border);
-}
-
-/* 覆盖 el-skeleton 的默认发光使其适配暗色主题和网站主题 */
-:deep(.el-skeleton) {
-  --el-skeleton-color: var(--color-border);
-  --el-skeleton-to-color: var(--color-surface);
+  .still {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 1.4;
+    background:
+      radial-gradient(var(--jv-rule) 1px, transparent 1.4px) 0 0/7px 7px,
+      var(--stock);
+    border: 2px solid var(--ink);
+    box-shadow: 4px 5px var(--ink);
+  }
+  .lines {
+    background: var(--stock);
+    padding: 7%;
+    margin-top: 4%;
+  }
+  b,
+  small {
+    display: block;
+    background: currentColor;
+    opacity: 0.23;
+    width: 95%;
+    height: 2.5cqw;
+    margin: 3.5cqw 0;
+  }
+  b:first-child {
+    width: 73%;
+    height: 4.5cqw;
+    opacity: 0.42;
+  }
+  b:not(:first-child):last-of-type {
+    width: 54%;
+  }
+  small {
+    width: 27%;
+    height: 2cqw;
+    margin-bottom: 0;
+    background: var(--sign);
+    opacity: 0.6;
+  }
+  &.bubble {
+    border-radius: 49% 51% 39% 46%;
+    padding: 11% 15% 16%;
+    border: 2px solid currentColor;
+    .lines {
+      margin: 0;
+      border-radius: 22%;
+      padding: 10%;
+    }
+    b,
+    small {
+      margin-inline: auto;
+    }
+  }
+  &.note {
+    rotate: -2deg;
+    outline: 1px solid var(--jv-rule);
+    outline-offset: -6px;
+    padding-block: 9%;
+    .lines {
+      margin: 0;
+    }
+  }
+  &.arch {
+    border-radius: 50% 50% 0 0/32% 32% 0 0;
+    .still {
+      aspect-ratio: 1.05;
+      border-radius: 50% 50% 0 0;
+    }
+  }
+  &.slant {
+    clip-path: polygon(0 6%, 100% 0, 96% 94%, 4% 100%);
+    .still {
+      rotate: -3deg;
+    }
+  }
+  &.torn {
+    mask: url('@/assets/comic/rip.png') center/100% 100% no-repeat;
+    .still {
+      rotate: 4deg;
+      aspect-ratio: 1.1;
+    }
+  }
+  &.film {
+    clip-path: polygon(0 11%, 13% 0, 100% 0, 100% 91%, 89% 100%, 0 100%);
+    .still {
+      aspect-ratio: 16/9;
+    }
+    i {
+      border-left: 8cqw solid var(--sign);
+      border-block: 5cqw solid transparent;
+      opacity: 0.75;
+    }
+  }
+  &.wash {
+    mask: url('@/assets/comic/wash.png') center/115% 115% no-repeat;
+    .still {
+      aspect-ratio: 1.1;
+      border-radius: 50%;
+      box-shadow: none;
+      border: none;
+    }
+  }
 }
 </style>

@@ -14,24 +14,8 @@
       </div>
     </transition>
 
-    <div class="masonry-container" ref="masonryRef" v-show="!isLoading && columns.length > 0">
-      <div class="masonry-column" v-for="(column, index) in columns" :key="index">
-        <daily-card
-          v-for="post in column"
-          :key="post._id"
-          :post="post"
-          :data-post-id="post._id"
-          @click="(e: MouseEvent) => openPost(post, e)"
-        />
-      </div>
-    </div>
-
-    <!-- Skeleton Loading State（防抖：仅在加载超过 200ms 时才显示） -->
-    <div class="masonry-container" v-if="showSkeleton">
-      <div class="masonry-column" v-for="colIndex in columnCount" :key="'skel-col-'+colIndex">
-        <daily-card-skeleton v-for="itemIndex in 3" :key="'skel-item-'+colIndex+'-'+itemIndex" :seed="itemIndex * colIndex" />
-      </div>
-    </div>
+    <FeedTools v-if="!isLoading && posts.length" v-model="filter" :posts="sortedPosts" />
+    <ComicFeed v-if="showSkeleton || !isLoading" :loading="showSkeleton" :posts="visiblePosts" :styles="prints" @open="openPost" />
 
     <!-- Load More Trigger (Sentinel) -->
     <div ref="loadTrigger" class="load-trigger" v-show="!isLoading">
@@ -47,11 +31,11 @@
     <transition name="modal-fade">
       <div v-if="activePost" class="modal-overlay" :class="{ 'is-closing': isClosing }" @click.self="closePost">
         <div class="modal-wrapper" :style="modalStyle">
-           <button class="close-btn" @click="closePost">
+           <button class="close-btn" :aria-label="t('comic.close')" @click="closePost">
             <el-icon><Close /></el-icon>
           </button>
           <div class="modal-content">
-             <daily-card :post="activePost" :expanded="true" />
+             <daily-card :post="activePost" :expanded="true" :data-world="prints.get(activePost._id)?.world" />
           </div>
         </div>
       </div>
@@ -62,7 +46,10 @@
 <script setup lang="ts">
 import { useHead } from '@vueuse/head';
 import DailyCard from '@/components/DailyCard.vue';
-import DailyCardSkeleton from '@/components/DailyCardSkeleton.vue';
+import ComicFeed from '@/components/ComicFeed.vue';
+import FeedTools from '@/components/FeedTools.vue';
+import { mediaKind, useUniverse } from '@/composables/useUniverse';
+
 import { Close } from '@element-plus/icons-vue';
 import { ref, onMounted, onUnmounted, nextTick, computed, watch, type CSSProperties } from 'vue';
 import { useI18n } from 'vue-i18n';
@@ -106,15 +93,13 @@ const sortedPosts = computed(() => {
   });
 });
 
-// Visible posts for lazy loading
-const visiblePosts = computed(() => {
-  return sortedPosts.value.slice(0, page.value * pageSize);
-});
-
-// Check if there are more posts to load
-const hasMore = computed(() => {
-  return visiblePosts.value.length < sortedPosts.value.length;
-});
+const prints = useUniverse(() => 'daily', sortedPosts, post => mediaKind(post) === 'text');
+const filter = ref('all');
+const filtered = computed(() => filter.value === 'all' ? sortedPosts.value :
+  sortedPosts.value.filter(post => mediaKind(post) === filter.value));
+watch(filter, () => { page.value = 1 });
+const visiblePosts = computed(() => filtered.value.slice(0, page.value * pageSize));
+const hasMore = computed(() => visiblePosts.value.length < filtered.value.length);
 
 const loadMore = () => {
   if (hasMore.value) {
@@ -122,86 +107,6 @@ const loadMore = () => {
   }
 };
 
-// Masonry Logic — 基于真实 DOM 高度的两阶段瀑布流
-const columnCount = ref(3);
-const columns = ref<Post[][]>([]);
-const masonryRef = ref<HTMLElement | null>(null);
-const cardHeights = new Map<string, number>();
-let imgLoadTimer: ReturnType<typeof setTimeout> | null = null;
-
-const updateColumnCount = () => {
-  const width = window.innerWidth;
-  if (width > 1000) {
-    columnCount.value = 3;
-  } else if (width > 767) {
-    columnCount.value = 2;
-  } else {
-    columnCount.value = 1;
-  }
-};
-
-// 估算高度（仅在无真实高度时作为 fallback）
-const getEstimatedHeight = (post: Post): number => {
-  let h = 120;
-  if (post.images && post.images.length > 0) h += 200;
-  else if (post.content) h += 68;
-  return h;
-};
-
-// 按最短列优先将帖子分配到各列
-const distributeCards = () => {
-  const cols: Post[][] = Array.from({ length: columnCount.value }, () => []);
-  const colHeights = new Array(columnCount.value).fill(0);
-
-  visiblePosts.value.forEach((post) => {
-    const height = cardHeights.get(post._id) ?? getEstimatedHeight(post);
-    let minIdx = 0;
-    for (let i = 1; i < columnCount.value; i++) {
-      if (colHeights[i] < colHeights[minIdx]) minIdx = i;
-    }
-    cols[minIdx].push(post);
-    colHeights[minIdx] += height;
-  });
-
-  columns.value = cols;
-};
-
-// 测量所有卡片的真实 DOM 高度
-const measureCardHeights = () => {
-  if (!masonryRef.value) return false;
-  let changed = false;
-  const cards = masonryRef.value.querySelectorAll<HTMLElement>('.daily-card[data-post-id]');
-  cards.forEach((el) => {
-    const id = el.dataset.postId;
-    if (!id) return;
-    const h = el.offsetHeight;
-    if (cardHeights.get(id) !== h) {
-      cardHeights.set(id, h);
-      changed = true;
-    }
-  });
-  return changed;
-};
-
-// 数据或列数变化 → 分配 → 测量 → 重新分配
-watch([visiblePosts, columnCount], () => {
-  distributeCards();
-  nextTick(() => {
-    if (measureCardHeights()) {
-      distributeCards();
-    }
-  });
-});
-
-// 图片加载完成后重新测量（防抖 100ms）
-const onImageLoad = () => {
-  if (imgLoadTimer) clearTimeout(imgLoadTimer);
-  imgLoadTimer = setTimeout(() => {
-    if (measureCardHeights()) {
-      distributeCards();
-    }
-  }, 100);
-};
 
 // 刷新页面数据
 const handleRefresh = async () => {
@@ -222,7 +127,7 @@ const handleRefresh = async () => {
 
     posts.value = cloudPosts;
     page.value = 1; // 重置分页
-    cardHeights.clear(); // 清除高度缓存
+    filter.value = 'all';
   } catch (error) {
     console.error('Failed to refresh daily posts:', error);
   } finally {
@@ -240,11 +145,6 @@ const onRefreshEvent = (e: Event) => {
 };
 
 onMounted(async () => {
-  updateColumnCount();
-  window.addEventListener('resize', updateColumnCount);
-
-  // 监听 masonry 容器内图片加载事件（capture 模式捕获子元素 load）
-  masonryRef.value?.addEventListener('load', onImageLoad, true);
 
   // 防抖：200ms 后才显示骨架屏，避免快速加载时的闪烁
   skeletonTimer = setTimeout(() => {
@@ -281,9 +181,7 @@ onMounted(async () => {
 });
 
 onUnmounted(() => {
-  window.removeEventListener('resize', updateColumnCount);
-  masonryRef.value?.removeEventListener('load', onImageLoad, true);
-  if (imgLoadTimer) clearTimeout(imgLoadTimer);
+
   if (skeletonTimer) clearTimeout(skeletonTimer);
   if (observer) {
     observer.disconnect();
@@ -331,8 +229,8 @@ const openPost = (post: Post, event: MouseEvent) => {
       position: 'absolute', // Fixed visually by overlay context, but calculating center relative to overlay
       top: '50%',
       left: '50%',
-      width: 'min(90vw, 800px)',
-      height: 'min(90vh, 800px)', // Expand height
+      width: post.video || post.images?.length ? 'min(92vw, 1140px)' : 'min(90vw, 630px)',
+      height: post.video || post.images?.length ? 'min(90vh, 800px)' : 'min(80vh, 560px)', // Expand height
       transform: 'translate(-50%, -50%)',
       transition: 'all 0.4s cubic-bezier(0.2, 0.8, 0.2, 1)',
       zIndex: 2001
@@ -375,14 +273,14 @@ const closePost = () => {
 
 <style scoped lang="less">
 .daily-page {
-  max-width: 1200px;
+  max-width: 1460px;
   margin: 0 auto;
-  padding: 40px 20px;
+  padding: 34px 5vw;
 }
 
 .page-header {
   text-align: left;
-  margin-bottom: 50px;
+  margin-bottom: 20px;
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 20px;
 
@@ -404,27 +302,6 @@ const closePost = () => {
   }
 }
 
-.masonry-container {
-  display: flex;
-  gap: 20px;
-  align-items: flex-start;
-
-  @media (max-width: 767px) {
-    gap: 10px;
-  }
-}
-
-.masonry-column {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  min-width: 0; /* Prevent flex overflow issues */
-
-  @media (max-width: 767px) {
-    gap: 10px;
-  }
-}
 
 .modal-overlay {
   position: fixed;
@@ -463,9 +340,9 @@ const closePost = () => {
 .close-btn {
   position: absolute;
   top: 12px; /* Moved further down */
-  left: -80px; /* Move outside to the left */
-  right: auto; /* Reset right */
-  background: rgba(255,255,255,0.1);
+  left: auto; right: 12px;
+
+  background: rgba(0,0,0,.76);
   border: 1px solid rgba(255,255,255,0.1);
   border-radius: 50%;
   width: 44px; /* Slightly larger */
@@ -512,10 +389,7 @@ const closePost = () => {
     .subtitle { font-size: 1rem; }
   }
 
-  .masonry-container {
-    flex-direction: column; /* Ensure 1 column stacking naturally even if JS fails, but JS handles it */
-    align-items: stretch;
-  }
+
 
   .modal-wrapper {
     width: 100% !important; /* Override JS width */
@@ -535,7 +409,7 @@ const closePost = () => {
   .close-btn {
     /* On mobile, keep it inside or top-right float over content */
     top: 15px;
-    left: 15px; /* Top left inside */
+    right: 15px;
     border: none;
   }
 }

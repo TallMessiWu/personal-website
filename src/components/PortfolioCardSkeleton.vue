@@ -1,60 +1,99 @@
-<template>
-  <div class="portfolio-card-skeleton">
-    <el-skeleton animated style="height: 100%;">
-      <template #template>
-        <!-- 保持与 .image-wrapper 一致的 16 / 10 比例 -->
-        <div class="image-wrapper-skeleton">
-          <el-skeleton-item variant="image" class="image-skeleton" />
+<script setup lang="ts">
+import { worlds } from '@/composables/useUniverse'
 
-          <div class="overlay-skeleton">
-            <!-- 名称占位 -->
-            <el-skeleton-item variant="h1" class="title-skeleton" style="width: 50%; height: 32px;" />
-             <!-- 帖子数量占位 -->
-            <el-skeleton-item variant="text" class="meta-skeleton" style="width: 30%; height: 16px;" />
-            <!-- 查看合集按钮占位 -->
-            <el-skeleton-item variant="button" class="btn-skeleton" style="width: 100px; height: 36px; border-radius: 12px;" />
-          </div>
-        </div>
-      </template>
-    </el-skeleton>
+defineProps<{ index: number }>()
+</script>
+
+<template>
+  <div class="book-draft" :data-world="worlds[index % worlds.length]" aria-hidden="true" inert>
+    <div aria-busy="true" class="printing" :style="{ '--delay': `${(index % 4) * 120}ms` }">
+      <div class="binding"></div>
+      <div class="cover-art"></div>
+      <div class="caption"></div>
+    </div>
+    <div class="date"></div>
   </div>
 </template>
 
 <style scoped lang="less">
-.portfolio-card-skeleton {
-  width: 100%;
-  box-sizing: border-box;
+.book-draft {
+  min-width: 0;
+  color: var(--ink);
 }
-
-.image-wrapper-skeleton {
+.printing[aria-busy='true'] {
   position: relative;
-  overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--color-border);
-  background-color: var(--color-surface);
-  aspect-ratio: 16 / 10;
-
-  .image-skeleton {
-    width: 100%;
-    height: 100%;
-  }
-
-  /* 把浮层的背景改成和卡片内容一样的底色 */
-  .overlay-skeleton {
+  aspect-ratio: 7/10;
+  background: var(--stock);
+  rotate: -2deg;
+  box-shadow:
+    2px 2px #151325,
+    4px 4px #ffeacb,
+    6px 6px #171425,
+    12px 16px 22px #16132444;
+  &::before {
+    content: '';
     position: absolute;
-    top: 0; left: 0; right: 0; bottom: 0;
-    /* 改用与卡片一致的主题表面色 */
-    background-color: var(--color-surface);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    gap: 12px;
+    inset: 0;
+    background: var(--art) center/cover;
+    opacity: 0.44;
+  }
+  &::after {
+    animation-delay: var(--delay);
   }
 }
-
-:deep(.el-skeleton) {
-  --el-skeleton-color: var(--color-border);
-  --el-skeleton-to-color: var(--color-surface);
+.book-draft:nth-child(even) .printing {
+  rotate: 2deg;
+}
+.binding {
+  position: absolute;
+  inset: 0;
+  border-block: solid #171320;
+  border-block-width: 7cqw;
+  background: linear-gradient(90deg, #130f2155, transparent 3%, #fff6 4%, transparent 6%);
+}
+.cover-art {
+  position: absolute;
+  inset: 14% 8% 22%;
+  background: repeating-linear-gradient(120deg, transparent 0 7px, var(--jv-rule) 7px 8px), var(--stock);
+  border: 2px solid;
+  opacity: 0.78;
+}
+[data-world='wc'] .cover-art,
+[data-world='drip'] .cover-art {
+  mask: url('@/assets/comic/wash.png') center/100% 100% no-repeat;
+}
+[data-world='comic'] .cover-art,
+[data-world='pop'] .cover-art {
+  clip-path: polygon(0 9%, 100% 0, 92% 100%, 0 90%);
+}
+[data-world='mandala'] .cover-art {
+  border-radius: 50% 50% 0 0;
+}
+[data-world='zine'] .cover-art {
+  rotate: 6deg;
+  mask: url('@/assets/comic/rip.png') center/100% 100% no-repeat;
+}
+.caption {
+  position: absolute;
+  inset: 65% 8% 15%;
+  background: var(--stock);
+  border: 2px solid;
+  rotate: -4deg;
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 25% 16% 28% 8%;
+    background: currentColor;
+    opacity: 0.35;
+  }
+}
+.date {
+  height: 10px;
+  width: 35%;
+  background: var(--jv-rule);
+  margin-top: 1.5rem;
+}
+.book-draft {
+  container-type: inline-size;
 }
 </style>

@@ -52,6 +52,13 @@ window.addEventListener('popstate', (event: PopStateEvent) => {
   }
 })
 
+// 键盘与浏览器返回共用同一套层级，避免一次关掉图片、帖子和合集。
+window.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && !event.repeat && !event.defaultPrevented) {
+    closeStack[closeStack.length - 1]?.()
+  }
+})
+
 export function useBackClose(onClose: () => void) {
   let active = false
 

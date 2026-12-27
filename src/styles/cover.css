@@ -1,0 +1,343 @@
+#spread {
+  height: calc(100svh - 60px);
+  min-height: 640px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: 1fr 21%;
+  gap: 7px;
+  background: #0b0918;
+  overflow: hidden;
+}
+.hero {
+  grid-column: 1/-1;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  --x: 0px;
+  --y: 0px;
+}
+.sky {
+  position: absolute;
+  inset: -4%;
+  background: url('../assets/comic/burst.webp') center 43% / cover;
+  transform: translate(var(--x), var(--y));
+  transition: transform 0.4s;
+}
+.logo,
+.figure,
+.identity,
+#cat,
+.snap {
+  position: absolute;
+}
+.logo {
+  width: min(49%, 80svh);
+  left: 5%;
+  top: 5%;
+  rotate: -7deg;
+  filter: drop-shadow(6px 8px #090821);
+}
+.figure {
+  width: min(62vw, 84svh);
+  aspect-ratio: 1;
+  bottom: -13%;
+  left: 70%;
+  translate: -50%;
+  transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
+  transition: transform 0.25s;
+}
+.figure img {
+  position: absolute;
+  width: 100%;
+}
+.face {
+  clip-path: polygon(0 0, 54% 0, 45% 26%, 51% 33%, 41% 42%, 52% 47%, 32% 83%, 36% 100%, 0 100%);
+}
+.lens {
+  position: absolute;
+  top: 35%;
+  left: 41.5%;
+  height: 17%;
+  width: 17%;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-size: 27px;
+}
+.lens:hover {
+  outline: 3px dashed var(--hot);
+  font-size: 0;
+}
+.lens:hover:after {
+  content: 'CLICK!';
+  font: italic 24px Impact;
+  color: var(--hot);
+  rotate: -15deg;
+}
+.identity {
+  bottom: 9%;
+  left: 7%;
+  rotate: -5deg;
+  display: grid;
+  justify-items: start;
+}
+.identity > * {
+  padding: 4px 16px;
+  background: #111128;
+  font-weight: 900;
+}
+.identity h1 {
+  font-size: clamp(22px, 2.5vw, 50px);
+  background: #ff234a;
+  border: 4px solid #101023;
+  box-shadow: 6px 4px #101023;
+}
+.identity a:hover {
+  color: var(--hot);
+}
+html[data-theme='dark'] .sky {
+  background:
+    linear-gradient(105deg, #070c28cc, #18104738),
+    url('../assets/comic/comic.webp') center 68% / cover;
+}
+html[data-theme='dark'] .hero .logo {
+  filter: drop-shadow(-3px 1px #40f6ed) drop-shadow(6px 5px #ff2757);
+}
+html[data-theme='dark'] .hero .snap {
+  color: #77ffeb;
+}
+html[data-theme='dark'] .strip.live {
+  background: #32224b;
+  color: #f9f2e5;
+}
+html[data-theme='dark'] .strip.punk {
+  background: #611944;
+}
+html[data-theme='dark'] .strip.punk span {
+  background: #ef89cf;
+}
+html[data-theme='dark'] .strip.lp {
+  background: #19132b;
+}
+html[data-theme='dark'] .identity h1 {
+  background: #2f205f;
+  color: #fff3dc;
+  box-shadow: 5px 4px #30d9d6;
+}
+#cat {
+  background: transparent;
+  bottom: -3%;
+  width: 12%;
+  right: 5%;
+  filter: drop-shadow(4px 3px #fff1db);
+  rotate: 10deg;
+  transition: 0.25s;
+}
+#cat:hover {
+  rotate: -8deg;
+  bottom: 0;
+}
+#cat span:not(:empty) {
+  background: white;
+  color: #101020;
+  font-weight: 900;
+  padding: 5px 8px;
+  position: absolute;
+  bottom: 99%;
+  right: 10%;
+  white-space: nowrap;
+}
+.snap {
+  right: 7%;
+  top: 16%;
+  font: italic 3vw Impact;
+  color: #ffdd22;
+  text-shadow: 4px 4px #161326;
+  -webkit-text-stroke: 1px #161326;
+  rotate: 14deg;
+  animation: jig 3s steps(4) 1;
+}
+@keyframes jig {
+  50% {
+    scale: 1.1;
+    rotate: 10deg;
+  }
+}
+.strip {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  font-size: clamp(20px, 2vw, 40px);
+  font-weight: 900;
+}
+.strip span {
+  rotate: -3deg;
+}
+.lp {
+  color: #fff5df;
+}
+.lp span {
+  background: #250f27;
+  padding: 0 6px;
+}
+.strip small {
+  display: block;
+  font-weight: 700;
+  font-size: 12px;
+}
+.strip img {
+  position: absolute;
+  height: 100%;
+  width: 65%;
+  right: 0;
+  object-fit: cover;
+  z-index: -1;
+  transition: scale 0.35s;
+}
+.strip:hover img {
+  scale: 1.12;
+}
+.live {
+  background: #f8e7d4 url('../assets/comic/paper.webp') center/cover;
+  color: #43212f;
+  font-family: 'Songti SC', serif;
+}
+.live img {
+  mask: var(--wash) center/100% 120% no-repeat;
+  right: -7%;
+}
+.lp {
+  background: #250f27;
+}
+.lp img {
+  width: 48%;
+  rotate: -12deg;
+  border: 4px solid #fff3da;
+  right: 5%;
+  height: 120%;
+}
+.punk {
+  background: #ff5584;
+  color: black;
+}
+.punk span {
+  background: #d5fc2c;
+  padding: 0 10px;
+}
+.punk img {
+  object-position: 50% 27%;
+}
+.intro .face {
+  animation: ink 2s steps(24);
+}
+@keyframes ink {
+  0%,
+  23% {
+    clip-path: polygon(0 0, 100% 0, 100% 26%, 100% 33%, 100% 42%, 100% 47%, 100% 83%, 100% 100%, 0 100%);
+  }
+}
+.intro .logo {
+  animation: pop 0.45s 1s both;
+}
+@keyframes pop {
+  from {
+    scale: 0.25;
+    opacity: 0;
+  }
+  75% {
+    scale: 1.1;
+  }
+}
+
+#spread {
+  --hot: #ffe526;
+  --wash: url('../assets/comic/wash.png');
+  color: #fff3d4;
+}
+#spread button {
+  border: 0;
+  cursor: pointer;
+  color: inherit;
+}
+#spread a:hover {
+  text-decoration: none;
+}
+.identity a,
+.lens {
+  color: inherit;
+}
+#cat img {
+  width: 100%;
+  display: block;
+}
+.identity {
+  max-width: 57%;
+}
+.strip span {
+  font-weight: 900;
+}
+@media (max-width: 780px), (max-aspect-ratio: 1/1) {
+  #spread {
+    height: calc(100svh - 60px);
+    min-height: 665px;
+    max-height: 980px;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 14% 14%;
+    gap: 4px;
+  }
+  .logo {
+    width: min(68vw, 45svh);
+    top: 2%;
+    left: 3%;
+  }
+  .figure {
+    width: min(105vw, 63svh);
+    bottom: -6%;
+    left: 60%;
+  }
+  .identity {
+    bottom: 8%;
+    left: 4%;
+  }
+  .identity h1 {
+    font-size: clamp(17px, 4vw, 26px);
+  }
+  .identity > * {
+    font-size: 11px;
+    padding: 3px 6px;
+  }
+  #cat {
+    width: 22%;
+    right: 2%;
+  }
+  .snap {
+    font-size: 7vw;
+    right: 4%;
+    top: 21%;
+  }
+  .live {
+    grid-column: 1/-1;
+  }
+  .strip {
+    font-size: 15px;
+  }
+  .punk span {
+    align-self: end;
+    margin-bottom: 8px;
+  }
+  .live img {
+    object-position: center 38%;
+  }
+  .identity {
+    max-width: 74%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .figure,
+  .sky {
+    transform: none;
+  }
+}

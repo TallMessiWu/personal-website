@@ -2,6 +2,8 @@ import {createApp} from 'vue'
 import { createHead } from '@vueuse/head'
 
 import "./main.less"
+import "./styles/universe.css"
+import "./styles/editions.less"
 
 import ElementPlus from 'element-plus'
 import 'element-plus/dist/index.css'

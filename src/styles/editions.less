@@ -1,0 +1,123 @@
+// 纸色和正文成对切换。背景图的调色层只作用于装饰，不能覆盖原片。
+:root {
+  color-scheme: dark;
+  --jv-surface: #141127;
+  --jv-copy: #fff5e2;
+  --jv-accent: #72f5df;
+  --jv-card: #29253e;
+  --jv-rule: #eee7ff52;
+  --jv-archival: #241d36;
+  --jv-grain: #211b36;
+  --jv-sweep: #90ffec35;
+  --jv-veil: #10072d52;
+}
+:root[data-theme='light'] {
+  color-scheme: light;
+  --jv-surface: #fff4db;
+  --jv-copy: #20182a;
+  --jv-accent: #a52142;
+  --jv-card: #fff7df;
+  --jv-rule: #2118314a;
+  --jv-archival: #fff2d8;
+  --jv-grain: #e5d2af;
+  --jv-sweep: #fffbdca8;
+  --jv-veil: transparent;
+}
+
+html[data-theme='dark'] {
+  [data-world] {
+    --stock: #241d36;
+    --ink: #fff1db;
+    --sign: #ffca66;
+  }
+  [data-world='wc'] {
+    --stock: #332442;
+    --sign: #ffabce;
+  }
+  [data-world='comic'] {
+    --stock: #221a54;
+    --sign: #ffda51;
+  }
+  [data-world='rena'] {
+    --stock: #332522;
+    --sign: #ffcf88;
+  }
+  [data-world='mandala'] {
+    --stock: #441238;
+    --sign: #ffce72;
+  }
+  [data-world='sumi'] {
+    --stock: #12282b;
+    --sign: #ffb7a1;
+  }
+  [data-world='noir'] {
+    --stock: #101010;
+    --ink: white;
+    --sign: white;
+  }
+  [data-world='future'] {
+    --stock: #0d1b2b;
+    --sign: #72fbff;
+  }
+  [data-world='jojo'] {
+    --stock: #341248;
+    --sign: #fff48a;
+  }
+  [data-world='glitch'] {
+    --stock: #0c0a23;
+    --sign: #61fff5;
+  }
+
+  .post[data-world] .piece {
+    .skyprint {
+      background-color: var(--jv-veil);
+      background-blend-mode: multiply;
+    }
+    .legend {
+      background-color: var(--stock);
+      color: var(--ink);
+    }
+    .legend time {
+      color: var(--sign);
+    }
+    .legend strong {
+      text-shadow: none;
+    }
+    &.zine .legend strong,
+    &.zine .legend .extract {
+      background: #4b3467;
+      color: #e1ff82;
+    }
+    &.comic .legend,
+    &.pop .legend {
+      border-color: var(--sign);
+    }
+    &.sumi .legend {
+      background: #12282bf0;
+    }
+  }
+}
+
+// 纸上网点在内容就绪前短暂扫过，不循环闪烁。
+@keyframes print-sweep {
+  from {
+    transform: translateX(-100%) skewX(-12deg);
+  }
+  to {
+    transform: translateX(100%) skewX(-12deg);
+  }
+}
+[aria-busy='true'].printing {
+  overflow: hidden;
+  isolation: isolate;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(90deg, transparent 24%, var(--jv-sweep), transparent 76%);
+    transform: translateX(-100%);
+    animation: print-sweep 1.65s ease-in-out 2 both;
+  }
+}

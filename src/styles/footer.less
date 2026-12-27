@@ -1,0 +1,166 @@
+// 让社交链接和备案在不同主题下都有稳定的对比度。
+.footer-container {
+  --ink: #131125;
+  --paper: #fff4dc;
+  background: var(--jv-surface);
+  color: var(--jv-copy);
+  text-align: center;
+  padding-bottom: max(24px, env(safe-area-inset-bottom));
+  border-top: 5px solid var(--ink);
+}
+.final-panel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background:
+    linear-gradient(100deg, #101335d1, #37155e6e),
+    url('../assets/comic/comic.webp') center 82% / cover;
+  html[data-theme='light'] & {
+    background:
+      linear-gradient(100deg, #ea673855, #ffbe6040),
+      url('../assets/comic/comic.webp') center 51% / cover;
+  }
+  min-height: 170px;
+  padding-inline: max(6vw, calc((100% - 1230px) / 2));
+  border-bottom: 5px solid var(--ink);
+  margin-bottom: 22px;
+  gap: 24px;
+  overflow: hidden;
+}
+.ending {
+  display: flex;
+  align-self: stretch;
+  align-items: center;
+  gap: 1.8vw;
+  b {
+    display: block;
+    transform: rotate(-5deg) skew(-8deg);
+    font:
+      1000 clamp(2.1rem, 3.8vw, 4.4rem) / 1.16 Impact,
+      'PingFang SC',
+      sans-serif;
+    color: #ffe638;
+    text-transform: uppercase;
+    -webkit-text-stroke: 0.105em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 4px 5px var(--ink);
+  }
+}
+.footer-cat {
+  width: clamp(90px, 10vw, 145px);
+  align-self: end;
+  rotate: 9deg;
+  translate: 0 16%;
+  filter: drop-shadow(3px 2px var(--paper));
+  transition:
+    translate 0.28s ease-out,
+    rotate 0.28s;
+  &:hover {
+    translate: 0 4%;
+    rotate: -6deg;
+  }
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 1.15vw, 20px);
+  flex: none;
+}
+.social-item {
+  width: clamp(44px, 3.75vw, 58px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  background: #fff9e9;
+  border: 3px solid var(--ink);
+  box-shadow: 4px 4px var(--ink);
+  rotate: -5deg;
+  transition:
+    transform 0.18s,
+    background 0.18s;
+  &:nth-child(even) {
+    rotate: 5deg;
+  }
+  &:is(:hover, :focus-visible) {
+    background: #ffe543;
+    transform: translateY(-6px) rotate(-7deg);
+  }
+}
+.social-icon {
+  display: block;
+  width: 60%;
+  height: auto;
+  max-height: 75%;
+  object-fit: contain;
+}
+.instagram-icon {
+  width: 76%;
+  clip-path: circle(47%);
+}
+.copyright {
+  font-size: 0.9rem;
+  margin: 0 1rem 8px;
+}
+.beian-links {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 5px 12px;
+  font-size: 0.84rem;
+  color: var(--jv-copy);
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: inherit;
+  }
+  a:hover {
+    color: var(--jv-accent);
+  }
+}
+.gongan-icon {
+  width: 16px;
+  height: 16px;
+}
+@media (max-width: 940px) {
+  .final-panel {
+    flex-direction: column;
+    gap: 0;
+    padding: 0;
+  }
+  .ending {
+    justify-content: center;
+    gap: 15px;
+    padding-top: 16px;
+  }
+  .footer-cat {
+    width: 82px;
+    translate: 0 6%;
+  }
+  .social-links {
+    width: 100%;
+    background: var(--jv-surface);
+    padding: 22px 12px 6px;
+    gap: 13px;
+    flex-wrap: wrap;
+  }
+  .social-item {
+    border-width: 2px;
+  }
+}
+@media (max-width: 430px) {
+  .social-links {
+    gap: 5px;
+    padding-inline: 5px;
+  }
+  .social-item {
+    width: min(12vw, 44px);
+  }
+  .beian-links {
+    flex-direction: column;
+  }
+  .beian-divider {
+    display: none;
+  }
+}
