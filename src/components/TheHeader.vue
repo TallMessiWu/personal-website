@@ -23,11 +23,14 @@
         <button
           class="theme-toggle"
           type="button"
+          @pointerenter="previewTheme"
+          @pointerleave="previewing = false"
+          @pointercancel="previewing = false"
           @click="toggleTheme"
           :aria-label="isDark ? t('theme.light') : t('theme.dark')"
           :title="isDark ? t('theme.light') : t('theme.dark')"
         >
-          <el-icon class="bulb-icon" :class="{ 'is-lit': !isDark }"><CustomBulb /></el-icon>
+          <el-icon class="bulb-icon" :class="{ 'is-lit': bulbLit }"><CustomBulb /></el-icon>
         </button>
 
         <button
@@ -91,9 +94,16 @@
           </router-link>
         </nav>
         <div class="mobile-actions">
-          <button class="theme-toggle" type="button" @click="toggleTheme">
+          <button
+            class="theme-toggle"
+            type="button"
+            @pointerenter="previewTheme"
+            @pointerleave="previewing = false"
+            @pointercancel="previewing = false"
+            @click="toggleTheme"
+          >
             {{ isDark ? t('theme.light') : t('theme.dark') }}
-            <el-icon class="bulb-icon" :class="{ 'is-lit': !isDark }"><CustomBulb /></el-icon>
+            <el-icon class="bulb-icon" :class="{ 'is-lit': bulbLit }"><CustomBulb /></el-icon>
           </button>
           <button type="button" @click="toggleLanguage">
             {{ locale === 'zh' ? 'Switch to English' : '切换到中文' }}
@@ -107,7 +117,7 @@
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { h, ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, h, ref, onMounted, onUnmounted, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 const CustomBulb = {
@@ -160,7 +170,15 @@ const isDark = ref(preference.value ? preference.value === 'dark' : systemTheme.
 const syncSystemTheme = () => {
   if (!preference.value) isDark.value = systemTheme.matches
 }
+
+// 悬停只预览灯泡。点击后保持新状态，直到鼠标再次移入。
+const previewing = ref(false)
+const bulbLit = computed(() => (previewing.value ? isDark.value : !isDark.value))
+function previewTheme(event: PointerEvent) {
+  previewing.value = event.pointerType === 'mouse'
+}
 const toggleTheme = () => {
+  previewing.value = false
   isDark.value = !isDark.value
   preference.value = isDark.value ? 'dark' : 'light'
   localStorage.setItem('user-theme', preference.value)
@@ -378,11 +396,8 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   border: 0;
   padding: 8px;
   border-radius: 50%;
-  transition: all 0.3s ease;
+  transition: transform 0.15s ease;
   color: var(--jv-copy);
-  &:hover {
-    background-color: var(--color-surface-hover);
-  }
   &:active {
     transform: scale(0.92);
   }
