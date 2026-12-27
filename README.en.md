@@ -1,141 +1,71 @@
-[![中文](https://img.shields.io/badge/语言-中文-red)](./README.md) ![English](https://img.shields.io/badge/Lang-English-blue) [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](./LICENSE)
+# JUNLINVERSE · My Personal Website
 
-# 🏠 MySpace | Personal Website
+[Visit the site](https://tallmessiwu.com/) · [中文](./README.md) · [Classic version](https://github.com/TallMessiWu/personal-website/tree/archive/classic)
 
-> A modern personal website built with **Vue 3 + TypeScript + Element Plus**, featuring VS Code–inspired design, bilingual support (Chinese/English), and dark/light theme switching.
+I work on LLM inference and AI agents. I also take photos, play guitar and go to concerts. My old site looked like VS Code. That worked quite well for engineering projects, but a concert video by The Landlord’s Cat felt a bit out of place.
 
-## 🔗 Project Links
+So I turned the site into a comic book. The homepage is the cover, Daily is the ongoing series, and each collection in Portfolio is a volume. You can find the same recording of 《日暮里》 in Daily and in the band’s collection. The artwork around it might be different, but you are still watching the same performance.
 
-### Frontend
-- [![Gitee](https://img.shields.io/badge/Gitee-tallmessiwu%2Fpersonal--website-C71D23?logo=gitee)](https://gitee.com/tallmessiwu/personal-website)
-- [![GitHub](https://img.shields.io/badge/GitHub-TallMessiWu%2Fpersonal--website-181717?logo=github)](https://github.com/TallMessiWu/personal-website)
+## Four pages
 
-### Admin Project
-- [![Gitee](https://img.shields.io/badge/Gitee-tallmessiwu%2Fpersonal--website--admin-C71D23?logo=gitee)](https://gitee.com/tallmessiwu/personal-website-admin)
-- [![GitHub](https://img.shields.io/badge/GitHub-TallMessiWu%2Fpersonal--website--admin-181717?logo=github)](https://github.com/TallMessiWu/personal-website-admin)
-
-## ✨ Features
-
-- 🎨 **VS Code–Inspired Design** — Code window aesthetics, syntax highlighting, and developer-oriented UI throughout
-- 🌗 **Dark / Light Theme** — One-click toggle, preference persisted in `localStorage`, defaults to system theme on first visit
-- 🌍 **Internationalization (i18n)** — Seamless Chinese/English switching with real-time content updates
-- 📱 **Responsive Layout** — Optimized for mobile, tablet, and desktop
-- 🔙 **Mobile Back Interception** — Optimized mobile UX, back gesture closes modals instead of triggering route navigation
-- 🚀 **GitHub Actions CI/CD** — Auto-build and deploy to Tencent CloudBase Static Hosting on push to `master`
-- 🔍 **SEO Optimized** — Dynamic `<title>`, `meta` descriptions, `robots.txt`, and `sitemap.xml`
-- ✨ **Rich Interactions** — Page transitions, card hover effects, and modal open/close animations
-
-## 📄 Pages
-
-| Page | Route | Description |
-| --- | --- | --- |
-| **Home** | `/home` | Hero section with a personal info code card + inspirational quotes |
-| **Daily** | `/daily` | Masonry card layout, click to expand details with image/video support |
-| **Portfolio** | `/portfolio` | Grid showcase with category filters, pinned collections, and detailed descriptions |
-| **About** | `/about` | Bio, education/work/projects/skills highlight cards, geometric timeline, hobbies |
-
-## 🛠️ Tech Stack
-
-| Category | Technology |
+| [Home](https://tallmessiwu.com/home) · Behind the camera and the code | [Daily](https://tallmessiwu.com/daily) · Notes, photos, Live Photos and videos |
 | --- | --- |
-| Frontend Framework | [Vue 3](https://vuejs.org/) (Composition API) |
-| Language | [TypeScript](https://www.typescriptlang.org/) |
-| Build Tool | [Vite 7](https://vitejs.dev/) |
-| UI Library | [Element Plus](https://element-plus.org/) |
-| CSS Preprocessor | [Less](https://lesscss.org/) |
-| Routing | [Vue Router 4](https://router.vuejs.org/) |
-| i18n | [Vue I18n](https://vue-i18n.intlify.dev/) |
-| SEO | [@vueuse/head](https://github.com/vueuse/head) |
-| Deployment | [GitHub Actions](https://docs.github.com/en/actions) + [CloudBase Static Hosting](https://cloud.tencent.com/product/wh) |
+| ![Daytime cover combining my photo with a comic portrait](./docs/screenshots/home.webp) | ![Daily feed with a pinned concert recording and mixed comic panels](./docs/screenshots/daily.webp) |
+| [Portfolio](https://tallmessiwu.com/portfolio) · One volume per collection | [About](https://tallmessiwu.com/about) · My background, projects and hobbies |
+| ![Collections arranged on a comic shelf in night mode](./docs/screenshots/portfolio.webp) | ![A collage of my profile, my cat and draggable hobby stickers](./docs/screenshots/about.webp) |
 
-## 📁 Project Structure
+On the About page, my education takes the form of two campus postcards. My work history runs through a series of diagonal comic panels. Hover over a project or focus it with the keyboard to change the picture on the arcade screen. On a phone, each picture sits next to its project title.
 
-```
-personal-website/
-├── .agent/                # AI assistant configurations (Skills & Workflows)
-├── .github/workflows/     # GitHub Actions deployment workflow
-├── public/                # Static assets (favicon, robots.txt, sitemap.xml)
-├── src/
-│   ├── assets/            # Static resources (logo, etc.)
-│   ├── components/        # Shared components
-│   │   ├── TheHeader.vue  #   Top navigation bar (theme & language toggle)
-│   │   ├── TheFooter.vue  #   Footer social links bar
-│   │   ├── DailyCard.vue  #   Daily page card component
-│   │   └── *Skeleton.vue  #   Skeleton screens (Daily & Portfolio)
-│   ├── composables/       # Composables (reusable logic)
-│   │   └── useBackClose.ts#   Mobile back gesture interception
-│   ├── data/              # Data models & cloud fetch logic
-│   │   ├── dailyData.ts   #   Daily data
-│   │   ├── portfolioData.ts#  Portfolio data
-│   │   └── GUIDE.*.md     #   Data config & CloudBase guide
-│   ├── locales/           # i18n language files
-│   │   ├── zh.json        #   Chinese
-│   │   ├── en.json        #   English
-│   │   └── i18n.ts        #   i18n configuration
-│   ├── router/            # Route configuration
-│   ├── utils/             # Utility functions (TCB initialization, etc.)
-│   ├── views/             # Page views
-│   │   ├── Home.vue       #   Home
-│   │   ├── Daily.vue      #   Daily
-│   │   ├── Portfolio.vue  #   Portfolio
-│   │   ├── About.vue      #   About
-│   │   └── Index.vue      #   Root layout
-│   ├── App.vue            # Root component
-│   ├── main.ts            # App entry point
-│   └── main.less          # Global styles & theme variables
-├── index.html             # HTML entry
-├── vite.config.ts         # Vite configuration
-├── tsconfig.json          # TypeScript configuration
-└── package.json           # Dependencies & scripts
-```
+## How the artwork works
 
-## 🚀 Getting Started
+I liked how different visual styles coexist in *Spider-Man: Across the Spider-Verse*. The site draws on 12 styles: watercolor, American comics, Renaissance sketches, pop art, punk collage, mandala patterns, action painting, ink wash, film noir, futurism, JoJo-inspired manga and digital glitches.
 
-### Prerequisites
+- **Shuffle changes the artwork, not the content.** The site tries to avoid repeating recently used styles. A collection shares its look with its cover. Each post gets its own style and keeps it when opened. Pinned posts and chronological order stay intact.
+- **The light bulb switches between day and night.** The site follows your system preference until you choose a theme. Hovering previews the bulb’s opposite state. Clicking changes the theme, navigation portrait and favicon. Switching languages or resizing the window does not reshuffle the artwork.
+- **Photos and videos keep their original colors.** Film noir is reserved for text-only posts. You can swipe through a mix of stills and Live Photos, replay a clip and turn on sound. Live Photos start muted. Videos use either the native player or an embedded Bilibili player.
 
-- **Node.js** `^20.19.0` or `>=22.12.0`
-- **npm** (bundled with Node.js)
+## Run locally
 
-### Installation & Development
+Use Node.js `^20.19.0` or `>=22.12.0` with npm. CI uses Node.js 22.
 
 ```bash
-# 1. Clone the repository
 git clone https://github.com/TallMessiWu/personal-website.git
 cd personal-website
-
-# 2. Install dependencies
-npm install
-
-# 3. Start the dev server (with hot reload)
+npm ci
 npm run dev
 ```
 
-Open `http://localhost:5173` after startup.
-
-### Other Commands
+Open the URL printed by Vite, usually `http://localhost:5173`. The development server supports hot reload.
 
 ```bash
-# Production build (with type checking)
-npm run build
-
-# Preview production build
-npm run preview
-
-# Type check only
-npm run type-check
+npm run type-check  # Check Vue and TypeScript types only
+npm run build       # Check types and build into dist/
+npm run preview     # Serve the production build locally
 ```
 
-## 🌐 Deployment
+Daily and Portfolio read from Tencent CloudBase. The screenshots are not a local dataset. To use your own content, set your environment ID in [the CloudBase client](./src/utils/tcb.ts), enable anonymous sign-in, allow your site’s domain and grant read access to public content. See the [data guide](./src/data/GUIDE.en.md) for the `posts` and `collections` schemas. Most of the copy for Home and About lives in the [Chinese and English locale files](./src/locales/).
 
-The project is configured with GitHub Actions for automatic deployment to Tencent CloudBase Static Hosting:
+## Where to start in the code
 
-1. Push code to the `master` branch
-2. GitHub Actions automatically builds and deploys via CloudBase CLI
-3. Configure the following secrets in **Settings** → **Secrets**:
-   - `TCB_SECRET_ID` — Tencent Cloud API Secret ID
-   - `TCB_SECRET_KEY` — Tencent Cloud API Secret Key
-   - `TCB_ENV_ID` — CloudBase Environment ID
+This is a Vue 3 and TypeScript single-page application built with Vite. It uses Vue Router, Vue I18n, Element Plus and Less.
 
-## 📝 License
+| What to change | Where to look |
+| --- | --- |
+| Pages and navigation | [views](./src/views/) · [router](./src/router/index.ts) · [TheHeader.vue](./src/components/TheHeader.vue) |
+| Cover, visual styles and day/night palettes | [ComicCover.vue](./src/components/ComicCover.vue) · [useUniverse.ts](./src/composables/useUniverse.ts) · [styles](./src/styles/) · [artwork](./src/assets/comic/) |
+| Post previews, details and back navigation | [ComicFeed.vue](./src/components/ComicFeed.vue) · [DailyCard.vue](./src/components/DailyCard.vue) · [useBackClose.ts](./src/composables/useBackClose.ts) |
+| Queries and collection membership | [dailyData.ts](./src/data/dailyData.ts) · [portfolioData.ts](./src/data/portfolioData.ts) |
 
-[MIT + NO CLAUDE (MITNC-1.0)](LICENSE)
+For more implementation details, see the [maintenance notes in Chinese](./.agent/docs/junlinverse.md).
+
+## Deployment and versions
+
+[`master`](https://github.com/TallMessiWu/personal-website/tree/master) is the production branch. The previous VS Code design is preserved on [`archive/classic`](https://github.com/TallMessiWu/personal-website/tree/archive/classic).
+
+The [GitHub Actions workflow](./.github/workflows/deploy.yml) deploys `dist/` with the CloudBase CLI. To deploy your own copy, configure `TCB_SECRET_ID`, `TCB_SECRET_KEY` and `TCB_ENV_ID` in the repository’s Actions secrets. Keep API credentials out of the frontend.
+
+**Before deploying:** Both pushes to `master` and pull requests targeting `master` trigger the workflow. The deployment steps have no separate event guard and attempt to clear the target hosting directory before uploading. Check the triggers, secret permissions and target environment first.
+
+- Frontend: [GitHub](https://github.com/TallMessiWu/personal-website) · [Gitee](https://gitee.com/tallmessiwu/personal-website)
+- Admin: [GitHub](https://github.com/TallMessiWu/personal-website-admin) · [Gitee](https://gitee.com/tallmessiwu/personal-website-admin)
+- License: [MIT + NO CLAUDE (MITNC-1.0)](./LICENSE)
