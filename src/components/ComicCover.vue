@@ -1,11 +1,13 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref, watch } from 'vue'
+import { onMounted, onUnmounted, ref, watch, watchEffect } from 'vue'
+import PortraitGlitch from './PortraitGlitch.vue'
 import { useI18n } from 'vue-i18n'
 import { motionOff } from '@/composables/useMotion'
 
 const { t } = useI18n()
 const intro = ref(false)
 const meow = ref(false)
+const glitch = ref(false)
 let timer: ReturnType<typeof setTimeout>
 
 onMounted(() => {
@@ -18,6 +20,18 @@ watch(motionOff, (off) => {
   if (off) intro.value = false
 })
 onUnmounted(() => clearTimeout(timer))
+
+watchEffect((onCleanup) => {
+  if (motionOff.value || intro.value) {
+    glitch.value = false
+    return
+  }
+  const delay = glitch.value ? 450 : 6000 + Math.random() * 6000
+  const timeout = setTimeout(() => {
+    glitch.value = !glitch.value
+  }, delay)
+  onCleanup(() => clearTimeout(timeout))
+})
 
 function parallax(event: PointerEvent) {
   if (motionOff.value || event.pointerType !== 'mouse') return
@@ -48,6 +62,7 @@ function greet() {
           :alt="t('about.profile.name')"
           @animationend="intro = false"
         />
+        <PortraitGlitch v-if="glitch" />
         <router-link class="lens" to="/portfolio" :aria-label="t('nav.portfolio')">＋</router-link>
       </div>
       <div class="identity">
@@ -71,7 +86,9 @@ function greet() {
       <img src="@/assets/comic/mandala.webp" alt="" /><span>02　{{ t('nav.portfolio') }} ↗</span>
     </router-link>
     <router-link class="strip punk" to="/about">
-      <img src="@/assets/comic/cut.webp" alt="" /><span>03　{{ t('nav.about') }} ↗</span>
+      <img src="@/assets/comic/cut.webp" alt="" />
+      <PortraitGlitch />
+      <span>03　{{ t('nav.about') }} ↗</span>
     </router-link>
   </section>
 </template>

@@ -3,9 +3,24 @@
     <!-- 1. Profile Hero Section (Full Width) -->
     <div class="profile-hero-wrapper">
       <div class="profile-hero-content">
-        <div class="avatar-wrapper">
-          <img src="@/assets/comic/cut.webp" :alt="t('about.profile.name')" class="avatar" />
-        </div>
+        <button
+          type="button"
+          class="avatar-wrapper"
+          :aria-label="t('about.profile.showPhoto')"
+          :aria-pressed="showPhoto"
+          @pointerenter="onPortraitHover($event, true)"
+          @pointerleave="onPortraitHover($event, false)"
+          @click="showPhoto = !showPhoto"
+        >
+          <img src="@/assets/comic/cut.webp" alt="" class="avatar" />
+          <img
+            src="@/assets/comic/portrait-photo.webp"
+            alt=""
+            class="portrait-photo"
+            fetchpriority="low"
+          />
+          <PortraitGlitch />
+        </button>
         <div class="profile-info">
           <small>03　/　PERSONAL ARCHIVE</small>
           <h1 class="name" :aria-label="t('about.profile.name')">
@@ -155,6 +170,7 @@
 import { computed, ref } from 'vue'
 import columbia from '@/assets/comic/columbia.svg'
 import ucsd from '@/assets/comic/ucsd.svg'
+import PortraitGlitch from '@/components/PortraitGlitch.vue'
 import JourneyTimeline from '@/components/JourneyTimeline.vue'
 import HobbyStickers from '@/components/HobbyStickers.vue'
 import { useI18n } from 'vue-i18n'
@@ -188,6 +204,12 @@ type Project = { name: string; link: string; desc: string | string[] }
 const educationList = computed(() => tm('about.highlights.education') as Education[])
 const workList = computed(() => tm('about.highlights.work') || [])
 const projectList = computed(() => tm('about.highlights.projects') as Project[])
+const showPhoto = ref(false)
+
+function onPortraitHover(event: PointerEvent, visible: boolean) {
+  if (event.pointerType === 'mouse') showPhoto.value = visible
+}
+
 const activeProject = ref(0)
 // 横向图集的三个画面与项目展示顺序一致。
 const spriteStyle = (index: number) => ({ backgroundPosition: `${(index % 3) * 50}% 0` })

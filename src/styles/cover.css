@@ -49,6 +49,12 @@
   transform: translate(calc(-1 * var(--x)), calc(-1 * var(--y)));
   transition: transform 0.25s;
 }
+.figure .fracture {
+  inset: 0;
+  --glitch-display: block;
+  --portrait-image: url('../assets/comic/ink.webp');
+  --alternate-portrait: url('../assets/comic/real.webp');
+}
 .figure img {
   position: absolute;
   width: 100%;
@@ -228,8 +234,24 @@ html[data-theme='dark'] .identity h1 {
   background: #d5fc2c;
   padding: 0 10px;
 }
-.punk img {
-  object-position: 50% 27%;
+.punk img,
+.punk .fracture {
+  --portrait-position: center bottom;
+  z-index: -1;
+  width: 48%;
+  height: 96%;
+  right: 2%;
+  bottom: 0;
+  object-fit: contain;
+  object-position: center bottom;
+  transform-origin: center bottom;
+}
+.punk:is(:hover, :focus-visible, :active) {
+  --glitch-display: block;
+}
+.punk:hover img,
+.punk:hover .fracture {
+  scale: 1.06;
 }
 .intro .face {
   animation: ink 2s steps(24);

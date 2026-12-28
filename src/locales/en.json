@@ -173,6 +173,7 @@
     },
     "about": {
         "profile": {
+            "showPhoto": "Show the original photo of Junlin and his cat",
             "name": "Junlin Wu",
             "title": "AI Engineer · LLM Inference & Agent Development",
             "location": "Shanghai, China",

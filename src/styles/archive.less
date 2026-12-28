@@ -23,6 +23,41 @@
 }
 .avatar-wrapper {
   position: relative;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  &:focus-visible {
+    outline: 3px dashed #daff27;
+    outline-offset: 6px;
+  }
+  // 两层共用同一条撕纸边缘，切换时不露出另一张图的轮廓。
+  // 撕痕从左下角向右上推进，照片始终在撕痕的左下侧。
+  --tear: 0 90%, 0 94%, 0 96%, 0 98%, 0 100%, 2% 100%, 4% 100%, 6% 100%, 10% 100%;
+  &[aria-pressed='true'] {
+    --tear: 0 34.08%, 34.32% 51.06%, 44.61% 61.93%, 51.47% 59.89%, 61.77% 71.44%, 65.2% 68.04%, 80.07% 82.98%, 84.64% 80.95%, 100% 91.82%;
+  }
+  .avatar {
+    clip-path: polygon(0 0, var(--tear), 100% 100%, 100% 0);
+  }
+  .fracture {
+    inset: 0;
+    --alternate-portrait: url('../assets/comic/portrait-photo.webp');
+  }
+  .portrait-photo {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+    clip-path: polygon(0 100%, var(--tear), 100% 100%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    img {
+      transition: clip-path 0.42s ease-out;
+    }
+    &[aria-pressed='true'] {
+      --glitch-display: block;
+    }
+  }
   rotate: -7deg;
   filter: drop-shadow(7px 2px #fff2d3) drop-shadow(-9px 6px #161225);
   img {
@@ -44,6 +79,7 @@
     -webkit-text-stroke: 2px #161423;
   }
 }
+
 .profile-info {
   isolation: isolate;
   position: relative;

@@ -173,6 +173,7 @@
     },
     "about": {
         "profile": {
+            "showPhoto": "显示吴俊霖和猫的真实合照",
             "name": "吴俊霖",
             "title": "AI 工程师 · 大模型推理 & Agent 开发",
             "location": "上海, 中国",
