@@ -233,7 +233,7 @@ section {
   color: #ddd8f7;
 }
 .projects-section {
-  padding-block: clamp(48px, 5.5vw, 90px);
+  padding-block: clamp(38px, 4vw, 66px) clamp(48px, 5.5vw, 90px);
   background:
     linear-gradient(90deg, #469fac32 1px, transparent 1px) center / 28px 28px,
     linear-gradient(#469fac32 1px, transparent 1px) center / 28px 28px,
@@ -358,6 +358,7 @@ section {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1.4fr 1fr;
+  align-content: center;
   align-items: start;
   gap: 5%;
   min-height: clamp(335px, 29vw, 450px);
@@ -406,7 +407,7 @@ section {
     blockquote { box-shadow: 6px 6px var(--ink), 9px 9px #ff305c; }
   }
   &:last-of-type {
-    margin: min(1.5vw, 24px) 0 0 auto;
+    margin: 0 min(4vw, 60px) 0 auto;
     text-align: center;
     rotate: 6deg;
     blockquote {
@@ -459,7 +460,7 @@ section {
   .quotes-section {
     grid-template-columns: 1fr;
     gap: 25px;
-    padding: 50px 8% 140px;
+    padding: 72px 8% 140px;
     background-position: 60% bottom;
   }
   .quote-card {
