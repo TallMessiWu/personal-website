@@ -3,11 +3,12 @@
     <div class="header-content">
       <router-link to="/home" class="logo-container" :aria-label="t('nav.home')">
         <img
-          :src="isDark ? '/junlin-camera-dark.png' : '/junlin-camera.png?v=violet'"
+          :src="avatarSrc"
           alt=""
           width="48"
           height="48"
         />
+        <PortraitGlitch :style="{ '--portrait-image': `url(${avatarSrc})` }" />
       </router-link>
 
       <nav class="nav-links desktop-nav" :aria-label="t('nav.menu')">
@@ -112,12 +113,17 @@
         </div>
       </div>
     </dialog>
+    <Teleport to="body">
+      <PortraitGlitch v-if="themeGlitch" screen @finish="themeGlitch = false" />
+    </Teleport>
   </div>
 </template>
 
 <script setup lang="ts">
 import { useRoute } from 'vue-router'
-import { computed, h, ref, onMounted, onUnmounted, watch } from 'vue'
+import { computed, h, nextTick, ref, onMounted, onUnmounted, watch } from 'vue'
+import PortraitGlitch from './PortraitGlitch.vue'
+import { motionOff } from '@/composables/useMotion'
 import { useI18n } from 'vue-i18n'
 
 const CustomBulb = {
@@ -167,6 +173,7 @@ onUnmounted(() => desktop.removeEventListener('change', closeMobileMenu))
 const systemTheme = window.matchMedia('(prefers-color-scheme: dark)')
 const preference = ref(localStorage.getItem('user-theme'))
 const isDark = ref(preference.value ? preference.value === 'dark' : systemTheme.matches)
+const avatarSrc = computed(() => isDark.value ? '/junlin-camera-dark.png' : '/junlin-camera.png?v=violet')
 const syncSystemTheme = () => {
   if (!preference.value) isDark.value = systemTheme.matches
 }
@@ -177,11 +184,23 @@ const bulbLit = computed(() => (previewing.value ? isDark.value : !isDark.value)
 function previewTheme(event: PointerEvent) {
   previewing.value = event.pointerType === 'mouse'
 }
-const toggleTheme = () => {
+function applyTheme() {
   previewing.value = false
   isDark.value = !isDark.value
   preference.value = isDark.value ? 'dark' : 'light'
   localStorage.setItem('user-theme', preference.value)
+  return nextTick()
+}
+
+const themeGlitch = ref(false)
+function toggleTheme() {
+  if (motionOff.value) return applyTheme()
+  const change = () => {
+    themeGlitch.value = true
+    return applyTheme()
+  }
+  if (document.startViewTransition) document.startViewTransition(change)
+  else change()
 }
 watch(
   isDark,
@@ -293,6 +312,13 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   img {
     filter: drop-shadow(1px 1px #fff5dc);
     transition: transform 0.24s var(--spring);
+  }
+  .fracture {
+    inset: 0;
+    transform: translateY(-2px) rotate(-7deg);
+  }
+  &:is(:hover, :focus-visible, :active) {
+    --glitch-display: block;
   }
   &:is(:hover, :focus-visible) {
     &::before {

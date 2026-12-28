@@ -40,7 +40,19 @@
   rotate: -7deg;
   filter: drop-shadow(6px 8px #090821);
 }
+.logo img {
+  display: block;
+  width: 100%;
+}
+.logo .fracture {
+  inset: 0;
+  --portrait-image: url('../assets/comic/mast.webp');
+}
+.logo:is(:hover, :active) {
+  --glitch-display: block;
+}
 .figure {
+  pointer-events: none;
   width: min(62vw, 84svh);
   aspect-ratio: 1;
   bottom: -13%;
@@ -63,6 +75,7 @@
   clip-path: polygon(0 0, 54% 0, 45% 26%, 51% 33%, 41% 42%, 52% 47%, 32% 83%, 36% 100%, 0 100%);
 }
 .lens {
+  pointer-events: auto;
   position: absolute;
   top: 35%;
   left: 41.5%;

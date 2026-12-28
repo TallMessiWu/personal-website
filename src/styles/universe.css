@@ -380,6 +380,11 @@
   }
 }
 
+/* 快照只负责日夜交接，错位由与封面共用的碎片层完成。 */
+::view-transition-group(root) {
+  animation-duration: 140ms;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::after, *::before {
     animation: none !important;

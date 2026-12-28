@@ -53,7 +53,10 @@ function greet() {
   <section id="spread">
     <div class="hero" :class="{ intro }" @pointermove="parallax">
       <div class="sky"></div>
-      <img class="logo" src="@/assets/comic/mast.webp" alt="JUNLINVERSE" />
+      <div class="logo">
+        <img src="@/assets/comic/mast.webp" alt="JUNLINVERSE" />
+        <PortraitGlitch />
+      </div>
       <div class="figure">
         <img src="@/assets/comic/ink.webp" alt="" />
         <img
