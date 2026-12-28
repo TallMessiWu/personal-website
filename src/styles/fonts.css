@@ -1,0 +1,38 @@
+@font-face {
+  font-family: 'JV Slant';
+  src: url('../assets/fonts/jv-slant.woff2') format('woff2');
+  unicode-range: U+3400-9FFF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'JV Black';
+  src: url('../assets/fonts/noto-sans-sc.woff2') format('woff2');
+  unicode-range: U+3400-9FFF;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Anton;
+  src: url('../assets/fonts/anton.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: Bangers;
+  src: url('../assets/fonts/bangers.woff2') format('woff2');
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Space Mono';
+  src: url('../assets/fonts/space-mono.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --font-chapter: Anton, 'JV Black', var(--font-family-base);
+  --font-comic: Bangers, 'JV Slant', Impact, var(--font-family-base);
+  --font-archive: 'Space Mono', monospace;
+}

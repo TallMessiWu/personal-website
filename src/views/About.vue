@@ -23,7 +23,7 @@
         </button>
         <div class="profile-info">
           <small>03　/　PERSONAL ARCHIVE</small>
-          <h1 class="name" :aria-label="t('about.profile.name')">
+          <h1 class="name" :lang="locale" :aria-label="t('about.profile.name')">
             <span v-for="(letter, i) in t('about.profile.name')" :key="i" aria-hidden="true">{{
               letter
             }}</span>

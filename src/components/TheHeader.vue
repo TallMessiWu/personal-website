@@ -113,9 +113,6 @@
         </div>
       </div>
     </dialog>
-    <Teleport to="body">
-      <PortraitGlitch v-if="themeGlitch" screen @finish="themeGlitch = false" />
-    </Teleport>
   </div>
 </template>
 
@@ -184,23 +181,23 @@ const bulbLit = computed(() => (previewing.value ? isDark.value : !isDark.value)
 function previewTheme(event: PointerEvent) {
   previewing.value = event.pointerType === 'mouse'
 }
-function applyTheme() {
-  previewing.value = false
-  isDark.value = !isDark.value
-  preference.value = isDark.value ? 'dark' : 'light'
-  localStorage.setItem('user-theme', preference.value)
-  return nextTick()
+
+// 浏览器只捕获当前视口；等 Vue 更新完文字和主题再获取新画面。
+function withScreenGlitch(update: () => void) {
+  if (motionOff.value || !document.startViewTransition) return update()
+  document.startViewTransition(() => {
+    update()
+    return nextTick()
+  })
 }
 
-const themeGlitch = ref(false)
 function toggleTheme() {
-  if (motionOff.value) return applyTheme()
-  const change = () => {
-    themeGlitch.value = true
-    return applyTheme()
-  }
-  if (document.startViewTransition) document.startViewTransition(change)
-  else change()
+  withScreenGlitch(() => {
+    previewing.value = false
+    isDark.value = !isDark.value
+    preference.value = isDark.value ? 'dark' : 'light'
+    localStorage.setItem('user-theme', preference.value)
+  })
 }
 watch(
   isDark,
@@ -212,9 +209,11 @@ watch(
   { immediate: true },
 )
 
-const toggleLanguage = () => {
-  locale.value = locale.value === 'zh' ? 'en' : 'zh'
-  localStorage.setItem('user-locale', locale.value)
+function toggleLanguage() {
+  withScreenGlitch(() => {
+    locale.value = locale.value === 'zh' ? 'en' : 'zh'
+    localStorage.setItem('user-locale', locale.value)
+  })
 }
 
 // Update browser title when locale changes
@@ -339,6 +338,15 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   gap: clamp(8px, 1.1vw, 20px);
 }
 
+.nav-item,
+.mobile-nav-item,
+.drawer-header h2 {
+  font-family: var(--font-chapter);
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+
 .nav-item {
   --swatch: var(--yellow);
   --tilt: -4deg;
@@ -347,7 +355,6 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   position: relative;
   isolation: isolate;
   min-height: 42px;
-  font-weight: 800;
   padding: 0 16px;
   white-space: nowrap;
   color: inherit;
@@ -606,7 +613,6 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   h2 {
     background: #151325;
     color: #ffdf32;
-    font-weight: 900;
     font-size: 1.5rem;
     rotate: -4deg;
     padding: 3px 15px;
@@ -640,7 +646,6 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
   padding: 16px 12px;
   min-height: clamp(62px, 10svh, 96px);
   font-size: 1.38rem;
-  font-weight: 900;
   color: #fff3dc;
   text-decoration: none;
   box-shadow: 4px 4px #171422;
@@ -662,7 +667,7 @@ onUnmounted(() => systemTheme.removeEventListener('change', syncSystemTheme))
     clip-path: polygon(22% 0, 100% 0, 100% 100%, 0 100%);
   }
   span {
-    font: italic 1rem monospace;
+    font: 700 1rem var(--font-archive);
   }
   &.active {
     background: #ffe02d;

@@ -71,9 +71,7 @@
     position: absolute;
     left: 0;
     top: 10%;
-    font:
-      italic clamp(2.6rem, 6vw, 5.5rem) Impact,
-      sans-serif;
+    font: clamp(2.6rem, 6vw, 5.5rem) var(--font-comic);
     rotate: -14deg;
     color: #daff27;
     -webkit-text-stroke: 2px #161423;
@@ -106,11 +104,14 @@
   }
   small {
     letter-spacing: 0.13em;
-    font-family: monospace;
+    font-family: var(--font-archive);
+    font-weight: 700;
   }
   .name {
     margin: 16px 0 22px;
-    font-size: clamp(2.4rem, 5vw, 5rem);
+    font-family: var(--font-comic);
+    font-weight: 400;
+    font-size: clamp(2.6rem, 5.4vw, 5.5rem);
     line-height: 1.2;
   }
   .name span {
@@ -119,20 +120,30 @@
     rotate: -5deg;
     background: #121022;
     color: #fff4dc;
-    padding: 0 0.14em;
+    // 补偿得意黑偏高的字面和 Bangers 向右的斜体悬伸，不移动贴纸本身。
+    line-height: 1.09;
+    padding: 0.11em 0.14em 0;
+    &:lang(en) {
+      line-height: 1.14;
+      padding: 0.06em 0.19em 0 0.09em;
+    }
     &:nth-child(3n + 2) {
       rotate: 5deg;
       background: #ff497a;
       color: #141221;
-      font-family: 'Songti SC', serif;
     }
     &:nth-child(3n) {
       background: #d9fa23;
       color: #16121e;
     }
   }
+  .title,
+  .resume-btn {
+    font-family: var(--font-chapter);
+    font-weight: 400;
+    letter-spacing: 0.025em;
+  }
   .title {
-    font-weight: 900;
     font-size: 1.1rem;
   }
   .bio {
@@ -151,7 +162,6 @@
     color: #fff4e2;
     border: 0;
     border-radius: 0;
-    font-weight: 700;
   }
   .social-btn {
     display: grid;

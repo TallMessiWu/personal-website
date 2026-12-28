@@ -2,6 +2,7 @@ import {createApp} from 'vue'
 import { createHead } from '@vueuse/head'
 
 import "./main.less"
+import "./styles/fonts.css"
 import "./styles/universe.css"
 import "./styles/editions.less"
 

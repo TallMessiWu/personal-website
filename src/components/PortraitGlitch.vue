@@ -1,32 +1,9 @@
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
-
-const props = defineProps<{ screen?: boolean }>()
-const emit = defineEmits<{ finish: [] }>()
-const layer = ref<HTMLElement>()
-
-onMounted(() => {
-  if (!props.screen || !layer.value) return
-  // 放到顶层，手机菜单展开时也能覆盖整个视口。
-  layer.value.showPopover?.()
-  const pieces = layer.value.getAnimations({ subtree: true })
-  Promise.allSettled(pieces.map(piece => piece.finished)).then(() => emit('finish'))
-})
 </script>
 
 <template>
-  <i
-    ref="layer"
-    class="fracture"
-    :class="{ screen }"
-    :popover="screen ? 'manual' : undefined"
-    aria-hidden="true"
-  >
+  <i class="fracture" aria-hidden="true">
     <span v-for="piece in 6" :key="piece"></span>
-    <svg v-if="screen" width="0" height="0">
-      <filter id="jv-left"><feOffset dx="-18" dy="5" /></filter>
-      <filter id="jv-right"><feOffset dx="16" dy="-4" /></filter>
-    </svg>
   </i>
 </template>
 
@@ -53,30 +30,6 @@ onMounted(() => {
     span:nth-child(even) {
       background-image: var(--alternate-portrait, var(--portrait-image, url('../assets/comic/cut.webp')));
       filter: contrast(1.3) hue-rotate(285deg) saturate(1.7);
-    }
-    &.screen {
-      display: block;
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: none;
-      filter: none;
-      overflow: hidden;
-      z-index: 9999;
-      span {
-        background: #00ecff42;
-        filter: none;
-        backdrop-filter: url(#jv-left) hue-rotate(145deg) saturate(2.6);
-      }
-      span:nth-child(even) {
-        background: #ff197b45;
-        filter: none;
-        backdrop-filter: url(#jv-right) contrast(1.3) hue-rotate(285deg) saturate(1.7);
-      }
     }
     span:nth-child(1) {
       --delay: 0ms;
