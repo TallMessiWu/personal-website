@@ -119,25 +119,8 @@ git diff --cached --name-only
 
 *(Agent 请注意：选择时请优先匹配最具体的情境。例如：如果是更新 `package.json` 的版本号，用 `:arrow_up:` 或 `:arrow_down:` 或 `:heavy_plus_sign:` 比通用的 `:package:` 或 `:wrench:` 更好。如果是单纯的样式修改，必须用 `:lipstick:`)*
 
-### 4. 用户交互与执行
-**必须**先向用户展示你生成的提交命令，并请求确认。
+### 4. 执行提交
 
-**示例对话**:
-> **Agent**: 暂存区包含 `package.json` 的依赖更新。
-> 建议提交信息：
-> `git commit -m ":arrow_up: chore(deps): 升级 vue 版本至 3.4"`
->
-> 是否执行？
+本仓库中，用户已要求提交时，核对暂存范围、提交信息格式及仓库规定的提交前检查，符合要求后直接执行，无需再次展示命令或请求确认。若检查失败或提交范围不明确，停止并说明原因。
 
-**只有在用户明确回复“是”、“确认”或“ok”后**，才执行 `run_command`：
-```powershell
-# 简单 Commit
-git commit -m ":your-emoji: type(scope): subject"
-
-# 复杂 Commit
-git commit -m ":your-emoji: type(scope): subject" -m "1. 详细变更一\n2. 详细变更二"
-```
-
-## 注意事项
--   如果用户对生成的提交信息不满意，请根据用户的反馈进行调整，再次请求确认。
--   提交成功后，告知用户提交已完成，并提醒用户自行推送 (push)。
+提交成功后，告知用户提交哈希和摘要。本技能仅负责本地提交；推送须由用户另行授权，并按仓库约定独立执行。
