@@ -18,6 +18,11 @@
         "zoomOut": "缩小时间轴",
         "zoomReset": "适应屏幕"
     },
+    "notFound": {
+        "title": "宇宙未找到",
+        "message": "你似乎闯入了一个不存在的宇宙。",
+        "home": "返回原宇宙"
+    },
     "common": {
         "loading": "加载中..."
     },
@@ -172,6 +177,7 @@
         "latestDate": "最近更新："
     },
     "about": {
+        "schoolLink": "学校官网（在新标签页打开）",
         "profile": {
             "showPhoto": "显示吴俊霖和猫的真实合照",
             "name": "吴俊霖",

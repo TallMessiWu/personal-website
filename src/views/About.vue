@@ -60,17 +60,29 @@
           <section class="highlight-card education-card" aria-labelledby="education-heading">
             <h3 id="education-heading">{{ t('about.sections.education') }}</h3>
             <div class="postcards">
-              <article v-for="(edu, index) in educationList" :key="edu.school" class="postcard">
-                <div class="campus" aria-hidden="true">
-                  <img v-if="campuses[index]" :src="campuses[index].art" alt="" loading="lazy" />
-                  <span v-if="campuses[index]" class="postmark">{{ campuses[index].city }}</span>
+              <a
+                v-for="(edu, index) in educationList"
+                :key="edu.school"
+                class="postcard"
+                :href="campuses[index]?.url"
+                :title="t('about.schoolLink')"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <div v-if="campuses[index]" class="campus" aria-hidden="true">
+                  <img :src="campuses[index].art" alt="" loading="lazy" />
+                  <PortraitGlitch :style="{ '--portrait-image': `url(${campuses[index].art})` }" />
+                  <span class="postmark">{{ campuses[index].city }}</span>
                 </div>
                 <div class="letter">
                   <span class="item-meta">{{ edu.year }}</span>
-                  <h4 class="item-main">{{ edu.school }}</h4>
+                  <h4 class="item-main">
+                    {{ edu.school }}
+                    <span aria-hidden="true">↗</span>
+                  </h4>
                   <p>{{ edu.degree }}</p>
                 </div>
-              </article>
+              </a>
             </div>
           </section>
 
@@ -168,8 +180,8 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
-import columbia from '@/assets/comic/columbia.svg'
-import ucsd from '@/assets/comic/ucsd.svg'
+import columbia from '@/assets/comic/columbia.svg?no-inline'
+import ucsd from '@/assets/comic/ucsd.svg?no-inline'
 import PortraitGlitch from '@/components/PortraitGlitch.vue'
 import JourneyTimeline from '@/components/JourneyTimeline.vue'
 import HobbyStickers from '@/components/HobbyStickers.vue'
@@ -196,8 +208,8 @@ useHead({
 })
 
 const campuses = [
-  { city: 'NEW YORK', art: columbia },
-  { city: 'SAN DIEGO', art: ucsd },
+  { city: 'NEW YORK', art: columbia, url: 'https://www.columbia.edu/' },
+  { city: 'SAN DIEGO', art: ucsd, url: 'https://ucsd.edu/' },
 ]
 type Education = { school: string; degree: string; year: string }
 type Project = { name: string; link: string; desc: string | string[] }

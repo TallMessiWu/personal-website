@@ -18,6 +18,11 @@
         "zoomOut": "Zoom out",
         "zoomReset": "Fit"
     },
+    "notFound": {
+        "title": "Universe not found",
+        "message": "You seem to have wandered into a universe that doesn’t exist.",
+        "home": "Back to my universe"
+    },
     "common": {
         "loading": "Loading..."
     },
@@ -172,6 +177,7 @@
         "latestDate": "Latest:"
     },
     "about": {
+        "schoolLink": "Official website (opens in a new tab)",
         "profile": {
             "showPhoto": "Show the original photo of Junlin and his cat",
             "name": "Junlin Wu",

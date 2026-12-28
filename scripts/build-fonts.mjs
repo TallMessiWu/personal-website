@@ -9,6 +9,7 @@ const headings = [
   ...Object.values(nav),
   ...Object.values(home.hero),
   comic.work,
+  ...Object.values(zh.notFound),
   about.profile.name,
   about.profile.title,
   about.profile.resume,

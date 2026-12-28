@@ -4,7 +4,7 @@
       <the-header />
     </el-header>
 
-    <el-main :data-chapter="$route.name">
+    <el-main :data-chapter="$route.name" :class="{ snapshot: $route.meta.snapshot }">
       <router-view />
     </el-main>
 
@@ -43,7 +43,7 @@ import TheFooter from '@/components/TheFooter.vue'
     background-blend-mode: soft-light;
   }
 }
-.el-main[data-chapter]::before {
+.el-main[data-chapter]:not(.snapshot)::before {
   content: '';
   position: fixed;
   inset: 0;

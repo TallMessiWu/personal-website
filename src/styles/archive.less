@@ -289,7 +289,19 @@
       repeating-linear-gradient(115deg, #fff2cc44 0 4px, transparent 4px 8px), var(--jv-tape, #cab57ec7);
     rotate: -5deg;
   }
+  &:is(:hover, :focus-visible, :active) {
+    color: var(--pencil);
+    text-decoration: none;
+    --glitch-display: block;
+  }
+  &:focus-visible {
+    outline: 4px dashed var(--jv-accent);
+    outline-offset: 5px;
+  }
   .campus {
+    .fracture {
+      inset: 0;
+    }
     aspect-ratio: 600 / 225;
     position: relative;
     background: var(--jv-grain);
