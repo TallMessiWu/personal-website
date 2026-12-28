@@ -16,6 +16,6 @@
 ## 验证与版本管理
 - 本地运行 `npm run dev`，提交前执行 `npm run build`、`git diff --check`；界面变更要查看实际桌面及手机效果。
 - `master` 是已上线的 JUNLINVERSE，`archive/classic` 只用于保留旧版，不在归档分支上开发。
-- 新任务从最新 `master` 创建独立分支：功能用 `feature/*`，修复用 `fix/*`，文档用 `docs/*`。先确认工作区状态，保留用户未提交的改动。
+- 默认直接在最新的 `master` 上开发，先确认工作区状态，保留用户未提交的改动。除非用户另有要求，本地和远端只保留 `master` 与 `archive/classic`，不新建任务分支。
 - 未经用户授权，不合并到 `master`、不推送。注意：当前指向 `master` 的 PR 也会触发部署工作流。
 - 每次推送都要执行 `git push gitee <branch>:<branch>` 和 `git push github <branch>:<branch>`。两端均成功才算完成，不依赖自动镜像。

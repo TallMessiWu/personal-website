@@ -1,6 +1,6 @@
 # JUNLINVERSE 维护说明
 
-[正式站](https://tallmessiwu.com/) 使用 `master`。漫画版已合入主分支，`feature/junlinverse` 是首次改版的开发分支，不是后续工作的固定起点。`archive/classic` 保留旧版前端代码，不是 CloudBase 数据快照。
+[正式站](https://tallmessiwu.com/) 使用 `master`。日常开发直接在 `master` 上进行，不再按任务创建分支。`archive/classic` 保留旧版前端代码，不是 CloudBase 数据快照。
 
 ## 视觉语言
 
