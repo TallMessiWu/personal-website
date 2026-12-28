@@ -24,6 +24,7 @@
         "home": "返回原宇宙"
     },
     "common": {
+        "backToTop": "返回顶部",
         "loading": "加载中..."
     },
     "nav": {
