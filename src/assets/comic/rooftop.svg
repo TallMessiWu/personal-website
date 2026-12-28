@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 400" preserveAspectRatio="xMidYMax slice">
+<defs>
+ <linearGradient id="s" x2="0" y2="1"><stop stop-color="#482879"/><stop offset=".38" stop-color="#cf3667"/><stop offset=".73" stop-color="#ff8751"/><stop offset="1" stop-color="#ffcf70"/></linearGradient>
+ <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle fill="#211447" r="1.45" cx="3" cy="3"/></pattern>
+ <pattern id="light" width="22" height="28" patternUnits="userSpaceOnUse"><path fill="#ffcf66" d="M2 3h4v7H2zm10 14h4v6h-4z"/><path fill="#ff5161" d="M12 3h5v7h-5z"/></pattern>
+ <path id="far" d="M0 400V257H30V194H71V290H91V262H115V238H142V195H153V163H167V100H171V167H187V195H193V296H233V221H268V266H284V258H305V313H347V266H372V224H391V195H396V223H406V297H425V246H481V317H503V280H518V262H537V222H580V269H599V211H641V150H645V210H648V252H660V302H704V400Z"/>
+ <path id="near" d="M0 400V258H45V205H83V275H129V317H163V269H225V245H238V200H244V246H269V332H307V283H327V255H384V272H415V333H453V319H481V290H503V341H546V316H590V281H632V249H650V195H654V249H666V293H700V400Z"/>
+</defs>
+<path d="M0 0H1400V400H0Z" fill="url(#s)"/>
+<g fill="#ffe386" opacity=".5"><path d="M0 98L495 172 0 139ZM542 83L1309 0H1400V25L1003 44ZM775 214L1400 93V129ZM325 207L628 219H200Z"/></g>
+<circle cx="827" cy="236" r="151" fill="#ff8233"/><circle cx="827" cy="236" r="127" fill="#ffe07c"/>
+<path d="M0 0H1400V400H0Z" fill="url(#dots)" opacity=".28"/>
+<path d="M630 198H936L673 204ZM717 225H1121L877 233ZM842 180H1204L937 188Z" fill="#ff9865"/>
+<g fill="#682568"><use href="#far"/><use href="#far" transform="translate(1400 0) scale(-1 1)"/></g>
+<g fill="#181334"><use href="#near"/><use href="#near" transform="translate(1400 0) scale(-1 1)"/></g>
+<g fill="url(#light)" opacity=".86"><path d="M2 400V306H68V400ZM171 400V274H225V400ZM246 400V260H264V400ZM308 400V304H341V400ZM358 400V275H379V400ZM548 400V319H587V400ZM647 400V262H664V400ZM738 400V274H755V400ZM871 400V346H921V400ZM1030 400V277H1066V400ZM1162 400V282H1217V400ZM1332 400V287H1383V400Z"/></g>
+<g fill="none" stroke="#100e27" stroke-width="3"><path d="M0 16Q620 205 1400 10M0 31Q600 226 1400 14M0 44Q690 265 1400 22"/><path stroke-width="8" d="M116 42L95 400M43 64L188 75M1297 40L1333 400M1233 82L1365 62"/></g>
+<path d="M0 362L310 356 310 378 570 370 570 394 881 357 881 339 1250 307 1250 326 1400 306V400H0Z" fill="#100e27"/>
+</svg>

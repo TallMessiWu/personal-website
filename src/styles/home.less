@@ -353,108 +353,94 @@ section {
   rotate: -3deg;
   box-shadow: 2px 2px;
 }
+// 三句语录共用一个天台远景，最后的气泡指向猫咪。
 .quotes-section {
+  position: relative;
   display: grid;
-  grid-template-columns: 1fr 1.34fr 0.88fr;
-  gap: 8px;
-  padding-block: clamp(40px, 5vw, 80px);
-  background: var(--ink) url('../assets/comic/grain.webp');
-  background-blend-mode: soft-light;
+  grid-template-columns: 1fr 1.4fr 1fr;
+  align-items: start;
+  gap: 5%;
+  min-height: clamp(335px, 29vw, 450px);
+  padding: clamp(40px, 5vw, 80px) max(7%, (100% - 1240px) / 2);
+  background: #54193f url('../assets/comic/rooftop.svg') center bottom / cover;
+  color: var(--ink);
+  overflow: hidden;
 }
 .quote-card {
   margin: 0;
-  display: flex;
-  flex-direction: column;
-  position: relative;
-  align-items: start;
-  min-height: clamp(250px, 22vw, 320px);
-  padding: 8% 12%;
-  background:
-    radial-gradient(circle at 78% 19%, #b73824 0 7%, transparent 7.3%),
-    #faf6e8 url('../assets/comic/grain.webp');
-  background-blend-mode: normal, soft-light;
-  color: var(--ink);
-  justify-content: center;
-  clip-path: polygon(0 0, 100% 0, 92% 100%, 0 100%);
   blockquote {
+    display: inline-block;
     margin: 0;
+    padding: 14px 20px;
+    background: #fff7dc;
+    border: 3px solid;
+    box-shadow: 5px 5px var(--ink);
+    font: 750 clamp(1rem, 1.4vw, 1.375rem)/1.55 var(--font-family-base);
     text-wrap: balance;
-    font: 800 clamp(1.05rem, 1.55vw, 1.5rem)/1.5 Georgia, 'Songti SC', serif;
   }
   figcaption {
-    font-size: 0.82rem;
-    font-weight: 700;
-    margin-top: 0.8em;
-    padding: 2px 8px;
-    background: #ae3325;
-    color: #fff5da;
-    rotate: -3deg;
+    width: fit-content;
+    margin: 10px 0 0 9%;
+    padding: 3px 10px;
+    background: var(--ink);
+    color: var(--paper);
+    font: 700 0.8125rem/1.4 var(--font-archive);
   }
   &:first-child {
-    padding: 25% 18% 24% 11%;
-    align-items: start;
-    isolation: isolate;
-    &::before {
-      content: '';
-      position: absolute;
-      inset: auto 0 0;
-      height: 25%;
-      background: url('../assets/comic/sumi.webp') center bottom / 100% 390% no-repeat;
-      mix-blend-mode: multiply;
-      mask-image: linear-gradient(transparent, black 8%);
-      z-index: -1;
-    }
-    blockquote:lang(zh) {
-      font-size: clamp(1.35rem, 1.8vw, 2rem);
-      line-height: 1.6;
-      max-width: 5em;
-      word-break: keep-all;
-      letter-spacing: 0.12em;
+    rotate: -4deg;
+    blockquote {
+      background: #ffdf47;
+      font-family: 'JV Slant', Georgia, serif;
+      &:lang(zh) {
+        font-size: clamp(1.25rem, 2vw, 2rem);
+        max-width: 7em;
+        word-break: keep-all;
+        letter-spacing: 0.08em;
+        line-height: 1.45;
+      }
     }
   }
   &:nth-child(2) {
-    margin-inline: -6% -5%;
-    background: url('../assets/comic/comic.webp') center 73% / cover;
-    clip-path: polygon(6% 0, 100% 0, 95% 100%, 0 100%);
-    justify-content: start;
-    blockquote {
-      background: #fff4da;
-      padding: 12px 16px;
-      border: 3px solid;
-      box-shadow: 4px 4px;
-      font: 800 clamp(1rem, 1.25vw, 1.28rem)/1.55 var(--font-family-base);
-      rotate: -2deg;
-    }
-    figcaption { background: #1b1529; align-self: end; }
+    rotate: 2deg;
+    margin-top: min(4vw, 64px);
+    blockquote { box-shadow: 6px 6px var(--ink), 9px 9px #ff305c; }
   }
-  &:nth-child(3) {
-    clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-    background: url('../assets/comic/pop.webp') center / cover;
-    align-items: center;
+  &:last-of-type {
+    margin: min(1.5vw, 24px) 0 0 auto;
+    text-align: center;
+    rotate: 6deg;
     blockquote {
-      color: #ff2849;
-      -webkit-text-stroke: 0.12em var(--ink);
-      paint-order: stroke fill;
-      font: clamp(2.2rem, 3.55vw, 3.5rem)/1.2 var(--font-comic);
-      text-shadow: 0.055em 0.07em var(--ink);
-      rotate: -9deg;
-    }
-    figcaption { background: #191528; rotate: 3deg; }
-    &::after {
-      content: '';
-      position: absolute;
-      width: 32%;
-      aspect-ratio: 1;
-      right: -4%;
-      bottom: -8%;
-      rotate: -18deg;
-      background: url('../assets/comic/cat.webp') center / contain no-repeat;
+      position: relative;
+      font: clamp(1.75rem, 3.2vw, 3rem)/1.2 var(--font-comic);
+      padding: 14px 24px;
+      background: white;
+      border-radius: 55% 43% 51% 41%;
+      box-shadow: 3px 4px;
+      &::after {
+        content: '';
+        position: absolute;
+        right: 15%;
+        bottom: -16px;
+        width: 19px;
+        height: 27px;
+        transform: skew(37deg);
+        background: white;
+        border: solid var(--ink);
+        border-width: 0 3px 3px 0;
+      }
     }
   }
 }
+.quote-cat {
+  position: absolute;
+  right: max(7%, (100% - 1240px) / 2);
+  bottom: 6%;
+  width: clamp(85px, 9vw, 128px);
+  rotate: 8deg;
+  filter: drop-shadow(3px 3px #fff6dc) drop-shadow(-3px 0 var(--ink));
+}
 @media (max-width: 950px) {
-  .projects-grid,
-  .quotes-section {
+  .projects-grid {
     grid-template-columns: 1fr;
     gap: 32px;
   }
@@ -471,20 +457,24 @@ section {
     justify-self: center;
   }
   .quotes-section {
-    padding-block: 32px;
-    justify-items: center;
-    gap: 12px;
-    .quote-card {
-      width: min(100%, 460px);
-      margin: 0;
-      clip-path: none;
-      padding-block: 30px;
-      min-height: 245px;
-      &:first-child { padding: 76px 11% 70px; }
-      &:nth-child(2) { padding: 20px 7% 86px; }
-      &:nth-child(3) blockquote { font-size: 2.8rem; }
+    grid-template-columns: 1fr;
+    gap: 25px;
+    padding: 50px 8% 140px;
+    background-position: 60% bottom;
+  }
+  .quote-card {
+    &:first-child { width: 80%; }
+    &:nth-child(2) {
+      width: 88%;
+      justify-self: end;
+      margin-top: 0;
+    }
+    &:last-of-type {
+      margin: 0 28% 0 0;
+      justify-self: end;
     }
   }
+  .quote-cat { bottom: 22px; right: 8%; }
   .focus-grid {
     grid-template-columns: 1fr;
     max-width: 570px;

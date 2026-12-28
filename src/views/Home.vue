@@ -67,12 +67,12 @@
         </div>
       </section>
 
-      <!-- 三格尾声沿用主页语录及署名。 -->
       <section class="quotes-section" :lang="locale">
         <figure class="quote-card" v-for="(quote, index) in tm('home.quotes')" :key="index">
           <blockquote>{{ quote.text }}</blockquote>
-          <figcaption>{{ quote.author }}</figcaption>
+          <figcaption>— {{ quote.author }}</figcaption>
         </figure>
+        <img class="quote-cat" src="@/assets/comic/cat.webp" alt="" />
       </section>
     </div>
   </div>
