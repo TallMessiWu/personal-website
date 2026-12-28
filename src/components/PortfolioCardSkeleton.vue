@@ -11,7 +11,6 @@ defineProps<{ index: number }>()
       <div class="cover-art"></div>
       <div class="caption"></div>
     </div>
-    <div class="date"></div>
   </div>
 </template>
 
@@ -86,12 +85,6 @@ defineProps<{ index: number }>()
     background: currentColor;
     opacity: 0.35;
   }
-}
-.date {
-  height: 10px;
-  width: 35%;
-  background: var(--jv-rule);
-  margin-top: 1.5rem;
 }
 .book-draft {
   container-type: inline-size;

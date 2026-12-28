@@ -62,7 +62,6 @@
           <strong class="item-title">{{ item.name }}</strong>
           <span class="post-count">{{ item.postCount }} {{ t('portfolio.posts') }}　 ↗</span>
         </span>
-        <time v-if="item.latestPostDate" class="item-meta">{{ item.latestPostDate.split(' ')[0] }}</time>
       </button>
     </transition-group>
 
@@ -795,12 +794,6 @@ onUnmounted(() => {
   background: #ffdf3c;
   color: #191424;
   rotate: -6deg;
-}
-.item-meta {
-  display: block;
-  margin-top: 1.4rem;
-  font-size: 0.83rem;
-  font-weight: 700;
 }
 
 /* Modal Styles (Shared/Inspired by Daily.vue) */
