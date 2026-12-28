@@ -86,7 +86,8 @@ function greet() {
       <img src="@/assets/comic/wc.webp" alt="" /><span>01　{{ t('nav.daily') }} ↗</span>
     </router-link>
     <router-link class="strip lp" to="/portfolio">
-      <img src="@/assets/comic/mandala.webp" alt="" /><span>02　{{ t('nav.portfolio') }} ↗</span>
+      <div class="volumes" aria-hidden="true"><i></i><i></i><i></i></div>
+      <span>02　{{ t('nav.portfolio') }} ↗</span>
     </router-link>
     <router-link class="strip punk" to="/about">
       <img src="@/assets/comic/cut.webp" alt="" />

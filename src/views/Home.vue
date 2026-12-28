@@ -14,6 +14,7 @@
         </div>
         <div class="focus-grid">
           <div v-for="(item, idx) in tm('home.focus.items')" :key="idx" class="focus-card">
+            <div class="lab-art" aria-hidden="true"></div>
             <span class="focus-tag">{{ item.tag }}</span>
             <h3 class="focus-title">{{ item.title }}</h3>
             <p class="focus-desc">{{ item.desc }}</p>
@@ -66,16 +67,12 @@
         </div>
       </section>
 
-      <!-- Quotes Section (Refactored as "Comments") -->
-      <section class="quotes-section">
-        <div class="quote-card" v-for="(quote, index) in tm('home.quotes')" :key="index">
-          <div class="quote-content">
-            <span class="quote-text">"{{ quote.text }}"</span>
-          </div>
-          <div class="quote-author">
-            <span class="author-tag">{{ t(`home.quotes[${index}].author`) }}</span>
-          </div>
-        </div>
+      <!-- 三格尾声沿用主页语录及署名。 -->
+      <section class="quotes-section" :lang="locale">
+        <figure class="quote-card" v-for="(quote, index) in tm('home.quotes')" :key="index">
+          <blockquote>{{ quote.text }}</blockquote>
+          <figcaption>{{ quote.author }}</figcaption>
+        </figure>
       </section>
     </div>
   </div>
@@ -86,7 +83,7 @@ import { computed } from 'vue'
 import { useHead } from '@vueuse/head'
 import { useI18n } from 'vue-i18n'
 
-const { t, tm } = useI18n()
+const { t, tm, locale } = useI18n()
 
 import ComicCover from '@/components/ComicCover.vue'
 import bankArt from '@/assets/comic/bank.svg'

@@ -3,7 +3,12 @@
 <template>
   <div class="daily-page">
     <div class="page-header">
-      <h1 class="page-title">{{ t('daily.title') }} <span class="highlight">{{ t('daily.highlight') }}</span></h1>
+      <div class="title-row">
+        <h1 class="page-title">{{ t('daily.title') }} <span class="highlight">{{ t('daily.highlight') }}</span></h1>
+        <button v-if="!isLoading && posts.length" type="button" class="shuffle" @click="shuffle">
+          ⟳ {{ t('comic.shuffle') }}
+        </button>
+      </div>
       <p class="subtitle">{{ t('daily.subtitle') }}</p>
     </div>
 
@@ -14,7 +19,6 @@
       </div>
     </transition>
 
-    <FeedTools v-if="!isLoading && posts.length" v-model="filter" :posts="sortedPosts" />
     <ComicFeed v-if="showSkeleton || !isLoading" :loading="showSkeleton" :posts="visiblePosts" :styles="prints" @open="openPost" />
 
     <!-- Load More Trigger (Sentinel) -->
@@ -47,11 +51,10 @@
 import { useHead } from '@vueuse/head';
 import DailyCard from '@/components/DailyCard.vue';
 import ComicFeed from '@/components/ComicFeed.vue';
-import FeedTools from '@/components/FeedTools.vue';
-import { mediaKind, useUniverse } from '@/composables/useUniverse';
+import { mediaKind, shuffle, useUniverse } from '@/composables/useUniverse';
 
 import { Close } from '@element-plus/icons-vue';
-import { ref, onMounted, onUnmounted, nextTick, computed, watch, type CSSProperties } from 'vue';
+import { ref, onMounted, onUnmounted, nextTick, computed, type CSSProperties } from 'vue';
 import { useI18n } from 'vue-i18n';
 import { useBackClose } from '@/composables/useBackClose';
 
@@ -94,12 +97,8 @@ const sortedPosts = computed(() => {
 });
 
 const prints = useUniverse(() => 'daily', sortedPosts, post => mediaKind(post) === 'text');
-const filter = ref('all');
-const filtered = computed(() => filter.value === 'all' ? sortedPosts.value :
-  sortedPosts.value.filter(post => mediaKind(post) === filter.value));
-watch(filter, () => { page.value = 1 });
-const visiblePosts = computed(() => filtered.value.slice(0, page.value * pageSize));
-const hasMore = computed(() => visiblePosts.value.length < filtered.value.length);
+const visiblePosts = computed(() => sortedPosts.value.slice(0, page.value * pageSize));
+const hasMore = computed(() => visiblePosts.value.length < sortedPosts.value.length);
 
 const loadMore = () => {
   if (hasMore.value) {
@@ -127,7 +126,6 @@ const handleRefresh = async () => {
 
     posts.value = cloudPosts;
     page.value = 1; // 重置分页
-    filter.value = 'all';
   } catch (error) {
     console.error('Failed to refresh daily posts:', error);
   } finally {
@@ -284,10 +282,33 @@ const closePost = () => {
   border-bottom: 1px solid var(--color-border);
   padding-bottom: 20px;
 
+  .title-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .shuffle {
+    cursor: pointer;
+    border: 1px solid currentColor;
+    border-radius: 30px;
+    padding: 8px 14px;
+    font: 700 0.9rem var(--font-family-base);
+    background: #ffdf40;
+    color: #201825;
+
+    &:is(:hover, :focus-visible) {
+      box-shadow: 2px 3px #ff3960;
+    }
+  }
+
   .page-title {
     font-size: 2.5rem;
     color: var(--color-text-primary);
-    margin-bottom: 10px;
+    margin: 0;
     font-weight: 700;
 
     .highlight {

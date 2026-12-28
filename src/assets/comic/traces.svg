@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 300" fill="none" stroke="#3ab9d3" stroke-width="2">
+  <g id="bus">
+    <path d="M0 32H66L123 89H203L234 120H275M0 43H61L118 100H198L227 129H252M0 54H56L113 111H154M0 65H51L134 148H195L228 181H276M0 76H46L129 159H189L221 191H244"/>
+    <path d="M0 168H82L111 197V242L169 300M0 181H76L98 203V247L151 300M0 194H71L86 209V253L133 300M0 207H47M165 0L181 16V51M184 0L198 14V38"/>
+    <g stroke-width="4">
+      <circle cx="275" cy="120" r="5"/><circle cx="252" cy="129" r="4"/><circle cx="154" cy="111" r="5"/>
+      <circle cx="276" cy="181" r="5"/><circle cx="244" cy="191" r="4"/><circle cx="47" cy="207" r="5"/>
+      <circle cx="181" cy="51" r="5"/><circle cx="198" cy="38" r="4"/>
+    </g>
+    <rect x="10" y="102" width="44" height="43" rx="3"/>
+    <path stroke-width="4" d="M17 97V90M29 97V90M41 97V90M17 150V157M29 150V157M41 150V157M60 112H67M60 124H67M60 136H67"/>
+  </g>
+  <use href="#bus" transform="rotate(180 270 150)"/>
+  <path stroke-dasharray="5 6" d="M0 259H45L86 300M540 41H495L454 0M270 0V65M270 300V235"/>
+</svg>

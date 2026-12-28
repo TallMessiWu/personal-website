@@ -74,19 +74,21 @@
           </a>
         </div>
       </div>
-      <p class="copyright">{{ t('footer.rights') }}</p>
-      <div class="beian-links">
-        <a
-          class="gongan-link"
-          href="https://beian.mps.gov.cn/#/query/webSearch?code=32030302308122"
-          rel="noreferrer"
-          target="_blank"
-        >
-          <img src="@/assets/beian_icon.png" alt="公安备案" class="gongan-icon" />
-          苏公网安备32030302308122号
-        </a>
-        <span class="beian-divider">|</span>
-        <a class="icp-link" href="https://beian.miit.gov.cn/" target="_blank">苏ICP备2026009767号-1</a>
+      <div class="colophon">
+        <p class="copyright">{{ t('footer.rights') }}</p>
+        <div class="beian-links">
+          <a
+            class="gongan-link"
+            href="https://beian.mps.gov.cn/#/query/webSearch?code=32030302308122"
+            rel="noreferrer"
+            target="_blank"
+          >
+            <img src="@/assets/beian_icon.png" alt="" class="gongan-icon" />
+            苏公网安备32030302308122号
+          </a>
+          <span class="beian-divider">|</span>
+          <a class="icp-link" href="https://beian.miit.gov.cn/" rel="noreferrer" target="_blank">苏ICP备2026009767号-1</a>
+        </div>
       </div>
     </div>
   </div>

@@ -12,7 +12,7 @@
 ## 数据与展示
 
 - 保留 `/home`、`/daily`、`/portfolio`、`/about` 四个路由。`ComicCover.vue` 使用 `src/assets/comic/` 内的原创图层。日常和作品集仍通过 `src/data/` 读 CloudBase，不读取本地 Demo 数据。
-- `dailyData.ts` 当前按日期降序取至多 100 篇。`Daily.vue` 在返回集内先排置顶、再按日期降序，筛选后每批显示 12 篇。没有精选区。注意这不是云端全量分页，排在查询范围外的旧帖即使置顶也不会显示。
+- `dailyData.ts` 当前按日期降序取至多 100 篇。`Daily.vue` 在返回集内先排置顶、再按日期降序，每批显示 12 篇。日常页不按媒体类型筛选，也没有精选区。注意这不是云端全量分页，排在查询范围外的旧帖即使置顶也不会显示。
 - `portfolioData.ts` 对合集按置顶优先、`latestPostDate` 降序排列。`Portfolio.vue` 在合集内按帖子日期降序。帖子与合集的字段见[数据指南](../../src/data/GUIDE.zh.md)。
 - `ComicFeed.vue` 只负责预览：DOM 按原顺序渲染，先用网格占位，随后根据实际高度排入最短列。用 `ResizeObserver` 监听尺寸变化，用 `@load.capture` 捕获图片加载并防抖重测。
 - `useUniverse.ts` 按列表作用域和内容标识缓存画风与轮廓。合集封面和合集内页共享画风；帖子独立分配，预览和展开共享画风。按顺序避开最近 8 个已分配主题，不保证所有几何邻居均不同。黑色电影仅分配给无媒体帖子。刷新页面或点击「切换宇宙」重新分配。
@@ -30,6 +30,6 @@
 
 ## 本地验证
 
-运行 `npm run dev`（Vite 自动热更新），打开终端输出的地址。执行 `npm run build` 检查 Vue 类型并打包。验证置顶与分页、筛选清空、切换画风、详情与全屏逐层返回、双语和窄屏显示。测试时以云端实际数量为准，不依赖固定帖子编号或固定合集数量。
+运行 `npm run dev`（Vite 自动热更新），打开终端输出的地址。执行 `npm run build` 检查 Vue 类型并打包。验证置顶与分页、合集内筛选、切换画风、详情与全屏逐层返回、双语和窄屏显示。测试时以云端实际数量为准，不依赖固定帖子编号或固定合集数量。
 
 中英文 README 共用 [docs/screenshots/](../../docs/screenshots/) 下的 `home.webp`、`daily.webp`、`portfolio.webp`、`about.webp`。主要视觉改版后用生产预览重截，等待字体和首屏图片加载完毕。截图不放到 `public/`，避免随站点部署。

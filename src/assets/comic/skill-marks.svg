@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <!-- 统一的深色底版上，用高亮油墨绘制各项技能的图记。 -->
+  <symbol id="python" viewBox="0 0 24 24">
+    <path fill="#62caff" d="M6 8V4Q6 1 12 1T18 5V9Q18 12 15 12H9Q5 12 5 16V18H4Q1 18 1 12T5 6H12V8Z"/>
+    <path fill="#ffdc40" d="M18 16V20Q18 23 12 23T6 19V16Q6 13 9 13H15Q19 13 19 9V6H20Q23 6 23 12T19 18H12V16Z"/>
+    <circle cx="9" cy="4" r="1.1"/><circle cx="15" cy="20" r="1.1"/>
+  </symbol>
+  <symbol id="torch" viewBox="0 0 24 24">
+    <path fill="none" stroke="#ff6844" stroke-width="3.5" d="M13 2L6 9A8 8 0 1 0 18 9"/><circle fill="#ffde67" cx="18" cy="5" r="2.3"/>
+  </symbol>
+  <symbol id="bolt" viewBox="0 0 24 24">
+    <path fill="#ff942d" d="M15 1L3 15H11L8 24 22 9H14Z"/><path fill="#fff46c" d="M15 1L4 13H13L8 24 19 10H12Z"/>
+  </symbol>
+  <symbol id="branch" viewBox="0 0 24 24">
+    <path d="M5 5V19M5 14C5 9 19 15 19 5" fill="none" stroke="#ba96ff" stroke-width="3"/>
+    <g fill="#50f5dc"><circle cx="5" cy="5" r="3.4"/><circle cx="19" cy="5" r="3.4"/><circle cx="5" cy="19" r="3.4"/></g>
+  </symbol>
+  <symbol id="chain" viewBox="0 0 24 24">
+    <g fill="none" stroke-width="3" stroke-linecap="round"><path stroke="#57f6d7" d="M9 9L14 4A4.5 4.5 0 0 1 21 10L16 15M15 15L10 20A4.5 4.5 0 0 1 3 14L8 9"/><path stroke="#fff1be" d="M8 16L16 8"/></g>
+  </symbol>
+  <symbol id="cone" viewBox="0 0 24 24">
+    <path fill="#d1fb59" d="M12 1L16 5 12 9 8 5ZM6 6L11 11V15L3 10ZM18 6L21 10 13 15V11ZM2 12L11 18 12 23 5 19ZM22 12L19 19 13 23 13 18Z"/>
+  </symbol>
+  <symbol id="loop" viewBox="0 0 24 24">
+    <path stroke="#ff81bc" stroke-width="3" fill="none" d="M5 8A8 8 0 0 1 19 8M19 16A8 8 0 0 1 5 16"/><path fill="#ffe767" d="M14 10L22 2V10ZM10 14L2 22V14Z"/>
+  </symbol>
+  <symbol id="function" viewBox="0 0 24 24">
+    <path stroke="#7bdfff" fill="none" stroke-width="3" d="M8 2C2 2 9 12 2 12 9 12 2 22 8 22M16 2C22 2 15 12 22 12 15 12 22 22 16 22"/><path fill="#ffde48" d="M11 6L14 6 12 18 9 18Z"/>
+  </symbol>
+  <symbol id="plug" viewBox="0 0 24 24">
+    <path fill="none" stroke="#ffaf62" stroke-width="3" d="M8 1V9M16 1V9M12 16V19Q12 23 4 22"/><path fill="#f9efd9" d="M4 7H20V10A8 8 0 0 1 4 10Z"/><path stroke="#302344" stroke-width="2" d="M8 11H16"/>
+  </symbol>
+  <symbol id="search" viewBox="0 0 24 24">
+    <path stroke="#ffce49" stroke-width="5" d="M14 14L22 22"/><circle cx="10" cy="10" r="7.5" stroke="#6ceaff" stroke-width="3" fill="#354c9d"/><path stroke="white" stroke-width="2" d="M5.5 10Q6 6 10 6" fill="none"/>
+  </symbol>
+  <symbol id="quant" viewBox="0 0 24 24">
+    <path fill="none" stroke="#fc84b2" stroke-width="3" d="M1 19H8V12H15V5H23"/><path fill="#ffe26a" d="M2 4H6V8H2ZM16 16H21V21H16Z"/>
+  </symbol>
+  <symbol id="prompt" viewBox="0 0 24 24">
+    <path fill="#8af3e5" d="M1 3H23V18H12L5 23V18H1Z"/><path fill="none" stroke="#19122b" stroke-width="2.3" d="M5 7L9 10 5 14M12 14H19"/>
+  </symbol>
+  <symbol id="api" viewBox="0 0 24 24">
+    <path stroke="#bd9bff" stroke-width="2.6" fill="none" d="M2 6H20M2 18H20"/><path fill="#fbf0d5" d="M15 0L23 6 15 12ZM9 12L1 18 9 24Z"/>
+  </symbol>
+  <symbol id="stream" viewBox="0 0 24 24">
+    <path fill="#ff4960" d="M0 5L12 13 24 5 19 19H5Z"/><path fill="#ffb146" d="M5 19L12 4 19 19Z"/><path fill="#ff7857" d="M5 19L24 5 19 19Z"/>
+  </symbol>
+  <symbol id="lens" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="9" stroke="#42e4e3" stroke-width="3" fill="#4a44a9"/><circle cx="12" cy="12" r="5" fill="#fc629c"/><circle cx="15" cy="9" r="3" fill="white"/>
+  </symbol>
+  <symbol id="learn" viewBox="0 0 24 24">
+    <g fill="none" stroke-width="2.5"><ellipse stroke="#ffac55" cx="12" cy="12" rx="11" ry="5" transform="rotate(40 12 12)"/><ellipse stroke="#62d6ff" cx="12" cy="12" rx="11" ry="5" transform="rotate(-40 12 12)"/></g><circle fill="white" cx="12" cy="12" r="2"/>
+  </symbol>
+  <symbol id="sql" viewBox="0 0 24 24">
+    <path fill="#60c5ff" d="M3 6V19C3 24 21 24 21 19V6Z"/><ellipse cx="12" cy="5" rx="9" ry="3.5" fill="#cefbff"/><path stroke="#161329" stroke-width="2" fill="none" d="M2 9Q12 16 22 9M2 14Q12 21 22 14"/>
+  </symbol>
+  <symbol id="flask" viewBox="0 0 24 24">
+    <path d="M7 2H17M9 3V10L2 21H22L15 10V3" fill="none" stroke="#fff5e4" stroke-width="2.5" stroke-linejoin="round"/><path fill="#8cfc8a" d="M9 14H15L18 19H6Z"/>
+  </symbol>
+  <symbol id="async" viewBox="0 0 24 24">
+    <path stroke="#62f9d2" stroke-width="3" fill="none" d="M12 12C18 0 23 7 22 12S17 22 12 12 2 5 2 12 8 22 12 12Z"/>
+  </symbol>
+  <symbol id="tensor" viewBox="0 0 24 24">
+    <path fill="#ff9f22" d="M1 6L12 0 23 6V11L15 7V21L10 24V7L1 12Z"/><path fill="#ffda59" d="M1 6L12 0 14 4 1 12ZM15 11L21 14V19L15 16Z"/>
+  </symbol>
+  <symbol id="vue" viewBox="0 0 24 24">
+    <path fill="#41d5a1" d="M0 3H5L12 15 19 3H24L12 23Z"/><path fill="#b5ddff" d="M5 3H10L12 7 14 3H19L12 15Z"/>
+  </symbol>
+  <symbol id="ts" viewBox="0 0 24 24">
+    <rect x="1" y="1" width="22" height="22" rx="3" fill="#3183e3"/><path d="M4 10H12M8 10V20M20 11C15 6 11 14 17 15 23 16 19 23 14 19" fill="none" stroke="white" stroke-width="2.3"/>
+  </symbol>
+  <symbol id="chart" viewBox="0 0 24 24">
+    <path fill="#ff9145" d="M2 12H7V22H2ZM9 6H14V22H9ZM16 2H21V22H16Z"/><path stroke="#ffec68" stroke-width="2" d="M2 7L8 2"/>
+  </symbol>
+  <symbol id="java" viewBox="0 0 24 24">
+    <path fill="#d4ecff" d="M2 10H17V14Q17 20 12 20H8Q2 20 2 14Z"/><path fill="none" stroke="#d4ecff" stroke-width="2" d="M15 12Q24 9 21 15L15 17M1 22H19"/><path d="M7 8C3 5 11 4 8 1M12 8C9 6 16 5 14 2" stroke="#ff7350" fill="none" stroke-width="2"/>
+  </symbol>
+  <symbol id="redis" viewBox="0 0 24 24">
+    <path fill="#ff4b53" d="M0 17L12 13 24 17 12 23ZM0 12L12 8 24 12 12 17Z"/><path fill="#ff8c78" d="M0 7L12 1 24 7 12 12Z"/><ellipse cx="12" cy="7" rx="4" ry="2" fill="#fff"/>
+  </symbol>
+  <symbol id="leaf" viewBox="0 0 24 24">
+    <path fill="#68df84" d="M12 0Q-3 12 12 22Q27 12 12 0Z"/><path fill="#d2ff6d" d="M12 0V22Q27 12 12 0Z"/><path stroke="#217557" stroke-width="1.7" d="M12 9V24"/>
+  </symbol>
+</svg>

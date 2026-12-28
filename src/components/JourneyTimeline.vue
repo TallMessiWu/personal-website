@@ -111,29 +111,43 @@ function inspect(index: number) {
 
 <style scoped lang="less">
 .journey {
+  --rail: #18152a;
+  --map: #fff6df;
+  --grid: #25476a15;
+  --frame: #3dc6d1;
+  html[data-theme='dark'] & {
+    --map: #201e38;
+    --grid: #84eaff18;
+    --frame: #332e66;
+  }
   scroll-margin-top: 60px;
-  padding: 3rem 6vw;
-  background: var(--jv-archival) url('@/assets/comic/grain.webp');
-  background-blend-mode: soft-light;
+  padding: clamp(40px, 5vw, 76px) max(7%, calc((100% - 1250px) / 2));
+  background:
+    radial-gradient(#12122c36 1px, transparent 1.5px) 0 0 / 6px 6px,
+    linear-gradient(118deg, transparent 13%, #fff5dd33 13% 16%, transparent 16% 70%, #14122520 70% 82%, transparent 82%),
+    var(--frame);
   color: var(--jv-copy);
+  border-block: 5px solid var(--rail);
 }
 .heading,
 .zoom {
   display: flex;
   align-items: center;
-  gap: 12px;
   flex-wrap: wrap;
 }
 .heading {
+  gap: 16px;
   justify-content: space-between;
-  margin-bottom: 1.5rem;
+  margin-bottom: 1.6rem;
 }
 h2 {
-  font-size: 2rem;
-  background: #151225;
+  font: 2rem/1.4 var(--font-chapter);
+  text-transform: uppercase;
+  background: var(--rail);
   color: #d6ff32;
   rotate: -3deg;
   padding: 3px 15px;
+  box-shadow: 5px 4px #ff416a;
 }
 button {
   cursor: pointer;
@@ -142,58 +156,115 @@ button {
   color: inherit;
   background: none;
 }
-.zoom button {
-  padding: 6px 10px;
-  background: #191526;
-  color: white;
-  &:disabled {
-    opacity: 0.55;
+.zoom {
+  gap: 4px;
+  padding: 4px;
+  color: var(--rail);
+  background: #fff2d9;
+  border: 3px solid;
+  box-shadow: 4px 4px;
+  output {
+    padding: 0 5px;
+    font: 700 0.87rem var(--font-archive);
+  }
+  button {
+    min-height: 36px;
+    min-width: 36px;
+    padding: 4px 9px;
+    background: var(--rail);
+    color: white;
+    &:disabled { opacity: 0.52; cursor: default; }
+    &:not(:disabled):is(:hover, :focus-visible) { background: #bb1844; }
   }
 }
 .scroll {
   overflow: auto;
-  padding: 4px;
+  padding: 18px 16px 0;
+  border: 4px solid var(--rail);
+  box-shadow: 6px 7px var(--rail);
+  background:
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 20px 20px,
+    var(--map);
 }
 .axis {
   position: relative;
+  isolation: isolate;
   width: calc(100% * var(--zoom));
-  height: calc(40px + 68px * var(--lanes));
+  height: calc(56px + 68px * var(--lanes));
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 12% -16px 0;
+    background: url('@/assets/comic/transit.svg') center bottom / auto 81% repeat-x;
+    opacity: 0.22;
+    html[data-theme='dark'] & { opacity: 0.38; }
+    z-index: -1;
+  }
 }
 .tick {
   position: absolute;
   left: var(--at);
   height: 100%;
-  border-left:1px dashed var(--jv-rule);
-  font: 12px monospace;
-  padding: 2px;
+  border-left: 1px dashed var(--jv-rule);
+  font: 700 12px var(--font-archive);
+  padding: 2px 5px;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 26px;
+    left: -3px;
+    width: 5px;
+    height: 5px;
+    background: currentColor;
+    rotate: 45deg;
+  }
 }
 .event {
   position: absolute;
   left: var(--at);
-  top: calc(36px + var(--lane) * 68px);
+  top: calc(42px + var(--lane) * 68px);
   width: var(--duration);
-  padding-top: 10px;
   height: 56px;
-  b {
-    position: absolute;
-    top: 16px;
-    left: 50%;
-    translate: -50%;
-    white-space: nowrap;
-    font-size: clamp(12px, 1.15vw, 18px);
-  }
-  &:before {
+  color: var(--rail);
+  &::before {
     content: '';
     position: absolute;
     inset: 0 0 auto;
-    height: 9px;
+    height: 12px;
+    border: 2px solid;
+    border-radius: 12px;
     background: var(--color);
-    border: 1px solid;
   }
-  &:hover b,
-  &:focus-visible b {
+  &::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: -2px;
+    width: 12px;
+    height: 12px;
+    border: 3px solid;
+    background: #fff6db;
+    border-radius: 50%;
+  }
+  b {
+    position: absolute;
+    top: 20px;
+    left: 50%;
+    translate: -50%;
+    white-space: nowrap;
     background: var(--color);
-    color:#181320;
+    border: 2px solid;
+    box-shadow: 2px 2px;
+    padding: 2px 7px;
+    font-size: clamp(12px, 1vw, 16px);
+    rotate: -2deg;
+  }
+  &:nth-of-type(even) b { rotate: 2deg; }
+  &:is(:hover, :focus-visible) {
+    z-index: 1;
+    b { background: var(--rail); color: var(--color); rotate: 0deg; }
+    &::after { background: #f62f60; }
   }
 }
 dialog {
@@ -222,20 +293,31 @@ dialog {
   }
 }
 @media (max-width: 780px) {
+  .journey { padding: 36px 5% 42px; }
   .scroll {
-    max-height: 68svh;
+    max-height: 74svh;
+    padding: 12px 6px;
   }
   .axis {
     width: 100%;
-    height: calc(580px * var(--zoom));
+    height: calc(560px * var(--zoom));
+    &::before {
+      // 手机把角楼放在时间轴中段，避开底部密集的事件标签。
+      inset: 0;
+      background-size: auto clamp(96px, 30vw, 158px);
+      background-position: 48% 43%;
+      mask-image: linear-gradient(black 47%, transparent 56%);
+    }
   }
   .tick {
     top: var(--at);
     left: 0;
     width: 100%;
     height: auto;
+    padding-left: 0;
     border-left: 0;
-    border-top:1px dashed var(--jv-rule);
+    border-top: 1px dashed var(--jv-rule);
+    &::after { display: none; }
   }
   .event {
     --width: calc((100% - 39px) / var(--lanes));
@@ -244,19 +326,22 @@ dialog {
     width: var(--width);
     height: var(--duration);
     padding: 0;
-    &:before {
-      width: 5px;
-      height: 100%;
-    }
+    &::before { width: 8px; height: 100%; }
+    &::after { left: -3px; top: 0; width: 8px; height: 8px; }
     b {
       top: 50%;
-      left: 10px;
+      left: 11px;
       translate: 0 -50%;
+      max-width: calc(100% - 13px);
       white-space: normal;
       text-align: left;
-      font-size: 12px;
+      padding: 2px;
+      font-size: clamp(11px, 3vw, 12px);
       overflow-wrap: anywhere;
     }
   }
+}
+@media (min-width: 781px) and (max-width: 1060px) {
+  .event b { padding: 2px 4px; font-size: 12px; }
 }
 </style>

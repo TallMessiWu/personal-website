@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 168">
+  <defs>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.4" fill="#161329"/>
+    </pattern>
+    <path id="star" d="M0-18L4-4 16 0 4 4 0 18-4 4-16 0-4-4Z" fill="#fffada" stroke="#171329" stroke-width="3"/>
+    <path id="pins" d="M-38-48V-62M-19-48V-62M0-48V-62M19-48V-62M38-48V-62"/>
+  </defs>
+  <g stroke="#171329" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+    <!-- 01 对话机器人 -->
+    <path fill="#4ddbcc" stroke="none" d="M0 0H360V168H0Z"/>
+    <path fill="#157da0" stroke="none" d="M0 29L160 78 0 54ZM0 90L155 92 0 123ZM0 143L144 106 53 168H0ZM360 12L215 73 360 49ZM360 155L199 102 360 120Z"/>
+    <path fill="url(#dots)" opacity=".4" stroke="none" d="M0 0H190L110 168H0ZM360 70V168H272Z"/>
+    <g transform="translate(172 102) rotate(-10)">
+      <path d="M-34 78L-21 43H33L49 83" fill="#19142a"/>
+      <path d="M-24-40L-33-72"/><circle cx="-33" cy="-73" r="10" fill="#ff476d"/>
+      <rect x="-72" y="-17" width="142" height="42" rx="12" fill="#ff486a"/>
+      <rect x="-60" y="-50" width="119" height="102" rx="28" fill="#8886d8"/>
+      <rect x="-46" y="-50" width="109" height="96" rx="28" fill="#fff3cc"/>
+      <rect x="-35" y="-30" width="87" height="53" rx="18" fill="#19142b"/>
+      <path stroke="#65fbeb" stroke-width="9" d="M-12-13V3M29-13V3"/>
+      <path stroke="#171329" stroke-width="3" d="M-8 34H21M-56-27L-48-31M-58-20L-49-24"/>
+    </g>
+    <path d="M231 20Q275-3 318 14Q357 37 306 63L267 66 238 84 246 61Q209 45 231 20Z" fill="#ffe438"/>
+    <path stroke-width="10" d="M251 38h.1M275 35h.1M299 32h.1"/>
+    <use href="#star" x="68" y="100"/><use href="#star" x="300" y="123"/>
+    <!-- 02 等距芯片 -->
+    <g transform="translate(360)">
+      <path fill="#fe4968" stroke="none" d="M0 0H360V168H0Z"/>
+      <path fill="#a52065" stroke="none" d="M0 122L360 7V43L0 155ZM0 164L360 48V55L0 170ZM97 168L360 92V168Z"/>
+      <path fill="url(#dots)" stroke="none" opacity=".5" d="M0 0H240L0 102ZM360 76V168H160Z"/>
+      <g fill="none" stroke="#ffe955" stroke-width="3"><path d="M0 58H65L96 83H257L295 49H360M0 133H58L99 99H256L287 125H360M0 145H75L101 119H282L296 140H360"/></g>
+      <g transform="translate(182 82) scale(1.36 .84) rotate(35)">
+        <rect width="112" height="112" x="-48" y="-43" fill="#19152b"/>
+        <g stroke-width="10"><use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/></g>
+        <g stroke="#fff4d8" stroke-width="4"><use href="#pins"/><use href="#pins" transform="rotate(90)"/><use href="#pins" transform="rotate(180)"/><use href="#pins" transform="rotate(270)"/></g>
+        <rect width="106" height="106" x="-53" y="-53" rx="5" fill="#38e5e2"/>
+        <rect width="76" height="76" x="-38" y="-38" rx="5" fill="#23204c"/>
+      </g>
+      <path fill="#ffe72b" d="M190 19L144 90 177 86 165 137 222 63 186 70Z"/>
+      <use href="#star" x="66" y="66"/><use href="#star" x="291" y="102"/>
+    </g>
+    <!-- 03 终端与光标 -->
+    <g transform="translate(720)">
+      <path fill="#7971fd" stroke="none" d="M0 0H360V168H0Z"/>
+      <path fill="#4331b7" stroke="none" d="M0 0H123L243 168H114ZM170 0H210L360 147V168H320Z"/>
+      <path fill="url(#dots)" stroke="none" opacity=".48" d="M0 106L360 18V168H0Z"/>
+      <g transform="rotate(-7 190 84)">
+        <path d="M87 26L112 16H258V132L227 151H87Z" fill="#ffa85b"/>
+        <rect x="104" y="17" width="158" height="122" rx="9" fill="#fff2c9"/>
+        <rect x="117" y="30" width="129" height="83" rx="10" fill="#17142b"/>
+        <path stroke="#68ffe2" stroke-width="7" fill="none" d="M138 55L160 71 138 86M173 87H199"/>
+        <path d="M121 125H143M151 125H159"/><circle cx="241" cy="125" r="4" fill="#ff3350"/>
+        <path fill="#ffe235" d="M221 78L234 148 249 132 268 159 284 147 264 121 290 116Z"/>
+      </g>
+      <path d="M279 67L308 57M268 48L289 24M70 94L42 101" stroke="#fff5df"/>
+      <use href="#star" x="66" y="52"/><use href="#star" x="314" y="127"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 160" fill="#307691">
+  <defs>
+    <pattern id="windows" width="7" height="8" patternUnits="userSpaceOnUse">
+      <path d="M0 0h5v6H0Z"/>
+    </pattern>
+    <g id="gate">
+      <path d="M-11 0l1-17h20L11 0ZM-14-17l4-4h20l4 4ZM-10-21v-4h4v2h4v-2h4v2h4v-2h4v4Z"/>
+    </g>
+    <g id="eaves">
+      <path d="M-43 0Q-26-1-21-11H21Q26-1 43 0L37 4H-37Z"/>
+      <path d="M-28 5H28M-24 5V17M-16 5V17M-8 5V17M0 5V17M8 5V17M16 5V17M24 5V17" fill="none" stroke="#307691" stroke-width="4"/>
+    </g>
+    <g id="hutong">
+      <path d="M0 0Q10 2 16-10H50Q56 2 66 0L61 4H5ZM9 5H57V23H9Z"/>
+    </g>
+  </defs>
+  <!-- 西山与长城 -->
+  <path opacity=".32" d="M0 105L46 69 69 80 135 39 193 78 218 66 267 94 299 75 353 111 398 98 446 121 505 90 550 112 606 99 692 132 730 113 781 120 862 90 901 105 960 75V160H0Z"/>
+  <path opacity=".6" d="M0 121L80 84 133 104 207 75 296 121 332 110 390 140V160H0Z"/>
+  <path d="M0 116Q35 105 80 77Q132 118 208 68Q236 92 284 102L268 109Q203 96 201 86Q135 134 82 91Q46 115 0 129Z"/>
+  <use href="#gate" x="80" y="86"/><use href="#gate" x="208" y="81"/><use href="#gate" x="284" y="113"/>
+  <path d="M0 139Q66 111 106 131T216 121L304 150V160H0Z"/>
+  <use href="#hutong" x="235" y="139"/><use href="#hutong" x="295" y="144"/>
+  <!-- 祈年殿：攒尖顶、三重檐和环形台基 -->
+  <g transform="translate(325 35) scale(.78)">
+    <path d="M0 24L2 32H-2ZM-3 40Q-12 57-40 65L-33 69H33L40 65Q12 57 3 40Z"/>
+    <circle cy="36" r="4"/>
+    <path d="M-23 71H23V78H-23Z"/>
+    <use href="#eaves" transform="translate(0 87) scale(1.12 .94)"/>
+    <use href="#eaves" transform="translate(0 110) scale(1.38 1.36)"/>
+    <path d="M-50 133H50V137H-50ZM-59 139H59V145H-59ZM-68 147H68V156H-68Z"/>
+    <path d="M-51 136H51M-60 143H60M-69 151H69" stroke="#307691" stroke-width="6" stroke-dasharray="2 6"/>
+  </g>
+  <!-- 故宫角楼：十字脊、三重飞檐与两侧宫墙。 -->
+  <g transform="translate(464 0)">
+    <path d="M0 9L2 17H-2Z"/><circle cy="20" r="3.5"/>
+    <path d="M-24 22Q0 26 24 22L22 28H-22Z"/>
+    <path d="M-22 29H22Q30 48 49 44L43 50H23L0 32-23 50H-43L-49 44Q-30 48-22 29Z"/>
+    <path d="M0 35Q14 49 31 53L26 57H-26L-31 53Q-14 49 0 35Z"/>
+    <path d="M-34 52H-27L-25 57H-34ZM34 52H27L25 57H34ZM-25 59H25V66H-25Z"/>
+    <g id="wing">
+      <path d="M-24 58L-36 55Q-48 71-65 66L-58 73H-34L-27 69ZM-49 75H-30V85H-49Z"/>
+      <path d="M-42 78L-53 82Q-66 93-79 87L-71 96H-43L-33 90ZM-64 98H-45V116H-64Z"/>
+      <path d="M-79 86V82L-76 89ZM-65 65V61L-62 67ZM-49 44V40L-46 45Z"/>
+    </g>
+    <use href="#wing" transform="scale(-1 1)"/>
+    <path d="M-23 64H23Q28 78 48 74L41 81H-41L-48 74Q-28 78-23 64Z"/>
+    <path d="M-32 83H32V89H-32ZM-32 90H32Q39 102 61 97L52 105H-52L-61 97Q-39 102-32 90Z"/>
+    <path d="M-43 107H43V125H-43Z" fill="url(#windows)"/>
+    <path d="M-45 107H45M-42 108V125M-23 108V125M-6 108V125M6 108V125M23 108V125M42 108V125" stroke="#307691" stroke-width="4"/>
+    <path d="M-104 145L-52 117V125H52V117L104 145V160H-104Z"/>
+    <path d="M-104 140L-54 113M54 113L104 140" stroke="#307691" stroke-width="3"/>
+    <path d="M-53 120H53" stroke="#307691" stroke-width="7" stroke-dasharray="3 4"/>
+  </g>
+  <!-- 国贸天际线：央视总部、中国尊 -->
+  <g transform="translate(60 0)">
+  <path fill-rule="evenodd" d="M481 157L498 86 516 75 553 91 543 155H525L538 100 510 94 499 157ZM509 83L523 87 513 82Z"/>
+  <path d="M543 159V122H556V95H570V159ZM573 159Q584 83 573 35Q591 42 609 35Q598 83 609 159Z"/>
+  <path d="M575 30Q591 36 607 30V33Q591 39 575 33Z"/>
+  <path fill="url(#windows)" d="M511 160V126H528V160ZM612 159V63H637V159ZM715 159V75H741V159ZM798 159V92H836V159ZM892 159V70H927V159Z"/>
+  </g>
+  <path d="M654 160V105H674V135H687V93H701V133H727V112H754V83H783V127H789V110H809V146H839V101H849V85H870V120H886V96H903V110H933V134H960V160Z"/>
+  <path d="M0 155H960V160H0Z"/>
+  <g fill="none" stroke="#307691" stroke-width="2">
+    <path d="M153 31H236M198 23H249M527 57H572M536 48H596M708 36H754M826 59H919M865 51H900"/>
+    <path stroke-dasharray="5 6" d="M233 68Q273 22 349 31"/>
+  </g>
+  <path d="M338 18L351 24 371 18 377 21 362 28 384 34 380 38 351 33 334 41 331 38 344 29Z"/>
+</svg>

@@ -145,13 +145,14 @@ html[data-theme='dark'] .strip.live {
   color: #f9f2e5;
 }
 html[data-theme='dark'] .strip.punk {
-  background: #611944;
+  --pink: #872056;
+  --rays: #ff90d7;
 }
 html[data-theme='dark'] .strip.punk span {
   background: #ef89cf;
 }
 html[data-theme='dark'] .strip.lp {
-  background: #19132b;
+  --print: #353066;
 }
 html[data-theme='dark'] .identity h1 {
   background: #2f205f;
@@ -214,14 +215,72 @@ html[data-theme='dark'] .identity h1 {
   rotate: -3deg;
 }
 .lp {
-  background: #250f27;
-  color: #fff5df;
+  --print: #1a70aa;
+  background:
+    radial-gradient(#0d153970 1.3px, transparent 1.5px) 0 0 / 6px 6px,
+    repeating-conic-gradient(from 4deg at 75% 86%, transparent 0deg 11deg, #ffffff20 12deg 15deg),
+    var(--print);
+}
+.lp span,
+.punk span {
+  padding: 2px 10px;
+  border: 2px solid #131125;
+  box-shadow: 4px 4px #131125;
 }
 .lp span {
-  background: #250f27;
-  padding: 0 6px;
+  color: #161125;
+  background: #ffde2b;
 }
-
+.volumes {
+  position: absolute;
+  right: 7%;
+  bottom: -17%;
+  width: 37%;
+  height: 108%;
+  z-index: -1;
+}
+.volumes i {
+  position: absolute;
+  height: 100%;
+  aspect-ratio: 0.73;
+  max-width: 90%;
+  right: 0;
+  bottom: 0;
+  border: 2px solid #141126;
+  outline: 2px solid #fff1d9;
+  box-shadow: 4px 5px #131122;
+  transform-origin: bottom;
+  rotate: 13deg;
+  background: url('../assets/comic/pop.webp') center / cover;
+  transition: rotate 0.28s ease, translate 0.28s ease;
+}
+.volumes i:nth-child(2) {
+  right: 10%;
+  rotate: -5deg;
+  background: url('../assets/comic/noir.webp') center / cover;
+}
+.volumes i:last-child {
+  right: 14%;
+  rotate: -21deg;
+  background:
+    url('../assets/comic/mast.webp') center 4% / 95% auto no-repeat,
+    url('../assets/comic/ink.webp') 50% 120% / 117% auto no-repeat,
+    url('../assets/comic/comic.webp') center / cover;
+}
+.volumes i:last-child::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-left: 4px double #fff3c998;
+  box-shadow: inset 6px 0 #160f2973;
+}
+.lp:is(:hover, :focus-visible) i:first-child {
+  rotate: 22deg;
+}
+.lp:is(:hover, :focus-visible) i:last-child {
+  rotate: -12deg;
+  translate: -9% -4%;
+}
 .strip img {
   position: absolute;
   height: 100%;
@@ -243,20 +302,34 @@ html[data-theme='dark'] .identity h1 {
   right: -7%;
 }
 
-.lp img {
-  width: 48%;
-  rotate: -12deg;
-  border: 4px solid #fff3da;
-  right: 5%;
-  height: 120%;
-}
 .punk {
-  background: #ff5584;
-  color: black;
+  --pink: #ff568a;
+  --rays: #ffeba9;
+  color: #121026;
+  background:
+    radial-gradient(#17132860 1px, transparent 1.5px) 0 0 / 6px 6px,
+    var(--pink);
+}
+.punk::before,
+.punk::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+}
+.punk::before {
+  background: url('../assets/comic/press.webp') 56% 44% / cover;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 32% 100%, 46% 72%, 41% 75%, 63% 11%, 0 32%);
+}
+.punk::after {
+  background: repeating-conic-gradient(from 12deg at 72% 60%, var(--rays) 0deg 9deg, transparent 9deg 18deg);
+  clip-path: polygon(41% 0, 92% 0, 100% 32%, 95% 49%, 100% 90%, 45% 100%, 56% 67%, 33% 53%, 60% 33%);
 }
 .punk span {
   background: #d5fc2c;
-  padding: 0 10px;
+}
+.punk img {
+  filter: drop-shadow(3px 1px #fff2c7) drop-shadow(-4px 2px #151327);
 }
 .punk img,
 .punk .fracture {
@@ -366,7 +439,15 @@ html[data-theme='dark'] .identity h1 {
   .strip {
     font-size: clamp(14px, 3.7vw, 20px);
   }
+  .volumes {
+    right: 9%;
+    bottom: -12%;
+    height: 101%;
+  }
+  .lp span,
   .punk span {
+    padding: 1px 4px;
+    box-shadow: 2px 2px #131125;
     align-self: end;
     margin-bottom: 8px;
   }

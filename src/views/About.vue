@@ -167,7 +167,12 @@
                   <span class="panel-count">{{ group.items.length }}</span>
                 </div>
                 <div class="panel-items">
-                  <span v-for="skill in group.items" :key="skill" class="skill-pill">{{ skill }}</span>
+                  <span v-for="(skill, index) in group.items" :key="skill" class="skill-pill">
+                    <svg v-if="skillMarks[key][index]" aria-hidden="true" viewBox="0 0 24 24">
+                      <use :href="`${skillSprite}#${skillMarks[key][index]}`" />
+                    </svg>
+                    <span>{{ skill }}</span>
+                  </span>
                 </div>
               </div>
             </div>
@@ -180,6 +185,7 @@
 
 <script setup lang="ts">
 import { computed, ref } from 'vue'
+import skillSprite from '@/assets/comic/skill-marks.svg?no-inline'
 import columbia from '@/assets/comic/columbia.svg?no-inline'
 import ucsd from '@/assets/comic/ucsd.svg?no-inline'
 import PortraitGlitch from '@/components/PortraitGlitch.vue'
@@ -230,6 +236,14 @@ const spriteStyle = (index: number) => ({ backgroundPosition: `${(index % 3) * 5
 const SKILL_TIERS = ['expert', 'proficient', 'familiar'] as const
 type SkillTier = (typeof SKILL_TIERS)[number]
 type SkillGroup = { label: string; items: string[] }
+
+// 对应两种语言中各技能组的顺序，标签文案仍由 i18n 提供。
+const skillMarks: Record<SkillTier, string[]> = {
+  expert: ['python', 'torch', 'bolt', 'branch', 'chain', 'cone', 'loop', 'function', 'plug', 'search'],
+  proficient: ['quant', 'prompt', 'api', 'stream', 'lens', 'learn', 'sql', 'flask', 'async'],
+  familiar: ['tensor', 'vue', 'ts', 'chart', 'java', 'redis', 'leaf'],
+}
+
 const skillsGroups = computed(() => {
   const raw = tm('about.highlights.skills') as Record<string, SkillGroup> | undefined
   if (!raw) return {} as Record<SkillTier, SkillGroup>
